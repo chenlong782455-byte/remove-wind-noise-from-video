@@ -1,0 +1,19 @@
+{
+  "title": "Remove Wind Noise From Video | Terms of Use",
+  "description": "Read the terms for editing footage and using a paid plan.",
+  "h1": "Terms of Use",
+  "heroText": "These terms apply when you use Remove Wind Noise From Video to edit a recording.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "footage",
+      "title": "Permission to edit",
+      "body": "Use only footage and audio you have permission to edit. Keep the original and review the cleaned recording before publishing it."
+    },
+    {
+      "id": "plans",
+      "title": "Paid plans",
+      "body": "Check the [plan limits and billing periods](/pricing/) before buying. For a charge you want reviewed, see the [refund policy](/refund/)."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "title": "Remove Wind Noise From Video | Video cleanup privacy",
+  "description": "See how your selected video is handled and what to include in a privacy request.",
+  "h1": "Video Cleanup Privacy",
+  "heroText": "Your selected video stays on your device during cleanup.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "messages",
+      "title": "What you send us",
+      "body": "When you write through the [privacy request form](/contact/), the site receives your reply address and message so the owner can respond. Describe the issue without sending the recording or including private interview details."
+    },
+    {
+      "id": "billing",
+      "title": "Payment details",
+      "body": "Enter card details only at checkout. Do not include card numbers in a support message."
+    },
+    {
+      "id": "cookies",
+      "title": "Browser settings",
+      "body": "See the [cookie policy](/cookies/) for information about website cookies."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Remove Wind Noise From Video",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Privacy",
+        "item": "https://site.example/privacy/"
+      }
+    ]
+  }
+}
