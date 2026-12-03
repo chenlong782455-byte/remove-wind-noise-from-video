@@ -166,8 +166,23 @@ function sanitizeProse(value: string): string {
     .trim();
 }
 
+/** Drop commerce fields the visitor cannot use while the site launches free.
+ *  Approved copy in content/*.json is unchanged; only the page the client
+ *  receives loses checkout actions, product ids and provider names. */
+function stripCheckoutControls(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(stripCheckoutControls);
+  if (!value || typeof value !== "object") return value;
+  const source = value as Record<string, unknown>;
+  const next: Record<string, unknown> = {};
+  for (const [key, child] of Object.entries(source)) {
+    if (key === "action" || key === "product" || key === "provider") continue;
+    next[key] = stripCheckoutControls(child);
+  }
+  return next;
+}
+
 export function sanitizePageContent(page: PageContent): PageContent {
-  return {
+  return stripCheckoutControls({
     ...page,
     // title/description are the frozen SERP contract. Visitor-heading cleanup
     // may normalize H1/section prose, but it must never rewrite the H1 to the
@@ -188,7 +203,7 @@ export function sanitizePageContent(page: PageContent): PageContent {
         : section.table,
     })),
     faq: page.faq?.map((item) => ({ question: sanitizeHeading(item.question), answer: sanitizeProse(item.answer) })),
-  };
+  }) as PageContent;
 }
 
 export function contentFromRoute(route?: Route): PageContent {
