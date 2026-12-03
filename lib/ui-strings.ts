@@ -16,19 +16,26 @@
 // The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
+export type UiStrings = { [key: string]: string };
+const translations: Record<string, Partial<UiStrings>> = {};
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
-} satisfies Record<string, string>;
-
-export type UiStringKey = keyof typeof primary;
-export type UiStrings = Record<UiStringKey, string>;
-
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
+ replyEmail:"Reply email", contactMessage:"Message", sendMessage:"Send message", sendingMessage:"Sending…", sentMessage:"Your message was saved.", failedMessage:"Could not save your message. Please try again.",
+ skipMain:"Skip to the cleanup", navigationMenu:"Menu", accountLogin:"Sign in", toolName:"Wind noise cleanup",
+ dropVideo:"Drop a video, or choose a file", chooseVideo:"Choose video", changeVideo:"Change video",
+ removeWind:"Remove wind noise", chooseFirst:"Choose a video first",
+ reading:"Reading the file", filtering:"Filtering wind", packing:"Packing the video",
+ cancel:"Cancel", retry:"Retry this clip",
+ original:"Original", cleaned:"Cleaned", playPreview:"Play preview", pausePreview:"Pause preview",
+ exportVideo:"Export cleaned video", strength:"Wind reduction", strengthHint:"Gentle is the default. Raise it only if wind still covers the voice.",
+ clipped:"This recording looks clipped. Cleanup cannot restore peaks that were already cut.",
+ noAudio:"This video has no audio track.", unsupported:"This video’s codec is not supported in this browser.",
+ damaged:"This file could not be read as a complete video. Choose the original file again.",
+ tooLong:"This clip is longer than the free minute. A paid plan is not connected yet; trim the clip and try again.",
+ failed:"Cleanup stopped before a video was ready. You can retry this clip.",
+ privacyLine:"The file stays on this device. Nothing is uploaded.",
+ recommended:"Recommended", comingSoon:"Coming soon", startFree:"Try a short clip", choosePlan:"Choose {plan}",
+ billingPeriod:"Billing period", monthly:"Monthly", yearlySave:"Yearly, save 17%", checkedOn:"Checked",
+ refundPolicy:"Refund policy", contactUs:"Contact"
 };
 
 /** The strings of one language, the primary text filling any key it lacks. */

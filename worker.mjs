@@ -114,6 +114,8 @@ export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    const url = new URL(request.url);
+    if (url.pathname.startsWith("/api/")) return handleApi(request, url, env);
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
@@ -154,3 +156,43 @@ export default {
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
   },
 };
+
+function json(body, status = 200) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
+  });
+}
+
+async function handleApi(request, url, env) {
+  const path = url.pathname;
+  if (request.method === "GET" && path === "/api/auth/config") return json({ sign_in_ready: false });
+  if (path.startsWith("/api/auth/google/")) {
+    if (request.headers.get("accept")?.includes("text/html")) return Response.redirect(new URL("/?sign_in=unavailable", url.origin).toString(), 302);
+    return json({ error: "google_auth_not_configured" }, 409);
+  }
+  if (request.method === "GET" && path === "/api/auth/me") return json({ user: null });
+  if (request.method === "POST" && path === "/api/auth/logout") return json({ ok: true });
+  if (path.startsWith("/api/pay/")) {
+    if (request.headers.get("accept")?.includes("text/html") || path === "/api/pay/checkout" || path === "/api/pay/portal" || path === "/api/pay/return") {
+      return Response.redirect(new URL("/pricing/?billing=unavailable", url.origin).toString(), 302);
+    }
+    return json({ error: "billing_not_connected" }, 503);
+  }
+  if (path.startsWith("/api/export/")) return json({ error: "billing_not_connected", allowed: false }, 503);
+  if (request.method === "POST" && path === "/api/_site/contact") return storeContact(request, env);
+  if (request.method === "POST" && path === "/api/_site/events") return json({ ok: true });
+  return json({ error: "not_found" }, 404);
+}
+
+async function storeContact(request, env) {
+  let body = {};
+  try { body = await request.json(); } catch { body = {}; }
+  const email = String(body.email || "").trim();
+  const message = String(body.message || "").trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || message.length < 2 || message.length > 8000) return json({ error: "invalid" }, 400);
+  if (!env.DB) return json({ error: "unavailable" }, 503);
+  const id = crypto.randomUUID();
+  await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, email, message, created_at, closed_at) VALUES (?, ?, ?, ?, NULL)").bind(id, email, message, Math.floor(Date.now() / 1000)).run();
+  return json({ ok: true, id });
+}
