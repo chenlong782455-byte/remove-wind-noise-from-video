@@ -35,7 +35,8 @@ const primary = {
  privacyLine:"The file stays on this device. Nothing is uploaded.",
  recommended:"Recommended", comingSoon:"Coming soon", startFree:"Try a short clip", choosePlan:"Choose {plan}",
  billingPeriod:"Billing period", monthly:"Monthly", yearlySave:"Yearly, save 17%", checkedOn:"Checked",
- refundPolicy:"Refund policy", contactUs:"Contact"
+ refundPolicy:"Refund policy", contactUs:"Contact", siteCredit:"Made with ShipSite",
+ cleanVideo:"Clean video", chooseHint:"Drop a short video, or choose one from this device.", formatHint:"MP4, MOV, or WebM, up to 90 seconds.", replaceVideo:"Replace video", longClip:"This clip is longer than 90 seconds. Trim it, then try again.", codec:"This browser cannot play that video. Try MP4.", downloadVideo:"Download cleaned video", options:"Options", pause:"Pause", play:"Play", seek:"Seek", cancelled:"Cleanup cancelled."
 };
 
 /** The strings of one language, the primary text filling any key it lacks. */

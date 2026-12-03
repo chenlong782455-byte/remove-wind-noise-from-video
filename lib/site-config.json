@@ -567,7 +567,7 @@
     "privacyNote": "The selected video is read and processed in the browser. It is not uploaded."
   }
 ],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Reduce wind rumble in a locally selected video with adjustable strength, play loudness-matched original and cleaned audio at the same video position, and export the full synchronized watermark-free video within plan limits."],"requiresAuth":true,"requiresBilling":false},
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Reduce wind rumble in a locally selected video with adjustable strength, play loudness-matched original and cleaned audio at the same video position, and export the full synchronized watermark-free video within plan limits."],"requiresAuth":false,"requiresBilling":false},
   "publicSalesAllowed": false,
   "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
   "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
