@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { uiStringsFor } from '../../lib/ui-strings';
 import { SiteFooter, SiteHeader } from '../site/SiteChrome';
-import { renderCopy, SectionText, type PageProps } from './HomePage';
+import { renderCopy, SectionText, Updated, type PageProps } from './HomePage';
 
 const PLANS = [
   {
@@ -42,6 +42,7 @@ export default function PricingPage({ content, config, route }: PageProps) {
         <div className="inner-head">
           <h1>{content.h1}</h1>
           <p className="lede">{renderCopy(content.heroText)}</p>
+          <Updated label={u.updated} />
         </div>
         <div className="billing" role="group" aria-label={u.billingPeriod}>
           <button type="button" aria-pressed={!yearly} onClick={() => setYearly(false)}>{u.monthly}</button>

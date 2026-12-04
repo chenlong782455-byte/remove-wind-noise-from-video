@@ -64,7 +64,8 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
   const preview = !!info && info.duration > FREE_SECONDS && plan === 'free';
   const duration = info ? (preview ? FREE_SECONDS : info.duration) : 0;
   const busy = stage !== 'idle';
-  const ready = !!file && !!info && !busy && error !== 'too-long';
+  const canStart = !busy && error !== 'too-long';
+  const ready = canStart && !!file && !!info;
   const note = error === 'no-file' ? u.chooseFirst
     : error === 'unsupported' ? u.unsupported
     : error === 'no-audio' ? u.noAudio
@@ -116,7 +117,11 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
 
   async function start() {
     if (!file) { setError('no-file'); choose.current?.focus(); return; }
-    if (!ready || !info) return;
+    if (busy || error === 'too-long') return;
+    if (!info || error) {
+      setError(error ?? 'no-audio');
+      return;
+    }
     const c = newJob();
     const started = performance.now();
     resume.current = { time: Math.min(position, duration), play: false };
@@ -182,7 +187,7 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
   const state = busy ? 'working' : error ? 'error' : out ? 'success' : 'idle';
   const label = busy
     ? (stage === 'read' ? u.reading : stage === 'mux' ? u.packing : u.working)
-    : ready ? (error ? u.retry : preview ? u.cleanPreview : u.removeWind) : u.chooseFirst;
+    : canStart ? (error ? u.retry : preview ? u.cleanPreview : u.removeWind) : u.chooseFirst;
 
   return (
     <div className="tool tool-card capability-actions" id="wind-tool" data-tool="wind-interview-cleanup" data-capability="wind-interview-cleanup" data-operation="clean" data-state={state}>
@@ -213,10 +218,10 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
       <div className="action-row">
         <button
           type="button"
-          className={file ? 'primary' : 'primary missing-input'}
+          className={canStart ? 'primary' : 'primary missing-input'}
           data-tool-primary
           data-jtbd-action="clean"
-          aria-disabled={!ready}
+          aria-disabled={!canStart}
           onClick={() => void start()}
         >{label}</button>
         {file && !busy ? <button className="text-btn" type="button" aria-expanded={more} onClick={() => setMore(!more)}>{u.moreOptions}</button> : null}

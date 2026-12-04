@@ -1,7 +1,7 @@
 import { SiteFooter, SiteHeader } from '../site/SiteChrome';
 import { uiStringsFor } from '../../lib/ui-strings';
 import { ContactForm } from './ContactForm';
-import { renderCopy, SectionText, type PageProps } from './HomePage';
+import { renderCopy, SectionText, Updated, type PageProps } from './HomePage';
 
 export default function ContactPage({ content, config, route }: PageProps) {
   const u = uiStringsFor(config.language);
@@ -21,6 +21,7 @@ export default function ContactPage({ content, config, route }: PageProps) {
         <div className="inner-head">
           <h1>{content.h1}</h1>
           <p className="lede">{renderCopy(content.heroText)}</p>
+          <Updated label={u.updated} />
         </div>
         <ContactForm u={u} />
         {content.sections.map((section) => <section className="story" key={section.id} id={section.id}><SectionText s={section} /></section>)}

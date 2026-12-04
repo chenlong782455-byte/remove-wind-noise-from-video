@@ -23,6 +23,10 @@ function checkedOn(iso: string): string {
   return date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 }
 
+export function Updated({ label }: { label: string }) {
+  return <p className="updated">{label} <time dateTime="2026-12-03">December 3, 2026</time></p>;
+}
+
 export function SectionText({ s, updated }: { s: Section; updated?: string }) {
   const table = s.table;
   const checked = table?.lastCheckedAt ? String(table.lastCheckedAt) : '';
@@ -88,6 +92,7 @@ export default function HomePage({ content, config, route }: PageProps) {
             <a className="return" href="#tool">{u.cleanVideo}</a>
           </section>
         ) : null}
+        <Updated label={u.updated} />
       </main>
       <SiteFooter config={config} />
     </>

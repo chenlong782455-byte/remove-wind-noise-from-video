@@ -212,16 +212,23 @@ button, a, input, textarea { font: inherit; }
   font-weight: 700;
 }
 .primary { background: #e8a317; color: #1c1408; min-width: min(100%, 280px); }
-.primary:hover { background: #ffc44a; box-shadow: 0 0 0 2px #c4840f; }
+.primary:hover { background: #ffc44a; box-shadow: 0 0 0 2px #c4840f; color: #1c1408; }
 .primary.missing-input,
 .primary[aria-disabled="true"],
 .primary:disabled {
-  background: #8a6a2e;
-  color: #1c1408;
+  background: #5c4514;
+  color: #f3f6f8;
   opacity: 1;
   cursor: pointer;
 }
-.primary:active { background: #c4840f; transform: translateY(2px); }
+.primary.missing-input:hover,
+.primary[aria-disabled="true"]:hover,
+.primary:disabled:hover {
+  background: #5c4514;
+  color: #f3f6f8;
+  box-shadow: none;
+}
+.primary:active { background: #c4840f; color: #1c1408; transform: translateY(2px); }
 .quiet {
   background: transparent;
   color: var(--text);
@@ -297,8 +304,10 @@ button, a, input, textarea { font: inherit; }
 
 .plan-row {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
+  width: 100%;
+  margin: 0;
 }
 .plan {
   background: var(--surface);

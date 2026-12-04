@@ -1,6 +1,6 @@
 import { SiteFooter, SiteHeader } from '../site/SiteChrome';
 import { uiStringsFor } from '../../lib/ui-strings';
-import { renderCopy, SectionText, type PageProps } from './HomePage';
+import { renderCopy, SectionText, Updated, type PageProps } from './HomePage';
 
 export default function AboutPage({ content, config, route }: PageProps) {
   const u = uiStringsFor(config.language);
@@ -20,6 +20,7 @@ export default function AboutPage({ content, config, route }: PageProps) {
         <div className="inner-head">
           <h1>{content.h1}</h1>
           <p className="lede">{renderCopy(content.heroText)}</p>
+          <Updated label={u.updated} />
         </div>
         <figure className="proof">
           <img src="/images/line-under-wind.png" alt="A spoken line drawn under a gust, with the low rumble lifted away from the words." width={960} height={540} />
