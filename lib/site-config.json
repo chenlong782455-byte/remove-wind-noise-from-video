@@ -235,7 +235,7 @@
   },
   "visual": {
     "layoutArchetype": "One audition stage under a short claim, then the editor's qu",
-    "navigationModel": "Logo left, Home Pricing How it works grouped, Sign in at the",
+    "navigationModel": "Logo on the left, navigation grouped, Choose a video on the right",
     "heroComposition": "One line and one sentence on the sea field, the stage fillin",
     "radiusFamily": "10px on the stage and buttons",
     "buttonGeometry": "48px tall flat rectangles, 10px corners, one filled accent p",

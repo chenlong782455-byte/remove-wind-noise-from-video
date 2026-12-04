@@ -8,38 +8,6 @@
       "label": "Try a short clip",
       "href": "/",
       "primary": false
-    },
-    {
-      "label": "Choose Editor · $8 today",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "editor",
-      "provider": "stripe"
-    },
-    {
-      "label": "Choose Studio · $29 today",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio",
-      "provider": "stripe"
-    },
-    {
-      "label": "Choose Editor · $80 today",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "editor-annual",
-      "provider": "stripe"
-    },
-    {
-      "label": "Choose Studio · $290 today",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio-annual",
-      "provider": "stripe"
     }
   ],
   "sections": [

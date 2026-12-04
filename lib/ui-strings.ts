@@ -43,7 +43,6 @@ export type UiStrings = {
   failedMessage: string;
   replyEmail: string;
   contactMessage: string;
-  signIn: string;
   menu: string;
   openMenu: string;
   closeMenu: string;
@@ -147,7 +146,6 @@ const en: UiStrings = {
   failedMessage: "The message was not saved. Try again.",
   replyEmail: "Reply email",
   contactMessage: "Message",
-  signIn: "Sign in",
   menu: "Menu",
   openMenu: "Menu",
   closeMenu: "Close menu",
