@@ -57,7 +57,7 @@ export function WindTool({u}: {u: UiStrings}) {
     {error && <p className="error" role="alert" data-error-kind={error} data-tool-output>{note}</p>}
     {info?.clipping && <p className="warn">{u.clippingWarn}</p>}
     {preview && <p className="small">{u.previewHint}</p>}
-    <div className="action-row"><button type="button" className="primary" data-tool-primary data-jtbd-action="clean" aria-disabled={!ready} onClick={()=>void start()}>{busy?(stage==='reading'?u.reading:u.working):ready?(error?u.retry:preview?u.cleanPreview:u.removeWind):u.chooseFirst}</button>
+    <div className="action-row"><button type="button" className={file ? 'primary' : 'primary missing-input'} data-tool-primary data-jtbd-action="clean" aria-disabled={!!file && !ready} onClick={()=>void start()}>{busy?(stage==='reading'?u.reading:u.working):ready?(error?u.retry:preview?u.cleanPreview:u.removeWind):u.chooseFirst}</button>
       {file && !busy && <button className="text-btn" type="button" aria-expanded={more} onClick={()=>setMore(!more)}>{u.moreOptions}</button>}
       {busy && <button type="button" className="text-btn" onClick={cancel}>{u.cancel}</button>}
     </div>
