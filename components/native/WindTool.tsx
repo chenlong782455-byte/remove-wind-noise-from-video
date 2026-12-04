@@ -4,7 +4,6 @@ import type { UiStrings } from '../../lib/ui-strings';
 import {
   FREE_SECONDS,
   inspectClip,
-  previewClean,
   processClip,
   type ClipInfo,
   type PlanId,
@@ -34,15 +33,33 @@ function codeOf(err: unknown): WindErrorCode {
   return 'failed';
 }
 
+async function listeningCopy(blob: Blob) {
+  const { Input, BlobSource, ALL_FORMATS, Output, BufferTarget, WavOutputFormat, Conversion } = await import('mediabunny');
+  const input = new Input({ source: new BlobSource(blob), formats: ALL_FORMATS });
+  try {
+    const target = new BufferTarget();
+    const output = new Output({ format: new WavOutputFormat(), target });
+    const conversion = await Conversion.init({ input, output, tracks: 'primary', video: { discard: true }, audio: { codec: 'pcm-s16' } });
+    if (!conversion.isValid) throw new Error('No playable audio track');
+    await conversion.execute();
+    if (!target.buffer) throw new Error('Empty audio track');
+    return new Blob([target.buffer], { type: 'audio/wav' });
+  } finally { input.dispose(); }
+}
+
 export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) {
   const picker = useRef<HTMLInputElement>(null);
   const choose = useRef<HTMLButtonElement>(null);
   const player = useRef<HTMLVideoElement>(null);
+  const wantsPlay = useRef(false);
   const job = useRef<AbortController | null>(null);
   const [file, setFile] = useState<File | null>(null);
   const [info, setInfo] = useState<ClipInfo | null>(null);
   const [src, setSrc] = useState('');
   const [out, setOut] = useState('');
+  const [audioOnly, setAudioOnly] = useState(false);
+  const [listenUrl, setListenUrl] = useState('');
+  const cleanedBlob = useRef<Blob | null>(null);
   const [mode, setMode] = useState<'original' | 'cleaned'>('cleaned');
   const [stage, setStage] = useState<Stage>('idle');
   const [progress, setProgress] = useState(0);
@@ -52,6 +69,7 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
   const [over, setOver] = useState(false);
   const [more, setMore] = useState(false);
   const [strength, setStrength] = useState(30);
+  const [appliedStrength, setAppliedStrength] = useState(30);
   const [playing, setPlaying] = useState(false);
   const [position, setPosition] = useState(0);
   const [clipped, setClipped] = useState(false);
@@ -60,6 +78,19 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
   useEffect(() => () => { job.current?.abort(); }, []);
   useEffect(() => () => { if (src) URL.revokeObjectURL(src); }, [src]);
   useEffect(() => () => { if (out) URL.revokeObjectURL(out); }, [out]);
+
+  useEffect(() => {
+    if (!audioOnly || !out || !file) return;
+    const blob = mode === 'cleaned' ? cleanedBlob.current : file;
+    if (!blob) return;
+    let live = true;
+    let url = '';
+    setListenUrl('');
+    void listeningCopy(blob).then(copy => {
+      if (live) { url = URL.createObjectURL(copy); setListenUrl(url); }
+    }).catch(() => { if (live) setPlayError(true); });
+    return () => { live = false; if (url) URL.revokeObjectURL(url); };
+  }, [audioOnly, out, file, mode]);
 
   const preview = !!info && info.duration > FREE_SECONDS && plan === 'free';
   const duration = info ? (preview ? FREE_SECONDS : info.duration) : 0;
@@ -89,10 +120,14 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
   async function take(next: File) {
     const c = newJob();
     resume.current = null;
+    wantsPlay.current = false;
     setFile(next);
     setInfo(null);
     setSrc('');
     setOut('');
+    setAudioOnly(false);
+    setListenUrl('');
+    cleanedBlob.current = null;
     setError(null);
     setClipped(false);
     setStage('read');
@@ -103,6 +138,11 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
     setMore(false);
     setStrength(30);
     try {
+      // A truncated first ISO media box is corruption, not a missing audio track.
+      const header = new DataView(await next.slice(0, 8).arrayBuffer());
+      if (header.byteLength === 8 && header.getUint32(4) === 0x66747970 && header.getUint32(0) > next.size) {
+        throw Object.assign(new Error(), { code: 'corrupt' });
+      }
       const facts = await inspectClip(next, plan);
       if (c.signal.aborted) return;
       setInfo(facts);
@@ -119,13 +159,17 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
     if (!file) { setError('no-file'); choose.current?.focus(); return; }
     if (busy || error === 'too-long') return;
     if (!info || error) {
-      setError(error ?? 'no-audio');
+      setError(error ?? 'corrupt');
       return;
     }
     const c = newJob();
     const started = performance.now();
+    wantsPlay.current = false;
     resume.current = { time: Math.min(position, duration), play: false };
     setOut('');
+    setAudioOnly(false);
+    setListenUrl('');
+    cleanedBlob.current = null;
     setError(null);
     setPlayError(false);
     setStage('process');
@@ -143,7 +187,9 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
       }, c.signal);
       if (c.signal.aborted) return;
       setMode('cleaned');
+      setAppliedStrength(strength);
       setClipped(result.clipped);
+      cleanedBlob.current = result.blob;
       setOut(URL.createObjectURL(result.blob));
     } catch (e) {
       if (c.signal.aborted || (e instanceof DOMException && e.name === 'AbortError')) return;
@@ -153,21 +199,14 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
     }
   }
 
-  async function hearAgain() {
-    if (!file) return;
-    const c = newJob();
-    setStage('process');
-    setError(null);
-    try {
-      const heard = await previewClean(file, strength, position, 8, c.signal);
-      if (c.signal.aborted) return;
-      setClipped(heard.clipped || clipped);
+  function hearAgain() {
+    const v = player.current;
+    if (!v) return;
+    if (mode === 'original') {
+      resume.current = { time: v.currentTime, play: true };
       setMode('cleaned');
-      setOut(heard.url);
-    } catch (e) {
-      if (!c.signal.aborted && !(e instanceof DOMException && e.name === 'AbortError')) setError(codeOf(e));
-    } finally {
-      if (!c.signal.aborted) setStage('idle');
+    } else {
+      play(v);
     }
   }
 
@@ -179,7 +218,10 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
     setMode(next);
   }
 
-  function play(v: HTMLVideoElement) {
+  function play(v: HTMLMediaElement) {
+    wantsPlay.current = true;
+    setPlayError(false);
+    if (audioOnly && !listenUrl) return;
     if (duration > 0 && v.currentTime >= duration - 0.04) v.currentTime = 0;
     void v.play().catch((e: DOMException) => { if (e.name !== 'AbortError') setPlayError(true); });
   }
@@ -236,7 +278,7 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
             min={0}
             max={100}
             value={strength}
-            onChange={(e) => { setStrength(Number(e.target.value)); player.current?.pause(); setOut(''); }}
+            onChange={(e) => { setStrength(Number(e.target.value)); wantsPlay.current = false; player.current?.pause(); }}
           />
           <span className="small">{u.moreBody}</span>
         </label>
@@ -259,15 +301,24 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
       </svg>
       {out ? (
         <div className="result" data-tool-output data-state="success">
+          {audioOnly ? <p className="small" role="status">{listenUrl ? 'Audio preview · the download keeps the video.' : 'Preparing an audio preview for this browser…'}</p> : null}
           <video
             ref={player}
+            preload="auto"
+            onError={e => {
+              if (!audioOnly) {
+                resume.current = { time: position, play: wantsPlay.current || !e.currentTarget.paused };
+                setAudioOnly(true); setPlayError(false); setPlaying(false);
+              } else if (listenUrl) setPlayError(true);
+            }}
             playsInline
-            src={mode === 'cleaned' ? out : src}
+            src={audioOnly ? listenUrl || undefined : mode === 'cleaned' ? out : src}
             onLoadedMetadata={(e) => {
               const v = e.currentTarget;
               const r = resume.current;
               resume.current = null;
-              if (r) { v.currentTime = Math.min(r.time, duration || v.duration); if (r.play) play(v); }
+              if (r && r.time > 0) v.currentTime = Math.min(r.time, duration || v.duration);
+              if (r?.play || wantsPlay.current) play(v);
             }}
             onTimeUpdate={(e) => {
               const v = e.currentTarget;
@@ -276,17 +327,21 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
             }}
             onPlay={() => setPlaying(true)}
             onPause={() => setPlaying(false)}
-            onEnded={() => setPlaying(false)}
+            onEnded={() => { wantsPlay.current = false; setPlaying(false); }}
           />
           <div className="listen-panel">
             <p className="done" role="status">{preview ? u.previewReady : u.doneNote}</p>
-            <div className="hear" role="group" aria-label={u.compare}>
+            {strength !== appliedStrength ? <p className="small">{u.cleaned}: {appliedStrength}% · {u.removeWind}: {strength}%</p> : null}
+            <div className="hear" role="radiogroup" aria-label={u.compare}>
               {(['original', 'cleaned'] as const).map((v) => (
-                <button type="button" key={v} aria-pressed={mode === v} onClick={() => switchMode(v)}>{v === 'original' ? u.original : u.cleaned}</button>
+                <label key={v} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4em', minHeight: 44, cursor: 'pointer' }}>
+                  <input type="radio" name="wind-preview-track" value={v} checked={mode === v} onChange={() => switchMode(v)} />
+                  {v === 'original' ? u.original : u.cleaned}
+                </label>
               ))}
             </div>
             <div className="player-row">
-              <button type="button" className="play" aria-label={playing ? u.pause : u.play} onClick={() => { const v = player.current; if (v) v.paused ? play(v) : v.pause(); }}>{playing ? u.pause : u.play}</button>
+              <button type="button" className="play" aria-label={playing ? u.pause : u.play} onClick={() => { const v = player.current; if (!v) return; if (v.paused) play(v); else { wantsPlay.current = false; v.pause(); } }}>{playing ? u.pause : u.play}</button>
               <label>
                 <span>{u.seek} <output>{clock(position)} / {clock(duration)}</output></span>
                 <input type="range" min={0} max={duration || 0} step={0.01} value={position} onChange={(e) => { const t = Number(e.target.value); if (player.current) player.current.currentTime = t; setPosition(t); }} />

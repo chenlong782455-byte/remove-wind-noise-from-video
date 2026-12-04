@@ -21,6 +21,7 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
+- 2026-12-04 · For the free-first launch, remove unused checkout components as well as the pricing buy actions; keep the Worker’s paused-sales contract. — why: The entry-point check found checkout markup in an unimported paywall even though no exported page rendered it. (from run_fbb25d2b-9c9)
 - 2026-12-04 · Fixing TS5097 from a check excerpt's named files is not enough: enumerate every error in the full list, grep the whole tree for import paths ending in .ts/.tsx, and run the typecheck to zero before finishing. — why: The first repair fixed only the 4 excerpted files; the gate failed again on 12 errors in 4 files, two of them (ContactPage, PricingPage) never named in the first brief. (from run_e83d7830-1d3)
 - 2026-12-04 · 验收用的选片必须有可解码的画面和音轨；无文件、无音轨和文件损坏要分别测试，不能把坏片当成功。 — why: 原两秒成功样本只有 12 字节的 MP4 文件头，而名为无音轨的样本实际上没有选片。 (from run_e83d7830-1d3)
 - 2026-12-03 · Native page components must import sibling modules without a .tsx (or .ts) extension. Next typecheck rejects extensioned imports unless allowImportingTsExtensions is on, and that flag must stay off. — why: Build run ver_d30a06e2-154 failed only on TS5097 in AboutPage, PrivacyPage, RefundPage, and TermsPage lines 1–2. (from run_d30a06e2-154)
