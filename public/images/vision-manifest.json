@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-03T17:11:30.599Z",
+  "assets": {
+    "/images/line-under-wind.png": {
+      "path": "/images/line-under-wind.png",
+      "width": 1248,
+      "height": 832,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#0d100e",
+        "#15130e",
+        "#1a1a16",
+        "#090e0f",
+        "#251a12"
+      ],
+      "contentDescription": "A hand holds a smartphone showing an outdoor interview of a man in a field, with a foam lav mic blown sideways by wind and an audio waveform below.",
+      "subjectTags": [
+        "smartphone",
+        "hand",
+        "interview",
+        "lav mic",
+        "wind",
+        "audio waveform"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 86,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-03T17:11:30.599Z",
+      "sourceEtag": "f28a2af2c5a81b80318dbe4eba3407a7"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-03T17:11:30.599Z"
+  }
+}
