@@ -41,6 +41,7 @@ export default function HomePage({ content, config, route }: PageProps) {
         <section className="wrap hero" id="tool">
           <div className="hero-copy">
             <h1>{content.h1}</h1>
+            <p className="updated"><time dateTime="2026-12-03">{u.updated}</time></p>
             <p className="lede">{renderCopy(content.heroText)}</p>
           </div>
           <WindTool u={u} />

@@ -63,7 +63,7 @@ export default function PricingPage({ content, config, route }: PageProps) {
                 <ul>{plan.points.map((point) => <li key={point}>{point}</li>)}</ul>
                 {plan.id === 'free'
                   ? <a className="quiet" href="/#tool">{u.startFree}</a>
-                  : <a className="primary" href="/contact/" data-product={product}>{u.billingSoon}</a>}
+                  : <span className="soon">{u.billingSoon}</span>}
               </article>
             );
           })}

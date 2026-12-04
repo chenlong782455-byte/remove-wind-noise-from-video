@@ -1,12 +1,15 @@
 'use client';
 
 import { useState } from 'react';
+import { usePathname } from 'next/navigation';
 import type { SiteConfig, Route } from '../../lib/site-config';
 import { uiStringsFor } from '../../lib/ui-strings';
 
-export function SiteHeader({ config, route }: { config: SiteConfig; route: Route }) {
+export function SiteHeader({ config, route, currentPath }: { config: SiteConfig; route?: Route; currentPath?: string }) {
   const u = uiStringsFor(config.language);
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const here = currentPath || pathname || route?.path || '/';
   const nav = config.nav;
   return (
     <header className="site-header">
@@ -21,7 +24,7 @@ export function SiteHeader({ config, route }: { config: SiteConfig; route: Route
         </button>
         <nav id="site-nav" className={open ? 'nav-group open' : 'nav-group'} aria-label={u.navigationMenu}>
           {nav.map((item) => (
-            <a key={item.href} href={item.href} aria-current={item.href === route.path ? 'page' : undefined}>{item.label}</a>
+            <a key={item.href} href={item.href} aria-current={item.href === here ? 'page' : undefined}>{item.label}</a>
           ))}
         </nav>
         <a className="header-action" href="/#tool">{u.chooseVideo}</a>

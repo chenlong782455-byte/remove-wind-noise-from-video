@@ -1,4 +1,10 @@
 export type UiStrings = {
+  cancelledNote: string;
+  previewHint: string;
+  cleanPreview: string;
+  secondsLeft: string;
+  previewReady: string;
+  playbackUnsupported: string;
   chooseVideo: string;
   dropHint: string;
   fileMeta: string;
@@ -92,10 +98,17 @@ export type UiStrings = {
   seePlans: string;
   chooseFirst: string;
   samePosition: string;
+  updated: string;
   moreBody: string;
 };
 
 const en: UiStrings = {
+  cancelledNote: "Cancelled. Your video is still here.",
+  previewHint: "Free exports cover videos up to one minute. Hear the first minute here, or trim the source for a free download.",
+  cleanPreview: "Clean the first minute",
+  secondsLeft: "seconds remaining",
+  previewReady: "First minute ready to compare",
+  playbackUnsupported: "This browser could not play the picture or audio. Try the file in another browser.",
   chooseVideo: "Choose video",
   dropHint: "Drop an interview video, or choose one from your device.",
   fileMeta: "{name} · {duration} · {size}",
@@ -189,6 +202,7 @@ const en: UiStrings = {
   seePlans: "See plans",
   chooseFirst: "Choose a video first",
   samePosition: "Same position in both versions",
+  updated: "Updated 3 December 2026",
   moreBody: "A higher strength cuts more low rumble and can thin the voice. The default is gentle.",
 };
 
