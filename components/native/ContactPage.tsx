@@ -1,5 +1,23 @@
-import {SiteHeader,SiteFooter} from '../site/SiteChrome';
-import {SectionText,renderCopy,type PageProps} from './HomePage';
-import {ContactForm} from './ContactForm';
-import {uiStringsFor} from '../../lib/ui-strings';
-export default function ContactPage({content,config,route}:PageProps){return <><SiteHeader config={config} route={route}/><main id="main-content" className="wrap inner contact"><div className="inner-head"><h1>{content.h1}</h1><p className="lede">{renderCopy(content.heroText)}</p></div><ContactForm u={uiStringsFor(config.language)}/>{content.sections.map(s=><section className="story" key={s.id} id={s.id}><SectionText s={s}/></section>)}{content.faq?.map(q=><details key={q.question}><summary>{q.question}</summary><p>{renderCopy(q.answer)}</p></details>)}{content.ctas.map(c=><a key={c.href} href={c.href}>{c.label}</a>)}</main><SiteFooter config={config}/></>}
+import { SiteFooter, SiteHeader } from '../site/SiteChrome';
+import { uiStringsFor } from '../../lib/ui-strings';
+import { ContactForm } from './ContactForm';
+import { renderCopy, SectionText, type PageProps } from './HomePage';
+
+export default function ContactPage({ content, config, route }: PageProps) {
+  const u = uiStringsFor(config.language);
+  return (
+    <>
+      <SiteHeader config={config} route={route} />
+      <main id="main-content" className="wrap inner contact">
+        <div className="inner-head">
+          <h1>{content.h1}</h1>
+          <p className="lede">{renderCopy(content.heroText)}</p>
+        </div>
+        <ContactForm u={u} />
+        {content.sections.map((section) => <section className="story" key={section.id} id={section.id}><SectionText s={section} /></section>)}
+        {content.faq?.map((item) => <details key={item.question}><summary>{item.question}</summary><p>{renderCopy(item.answer)}</p></details>)}
+      </main>
+      <SiteFooter config={config} />
+    </>
+  );
+}

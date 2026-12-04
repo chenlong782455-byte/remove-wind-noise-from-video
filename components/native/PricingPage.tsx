@@ -1,40 +1,83 @@
 'use client';
-import {useState} from 'react';
-import type {PageContent} from '../../lib/content';
-import type {SiteConfig,Route} from '../../lib/site-config';
-import {uiStringsFor} from '../../lib/ui-strings';
-import {SiteHeader,SiteFooter} from '../site/SiteChrome';
-import {Inline,renderCopy} from './HomePage';
 
-type Plan={id:string;name:string;price:string;charged:string;body:string;href:string};
-const monthly:Plan[]=[
- {id:'free',name:'Free',price:'$0',charged:'',body:'$0. Save a complete short clip without signing in.',href:'/#tool'},
- {id:'editor',name:'Editor',price:'$8',charged:'per month',body:'Bring a full interview back into your weekly edit. $8 today, then $8 a month until canceled.',href:'/pricing/'},
- {id:'studio',name:'Studio',price:'$29',charged:'per month',body:'Finish long takes without splitting them across exports. $29 today, then $29 a month until canceled.',href:'/pricing/'}
+import { useState } from 'react';
+import { uiStringsFor } from '../../lib/ui-strings';
+import { SiteFooter, SiteHeader } from '../site/SiteChrome';
+import { renderCopy, SectionText, type PageProps } from './HomePage';
+
+const PLANS = [
+  {
+    id: 'free',
+    name: 'Free',
+    month: 0,
+    year: 0,
+    lead: 'Hear the difference on your own clip, and keep a short one.',
+    points: ['Up to one minute per clip', 'No sign-in for a short export', 'No watermark'],
+  },
+  {
+    id: 'editor',
+    name: 'Editor',
+    month: 8,
+    year: 80,
+    lead: 'Bring the whole interview back to your edit without uploading it.',
+    points: ['Up to 30 minutes per clip', '360 minutes a month', 'Cancel anytime'],
+  },
+  {
+    id: 'studio',
+    name: 'Studio',
+    month: 29,
+    year: 290,
+    lead: 'Finish longer interviews without splitting them across exports.',
+    points: ['Up to 60 minutes per video', '1,800 minutes a month', 'Cancel anytime'],
+  },
 ];
-const annual:Plan[]=[
- {id:'free',name:'Free',price:'$0',charged:'',body:'$0. Save a complete short clip without signing in.',href:'/#tool'},
- {id:'editor-annual',name:'Editor',price:'$6.67',charged:'per month · $80 billed yearly · save 17%',body:'$6.67 per month equivalent. Pay $80 today, then $80 a year until canceled.',href:'/pricing/'},
- {id:'studio-annual',name:'Studio',price:'$24.17',charged:'per month · $290 billed yearly · save 17%',body:'$24.17 per month equivalent. Pay $290 today, then $290 a year until canceled.',href:'/pricing/'}
-];
-function Cards({plans,u}:{plans:Plan[];u:ReturnType<typeof uiStringsFor>}){
- return <div className="plan-grid">{plans.map(p=><article className={'plan-card'+(p.id.startsWith('editor')?' recommended':'')} key={p.id}>
-  {p.id.startsWith('editor')&&<p className="recommendation">{u.recommended}</p>}
-  <h3>{p.name}</h3><p className="price">{p.price}</p>{p.charged&&<p className="billing-terms">{p.charged}</p>}
-  <p><Inline text={p.body}/></p>
-  {p.id==='free'?<a className="secondary" href="/#tool">{u.startFree}</a>:<span className="soon">{u.comingSoon}</span>}
- </article>)}</div>
-}
-export default function PricingPage({content,config,route}:{content:PageContent;config:SiteConfig;route:Route}){
- const u=uiStringsFor(config.language);const [yearly,setYearly]=useState(false);
- return <><SiteHeader config={config} route={route}/><main className="wrap pricing-page" id="main-content">
-  <header className="page-intro"><h1>{content.h1}</h1><p className="lede">{renderCopy(content.heroText)}</p></header>
-  {content.sections.map(s=><section id={s.id} className={'pricing-'+s.id} key={s.id}>
-   <h2>{s.title}</h2><p><Inline text={s.body}/></p>
-   {s.id==='plans'&&<><div className="billing-toggle" role="group" aria-label={u.billingPeriod}><button type="button" aria-pressed={!yearly} onClick={()=>setYearly(false)}>{u.monthly}</button><button type="button" aria-pressed={yearly} onClick={()=>setYearly(true)}>{u.yearlySave}</button></div><div hidden={yearly}><Cards plans={monthly} u={u}/></div><div hidden={!yearly}><Cards plans={annual} u={u}/></div></>}
-   {s.table&&<div className="table-scroll"><table><caption>{s.table.caption}</caption><thead><tr>{s.table.columns.map(c=><th key={c} scope="col">{c}</th>)}</tr></thead><tbody>{s.table.rows.map((r,i)=><tr key={i}>{r.cells.map((c,j)=>j===0?<th scope="row" key={j}>{c}</th>:<td key={j}>{c}</td>)}</tr>)}</tbody></table>{s.table.lastCheckedAt&&<p className="smallprint">{u.checkedOn} <time dateTime={s.table.lastCheckedAt}>{s.table.lastCheckedAt.slice(0,10)}</time></p>}</div>}
-   {s.id==='faq'&&<div className="faq-list">{content.faq?.map(f=><details key={f.question}><summary>{f.question}</summary><p><Inline text={f.answer}/></p></details>)}</div>}
-  </section>)}
-  <p className="pricing-support"><Inline text={content.ctas?.[0]?.label||''}/> <a href="/refund/">{u.refundPolicy}</a> · <a href="/contact/">{u.contactUs}</a></p>
- </main><SiteFooter config={config}/></>
+
+export default function PricingPage({ content, config, route }: PageProps) {
+  const u = uiStringsFor(config.language);
+  const [yearly, setYearly] = useState(false);
+  const checked = content.sections.find((section) => section.table?.lastCheckedAt)?.table?.lastCheckedAt;
+  return (
+    <>
+      <SiteHeader config={config} route={route} />
+      <main id="main-content" className="wrap inner pricing">
+        <div className="inner-head">
+          <h1>{content.h1}</h1>
+          <p className="lede">{renderCopy(content.heroText)}</p>
+        </div>
+        <div className="billing" role="group" aria-label={u.billingPeriod}>
+          <button type="button" aria-pressed={!yearly} onClick={() => setYearly(false)}>{u.monthly}</button>
+          <button type="button" aria-pressed={yearly} onClick={() => setYearly(true)}>{u.yearlySave}</button>
+        </div>
+        <div className="plan-row">
+          {PLANS.map((plan) => {
+            const figure = plan.id === 'free' ? 0 : yearly ? Math.round(plan.year / 12) : plan.month;
+            const product = plan.id === 'free' ? '' : yearly ? `${plan.id}-annual` : plan.id;
+            return (
+              <article className={plan.id === 'editor' ? 'plan recommended' : 'plan'} key={plan.id} data-shipsite-plan={plan.id}>
+                <h2>{plan.name}</h2>
+                {plan.id === 'editor' ? <p className="mark">{u.recommended}</p> : null}
+                <p className="lead">{plan.lead}</p>
+                <p className="figure">${figure}{plan.id === 'free' ? '' : <span> /mo</span>}</p>
+                {plan.id !== 'free' && yearly ? <p className="terms">Save about 17%. Billed ${plan.year} yearly.</p> : null}
+                {plan.id !== 'free' && !yearly ? <p className="terms">Billed ${plan.month} each month.</p> : null}
+                <ul>{plan.points.map((point) => <li key={point}>{point}</li>)}</ul>
+                {plan.id === 'free'
+                  ? <a className="quiet" href="/#tool">{u.startFree}</a>
+                  : <a className="primary" href="/contact/" data-product={product}>{u.billingSoon}</a>}
+              </article>
+            );
+          })}
+        </div>
+        {content.sections.map((section) => (
+          <section className="story" key={section.id} id={section.id}>
+            <SectionText s={section} />
+            {checked && section.id === 'comparison' ? <p className="checked"><time dateTime={String(checked)}>{u.checkedOn} {String(checked)}</time></p> : null}
+          </section>
+        ))}
+        {content.faq?.length ? content.faq.map((item) => <details key={item.question}><summary>{item.question}</summary><p>{renderCopy(item.answer)}</p></details>) : null}
+        <p className="trust"><a href="/refund/">{u.refundPolicy}</a> · <a href="/contact/">{u.contactUs}</a></p>
+      </main>
+      <SiteFooter config={config} />
+    </>
+  );
 }

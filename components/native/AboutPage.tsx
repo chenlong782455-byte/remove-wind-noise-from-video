@@ -1,3 +1,26 @@
-import {SiteHeader,SiteFooter} from '../site/SiteChrome';
-import {SectionText,renderCopy,type PageProps} from './HomePage';
-export default function AboutPage({content,config,route}:PageProps){return <><SiteHeader config={config} route={route}/><main id="main" className="wrap inner about"><div className="inner-head"><h1>{content.h1}</h1><p className="lede">{renderCopy(content.heroText)}</p></div>{content.sections.map(s=><section className="story" key={s.id} id={s.id}><SectionText s={s}/></section>)}{content.faq?.map(q=><details key={q.question}><summary>{q.question}</summary><p>{renderCopy(q.answer)}</p></details>)}{content.ctas.filter(c=>c.action!=="checkout"&&!c.product&&!c.href.startsWith("/api/pay/")).map(c=><a key={c.href} href={c.href}>{c.label}</a>)}</main><SiteFooter config={config}/></>}
+import { SiteFooter, SiteHeader } from '../site/SiteChrome';
+import { uiStringsFor } from '../../lib/ui-strings';
+import { renderCopy, SectionText, type PageProps } from './HomePage';
+
+export default function AboutPage({ content, config, route }: PageProps) {
+  const u = uiStringsFor(config.language);
+  return (
+    <>
+      <SiteHeader config={config} route={route} />
+      <main id="main-content" className="wrap inner about">
+        <div className="inner-head">
+          <h1>{content.h1}</h1>
+          <p className="lede">{renderCopy(content.heroText)}</p>
+        </div>
+        <figure className="proof">
+          <img src="/images/line-under-wind.png" alt="A spoken line drawn under a gust, with the low rumble lifted away from the words." width={960} height={540} />
+          <figcaption>The low gust sits under the spoken line. The cleanup lifts that rumble so the words stay.</figcaption>
+        </figure>
+        {content.sections.map((section) => <section className="story" key={section.id} id={section.id}><SectionText s={section} /></section>)}
+        {content.faq?.map((item) => <details key={item.question}><summary>{item.question}</summary><p>{renderCopy(item.answer)}</p></details>)}
+        <p className="return-row"><a className="return" href="/#tool">{u.cleanVideo}</a></p>
+      </main>
+      <SiteFooter config={config} />
+    </>
+  );
+}

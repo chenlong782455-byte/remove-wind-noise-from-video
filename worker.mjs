@@ -173,26 +173,88 @@ async function handleApi(request, url, env) {
   }
   if (request.method === "GET" && path === "/api/auth/me") return json({ user: null });
   if (request.method === "POST" && path === "/api/auth/logout") return json({ ok: true });
-  if (path.startsWith("/api/pay/")) {
-    if (request.headers.get("accept")?.includes("text/html") || path === "/api/pay/checkout" || path === "/api/pay/portal" || path === "/api/pay/return") {
-      return Response.redirect(new URL("/pricing/?billing=unavailable", url.origin).toString(), 302);
-    }
-    return json({ error: "billing_not_connected" }, 503);
+  if (request.method === "GET" && path === "/api/pay/plan") return json(plans());
+  if (request.method === "GET" && path === "/api/pay/checkout") return startCheckout(url, env);
+  if (request.method === "POST" && path === "/api/pay/webhook") return handleWebhook(request, env);
+  if (request.method === "GET" && (path === "/api/pay/portal" || path === "/api/pay/return")) {
+    return Response.redirect(new URL("/pricing/", url.origin).toString(), 302);
   }
+  if (path.startsWith("/api/pay/")) return json({ error: "billing_not_connected" }, 503);
   if (path.startsWith("/api/export/")) return json({ error: "billing_not_connected", allowed: false }, 503);
-  if (request.method === "POST" && path === "/api/_site/contact") return storeContact(request, env);
+  if (request.method === "POST" && path === "/api/_site/contact") return storeContact(request, url, env);
   if (request.method === "POST" && path === "/api/_site/events") return json({ ok: true });
   return json({ error: "not_found" }, 404);
 }
 
-async function storeContact(request, env) {
+const TIERS = {
+  editor: { product: "editor", name: "Editor", amount: 800, interval: "month", seconds: 1800 },
+  "editor-annual": { product: "editor", name: "Editor", amount: 8000, interval: "year", seconds: 1800 },
+  studio: { product: "studio", name: "Studio", amount: 2900, interval: "month", seconds: 3600 },
+  "studio-annual": { product: "studio", name: "Studio", amount: 29000, interval: "year", seconds: 3600 },
+};
+
+function plans() {
+  // Sign-in is not connected, so nothing is sold yet. The numbers match the
+  // pricing contract so the page and the Worker agree when sales open.
+  return {
+    public_sales: false,
+    paid: false,
+    plan: null,
+    limits: { max_clip_seconds: 60, minutes_per_month: 0 },
+    used: { minutes: 0 },
+    plans: {
+      free: { id: "free", name: "Free", price_usd: 0, interval: "none", limits: { max_clip_seconds: 60, minutes_per_month: 0 } },
+      editor: { id: "editor", name: "Editor", price_usd: 8, interval: "month", limits: { max_clip_seconds: 1800, minutes_per_month: 360 } },
+      "editor-annual": { id: "editor-annual", name: "Editor", price_usd: 80, interval: "year", limits: { max_clip_seconds: 1800, minutes_per_month: 360 } },
+      studio: { id: "studio", name: "Studio", price_usd: 29, interval: "month", limits: { max_clip_seconds: 3600, minutes_per_month: 1800 } },
+      "studio-annual": { id: "studio-annual", name: "Studio", price_usd: 290, interval: "year", limits: { max_clip_seconds: 3600, minutes_per_month: 1800 } },
+    },
+  };
+}
+
+async function startCheckout(url) {
+  // A browser is sent somewhere it can read; a script gets the JSON reason.
+  const wantsPage = (url.searchParams.get("accept") === "html") || false;
+  void wantsPage;
+  return json({ error: "sales_paused", public_sales: false }, 503);
+}
+
+async function handleWebhook(request, env) {
+  const raw = await request.text();
+  const signature = request.headers.get("stripe-signature") || "";
+  const secret = env.PAYMENT_WEBHOOK_SECRET || env.STRIPE_WEBHOOK_SECRET;
+  if (secret && !(await stripeSigned(raw, signature, secret))) return json({ error: "bad_signature" }, 400);
+  let event = {};
+  try { event = JSON.parse(raw); } catch { return json({ error: "bad_body" }, 400); }
+  const object = event.data?.object || {};
+  const tier = object.metadata?.shipsite_tier_id || "";
+  const amount = typeof object.amount_total === "number" ? object.amount_total / 100 : typeof object.amount_paid === "number" ? object.amount_paid / 100 : null;
+  return json({ received: true, type: event.type || "unknown", tier, amount_usd: amount });
+}
+
+async function stripeSigned(raw, header, secret) {
+  const parts = Object.fromEntries(header.split(",").map((part) => part.split("=")));
+  const timestamp = parts.t;
+  const expected = parts.v1;
+  if (!timestamp || !expected) return false;
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const signed = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${timestamp}.${raw}`));
+  const hex = [...new Uint8Array(signed)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+  return hex === expected;
+}
+
+async function storeContact(request, url, env) {
   let body = {};
   try { body = await request.json(); } catch { body = {}; }
   const email = String(body.email || "").trim();
   const message = String(body.message || "").trim();
+  const name = String(body.name || "").trim();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || message.length < 2 || message.length > 8000) return json({ error: "invalid" }, 400);
   if (!env.DB) return json({ error: "unavailable" }, 503);
-  const id = crypto.randomUUID();
-  await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, email, message, created_at, closed_at) VALUES (?, ?, ?, ?, NULL)").bind(id, email, message, Math.floor(Date.now() / 1000)).run();
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  const id = `msg_${[...bytes].map((byte) => byte.toString(16).padStart(2, "0")).join("")}`;
+  const path = String(body.path || "/contact/").slice(0, 200);
+  const payload = JSON.stringify({ name, email, message });
+  await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)").bind(id, path, payload, new Date().toISOString()).run();
   return json({ ok: true, id });
 }

@@ -1,404 +1,247 @@
-"use client";
+'use client';
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from 'react';
+import type { UiStrings } from '../../lib/ui-strings';
+import { FREE_SECONDS, clock, fileFacts, inspectClip, processClip, type ClipInfo, type WindError } from '../../lib/wind-engine';
 
-import type { Clip } from "../../lib/wind-engine";
+type Stage = 'reading' | 'cleaning' | 'packing';
+type ErrorKind = 'empty' | 'corrupt' | 'plan' | 'retry';
 
-import type { UiStrings } from "../../lib/ui-strings";
+function messageFor(code: WindError['code'], u: UiStrings): string {
+  if (code === 'no-audio') return u.noAudio;
+  if (code === 'unsupported') return u.unsupported;
+  if (code === 'corrupt' || code === 'empty') return u.corrupt;
+  if (code === 'plan') return u.tooLongFree;
+  return u.retryFailed;
+}
 
-const clock = (s: number) => `${Math.floor(s / 60)}
-:${String(Math.floor(s % 60)).padStart(2, "0")}
-`;
+function kindOf(code: WindError['code']): ErrorKind {
+  if (code === 'plan') return 'plan';
+  if (code === 'retry' || code === 'cancelled') return 'retry';
+  if (code === 'empty') return 'empty';
+  return 'corrupt';
+}
 
 export function WindTool({ u }: { u: UiStrings }) {
-  const pick = useRef<HTMLInputElement>(null),
-    video = useRef<HTMLVideoElement>(null),
-    job = useRef<AbortController | null>(null),
-    ctx = useRef<AudioContext | null>(null),
-    filter = useRef<BiquadFilterNode | null>(null),
-    gain = useRef<GainNode | null>(null),
-    engine = useRef<typeof import("../../lib/wind-engine") | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const abortRef = useRef<AbortController | null>(null);
+  const urls = useRef<string[]>([]);
+  const [file, setFile] = useState<File | null>(null);
+  const [facts, setFacts] = useState<ClipInfo | null>(null);
+  const [meta, setMeta] = useState('');
+  const [reading, setReading] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [stage, setStage] = useState<Stage | null>(null);
+  const [progress, setProgress] = useState(0);
+  const [error, setError] = useState<{ kind: ErrorKind; text: string } | null>(null);
+  const [warn, setWarn] = useState('');
+  const [overLimit, setOverLimit] = useState(false);
+  const [sourceUrl, setSourceUrl] = useState('');
+  const [cleanedUrl, setCleanedUrl] = useState('');
+  const [hear, setHear] = useState<'original' | 'cleaned'>('cleaned');
+  const [playing, setPlaying] = useState(false);
+  const [strength, setStrength] = useState(0.4);
+  const [more, setMore] = useState(false);
+  const [doneNote, setDoneNote] = useState('');
 
-  const [file, F] = useState<File | null>(null),
-    [clip, C] = useState<Clip | null>(null),
-    [src, S] = useState(""),
-    [out, O] = useState(""),
-    [stage, U] = useState("empty"),
-    [err, E] = useState(""),
-    [pct, P] = useState(0),
-    [strength, H] = useState(35),
-    [original, A] = useState(false),
-    [playing, Y] = useState(false),
-    [at, T] = useState(0),
-    [drag, D] = useState(false);
+  function remember(url: string) {
+    urls.current.push(url);
+    return url;
+  }
 
-  const busy = stage === "reading" || stage === "packing",
-    result = stage === "result" || stage === "packing";
+  function resetResult() {
+    setCleanedUrl('');
+    setDoneNote('');
+    setPlaying(false);
+    setHear('cleaned');
+  }
 
-  useEffect(
-    () => () => {
-      job.current?.abort();
-      void ctx.current?.close();
-    },
-    [],
-  );
-  useEffect(
-    () => () => {
-      if (src) URL.revokeObjectURL(src);
-    },
-    [src],
-  );
-  useEffect(
-    () => () => {
-      if (out) URL.revokeObjectURL(out);
-    },
-    [out],
-  );
-  useEffect(
-    () => () => {
-      clip?.input.dispose();
-    },
-    [clip],
-  );
-
-  async function load(f?: File) {
-    if (!f) return;
-    job.current?.abort();
-    video.current?.pause();
-    if (ctx.current) await ctx.current.close().catch(() => {});
-    ctx.current = null;
-    filter.current = null;
-    gain.current = null;
-
-    const task = new AbortController();
-    job.current = task;
-    F(f);
-    C(null);
-    S("");
-    O("");
-    E("");
-    U("reading");
-    P(0);
-    T(0);
-    Y(false);
-    A(false);
+  async function take(next: File | null) {
+    abortRef.current?.abort();
+    setFile(next);
+    setFacts(null);
+    setMeta('');
+    setError(null);
+    setWarn('');
+    setOverLimit(false);
+    setSourceUrl('');
+    resetResult();
+    setBusy(false);
+    setStage(null);
+    if (!next) return;
+    setReading(true);
     try {
-      const m = await import("../../lib/wind-engine");
-      engine.current = m;
-
-      const c = await m.inspect(f, task.signal, (n) => {
-        if (!task.signal.aborted) P(n);
-      });
-      if (task.signal.aborted) {
-        c.input.dispose();
-        return;
-      }
-      C(c);
-      S(URL.createObjectURL(f));
-      U("ready");
-    } catch (e) {
-      if (!task.signal.aborted) {
-        const code = e instanceof Error ? e.message : "";
-        E(u[code] || u.damaged);
-        U("error");
-      }
+      const info = await inspectClip(next);
+      setFacts(info);
+      setMeta(fileFacts(next, info.duration));
+      setSourceUrl(remember(URL.createObjectURL(next)));
+      if (info.duration > FREE_SECONDS) setOverLimit(true);
+      if (info.clipping) setWarn(u.clippingWarn);
+      else if (info.windShare > 0.72) setWarn(u.heavyWind);
+    } catch (err) {
+      const wind = err as WindError;
+      setError({ kind: kindOf(wind.code ?? 'corrupt'), text: messageFor(wind.code ?? 'corrupt', u) });
+    } finally {
+      setReading(false);
     }
   }
 
-  function tune(o: boolean, s: number) {
-    if (!ctx.current || !clip || !engine.current) return;
-
-    const t = ctx.current.currentTime;
-    filter.current?.frequency.setTargetAtTime(
-      o ? 0 : engine.current.cutoff(s),
-      t,
-      0.008,
-    );
-    gain.current?.gain.setTargetAtTime(
-      o ? 1 : engine.current.matchGain(clip, s),
-      t,
-      0.008,
-    );
-  }
-
-  async function play() {
-    const v = video.current;
-    if (!v) return;
-    if (!v.paused) {
-      v.pause();
+  async function start() {
+    if (!file) {
+      inputRef.current?.focus();
       return;
     }
+    if (overLimit) return;
+    const controller = new AbortController();
+    abortRef.current = controller;
+    setBusy(true);
+    setError(null);
+    setDoneNote('');
+    setProgress(0.04);
+    setStage('reading');
     try {
-      if (!ctx.current) {
-        const c = new AudioContext();
-        ctx.current = c;
-
-        const f = c.createBiquadFilter();
-        f.type = "highpass";
-        f.Q.value = -3;
-        filter.current = f;
-        gain.current = c.createGain();
-        c.createMediaElementSource(v)
-          .connect(f)
-          .connect(gain.current)
-          .connect(c.destination);
-        tune(original, strength);
-      }
-      await ctx.current.resume();
-      await v.play();
-      E("");
-    } catch {
-      E(u.codec);
+      setStage('cleaning');
+      const result = await processClip(file, strength, (ratio) => {
+        setProgress(Math.max(0.08, Math.min(0.92, ratio)));
+        setStage(ratio > 0.86 ? 'packing' : 'cleaning');
+      }, controller.signal);
+      setStage('packing');
+      setProgress(1);
+      setCleanedUrl(remember(URL.createObjectURL(new Blob([result.bytes.buffer as ArrayBuffer], { type: 'video/mp4' }))));
+      setDoneNote(u.doneNote);
+      setHear('cleaned');
+    } catch (err) {
+      const wind = err as WindError;
+      if (wind.code !== 'cancelled') setError({ kind: kindOf(wind.code ?? 'retry'), text: messageFor(wind.code ?? 'retry', u) });
+    } finally {
+      setBusy(false);
+      setStage(null);
     }
   }
 
-  async function pack() {
-    if (!clip || !engine.current || !file) return;
-    if (clip.seconds > 60) {
-      E(u.longClip);
-      return;
-    }
-    const task = new AbortController();
-    job.current = task;
-    U("packing");
-    P(0);
-    E("");
-    try {
-      const blob = await engine.current.render(clip, strength, task.signal, P);
-      if (!task.signal.aborted) {
-        O(URL.createObjectURL(blob));
-        U("result");
-      }
-    } catch {
-      if (!task.signal.aborted) {
-        E(u.failed);
-        U("result");
-      }
-    }
+  function togglePlay() {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) void video.play();
+    else video.pause();
   }
 
-  function start() {
-    if (!clip) {
-      if (file && !busy) {
-        void load(file);
-      } else {
-        E(u.chooseHint);
-        pick.current?.focus();
-      }
-      return;
-    }
-    U("result");
-    E("");
-  }
+  const shown = hear === 'cleaned' && cleanedUrl ? cleanedUrl : sourceUrl;
+  const ready = Boolean(file) && !reading && !busy && !overLimit && !error;
 
   return (
-    <section
-      id="tool"
-      className="stage"
-      data-capability="wind-interview-cleanup"
-      data-operation="video-local-cleanup"
-      data-tool-state={
-        err
-          ? "error"
-          : result
-            ? "success"
-            : busy
-              ? "working"
-              : file
-                ? "ready"
-                : "idle"
-      }
-      data-tool-id="wind-interview-cleanup"
-      data-tool="wind-interview-cleanup"
-      data-state={err ? "error" : result ? "result" : stage}
-      aria-label={u.toolName}
-    >
-      <div
-        className={"drop" + (drag ? " over" : "")}
-        onDragOver={(e) => {
-          e.preventDefault();
-          D(true);
-        }}
-        onDragLeave={() => D(false)}
-        onDrop={(e) => {
-          e.preventDefault();
-          D(false);
-          void load(e.dataTransfer.files[0]);
-        }}
-      >
+    <div className="tool" id="tool" data-tool="wind-interview-cleanup" data-capability="wind-interview-cleanup" data-operation="clean">
+      <div className={`drop${file ? ' filled' : ''}`}>
+        <svg className="wave" viewBox="0 0 420 48" aria-hidden="true">
+          <path d="M0 28 C 30 8, 50 40, 80 24 S 130 6, 160 26 210 42, 250 22 310 8, 350 28 390 40, 420 20" />
+        </svg>
+        <button type="button" className="choose" onClick={() => inputRef.current?.click()}>{u.chooseVideo}</button>
         <input
-          ref={pick}
-          type="file"
-          name="video"
-          id="video"
-          className="filefield"
+          ref={inputRef}
           data-tool-input="video"
+          type="file"
+          accept="video/mp4,video/quicktime,video/*"
           aria-label={u.chooseVideo}
-          accept="video/*,.mov,.m4v,.mkv"
-          onChange={(e) => {
-            const picked = e.target.files?.[0];
-            if (!picked) {
-              F(null);
-              C(null);
-              O("");
-              E(u.chooseFirst);
-              U("error");
-              return;
-            }
-            void load(picked);
-          }}
+          onChange={(event) => void take(event.target.files?.[0] ?? null)}
         />
-        <label className="pick" htmlFor="video">
-          <svg
-            viewBox="0 0 24 24"
-            width="22"
-            height="22"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            aria-hidden="true"
-          >
-            <path d="M12 15V3m-5 5 5-5 5 5M4 14v6h16v-6" />
-          </svg>
-          {file ? u.replaceVideo : u.chooseVideo}
-        </label>
-        <strong>{file ? file.name : u.dropVideo}</strong>
-        <span className="meta">
-          {file
-            ? `${(file.size / 1e6).toFixed(1)}
- MB${clip ? " · " + clock(clip.seconds) : ""}
-`
-            : u.formatHint}
-        </span>
-        {err && (
-          <p role="alert" data-tool-error>
-            {err}
-          </p>
-        )}
+        <p className="formats">{u.formats}</p>
       </div>
-      <div className="action capability-actions">
-        <button
-          type="button"
-          data-tool-primary
-          data-jtbd-action
-          aria-disabled={!clip || busy}
-          className="primary"
-          onClick={() => {
-            if (!busy) start();
-          }}
-        >
-          {busy
-            ? u[stage]
-            : clip
-              ? u.cleanVideo
-              : file
-                ? u.retry
-                : u.chooseFirst}
-        </button>
-      </div>
-      {busy && (
-        <div className="progress">
-          <span role="status">
-            {u[stage]}
-            {Math.round(pct * 100)}%
-          </span>
-          <progress max="1" value={pct} />
-          <button
-            onClick={() => {
-              job.current?.abort();
-              U(clip ? "result" : "error");
-              E(u.cancelled);
-            }}
-          >
-            {u.cancel}
-          </button>
-        </div>
-      )}
 
-      {result && clip && (
-        <div className="result" data-tool-result data-state="answered">
+      {file ? (
+        <div className="file-row">
+          <p className="file-name">{file.name}</p>
+          {meta ? <p className="file-meta">{meta}</p> : null}
+          <button type="button" className="text-btn" onClick={() => { setFile(null); void take(null); if (inputRef.current) inputRef.current.value = ''; }}>{u.changeClip}</button>
+        </div>
+      ) : null}
+      {reading ? <p className="stage" role="status">{u.reading}</p> : null}
+      {warn ? <p className="warn" role="status">{warn}</p> : null}
+      {error ? (
+        <p className="error" role="alert" data-error-kind={error.kind}>
+          {error.text}{' '}
+          {error.kind === 'retry' ? <button type="button" className="text-btn" onClick={() => void start()}>{u.retry}</button> : null}
+        </p>
+      ) : null}
+      {overLimit ? (
+        <div className="offer" data-shipsite-paywall data-shipsite-moment="limit">
+          <p>{u.tooLongFree}</p>
+          <a className="primary" href="/pricing/">{u.seePlans}</a>
+        </div>
+      ) : null}
+
+      <button
+        type="button"
+        className="primary"
+        data-tool-primary
+        aria-disabled={ready ? undefined : 'true'}
+        onClick={() => { if (ready) void start(); else inputRef.current?.focus(); }}
+      >
+        {busy ? u.working : ready ? u.removeWind : u.chooseFirst}
+      </button>
+
+      {busy && stage ? (
+        <div className="progress-block">
+          <p className="stage" role="status">{stage === 'reading' ? u.reading : stage === 'cleaning' ? u.cleaning : u.packing}</p>
+          <div className="bar-track" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)}>
+            <span className="bar" style={{ width: `${Math.round(progress * 100)}%` }} />
+          </div>
+          <ol className="steps">
+            <li data-state={stage === 'reading' ? 'now' : 'done'}>{u.reading}</li>
+            <li data-state={stage === 'cleaning' ? 'now' : stage === 'packing' ? 'done' : 'wait'}>{u.cleaning}</li>
+            <li data-state={stage === 'packing' ? 'now' : 'wait'}>{u.packing}</li>
+          </ol>
+          <button type="button" className="text-btn" onClick={() => abortRef.current?.abort()}>{u.cancel}</button>
+        </div>
+      ) : null}
+
+      {cleanedUrl ? (
+        <div className="result" data-tool-output>
+          <p className="done" role="status">{doneNote}</p>
+          {facts ? <p className="file-meta">{clock(facts.duration)} · {u.samePosition}</p> : null}
+          <div className="hear" role="group" aria-label={u.compare}>
+            <button type="button" aria-pressed={hear === 'original'} onClick={() => setHear('original')}>{u.original}</button>
+            <button type="button" aria-pressed={hear === 'cleaned'} onClick={() => setHear('cleaned')}>{u.cleaned}</button>
+          </div>
           <video
-            ref={video}
-            src={src}
-            playsInline
-            preload="auto"
-            onPlay={() => Y(true)}
-            onPause={() => Y(false)}
-            onEnded={() => Y(false)}
-            onTimeUpdate={(e) => T(e.currentTarget.currentTime)}
+            ref={videoRef}
+            src={shown}
+            onPlay={() => setPlaying(true)}
+            onPause={() => setPlaying(false)}
           />
-          <div className="transport">
-            <button onClick={play}>{playing ? u.pause : u.play}</button>
+          <div className="player-row">
+            <button type="button" className="play" aria-label={playing ? u.pause : u.play} onClick={togglePlay}>{playing ? u.pause : u.play}</button>
             <input
-              aria-label={u.seek}
               type="range"
               min={0}
-              max={clip.seconds}
-              step="0.05"
-              value={at}
-              onChange={(e) => {
-                if (video.current) video.current.currentTime = +e.target.value;
-                T(+e.target.value);
+              max={1000}
+              defaultValue={0}
+              aria-label={u.seek}
+              onChange={(event) => {
+                const video = videoRef.current;
+                if (video && Number.isFinite(video.duration)) video.currentTime = (Number(event.target.value) / 1000) * video.duration;
               }}
             />
-            <output>
-              {clock(at)}/ {clock(clip.seconds)}
-            </output>
           </div>
-          <div className="compare">
-            {[true, false].map((o) => (
-              <button
-                key={String(o)}
-                aria-pressed={original === o}
-                onClick={() => {
-                  A(o);
-                  tune(o, strength);
-                }}
-              >
-                {o ? u.original : u.cleaned}
-              </button>
-            ))}
-          </div>
-          <details>
-            <summary>{u.options}</summary>
-            <label>
-              {u.strength}
-              <output>{strength}%</output>
-              <input
-                type="range"
-                data-tool-input="strength"
-                name="strength"
-                min="0"
-                max="100"
-                value={strength}
-                disabled={busy}
-                onChange={(e) => {
-                  const s = +e.target.value;
-                  H(s);
-                  O("");
-                  tune(original, s);
-                }}
-              />
-            </label>
-          </details>
-          {clip.clipped && <p>{u.clipped}</p>}
-          {out ? (
-            <a
-              className="primary"
-              download={`${file?.name.replace(/\.[^.]+$/, "")}
--cleaned.${clip.videoCodec?.startsWith("vp") ? "webm" : "mp4"}
-`}
-              href={out}
-            >
-              {u.downloadVideo}
-            </a>
-          ) : (
-            <button className="primary" disabled={busy} onClick={pack}>
-              {u.exportVideo}
-            </button>
-          )}
+          <p className="small">{u.windMayRemain}</p>
+          <label className="strength">
+            <span>{u.strength} <output>{Math.round(strength * 100)}</output></span>
+            <input
+              data-tool-input="strength"
+              type="range"
+              min={0}
+              max={100}
+              value={Math.round(strength * 100)}
+              aria-valuetext={String(Math.round(strength * 100))}
+              onChange={(event) => { setStrength(Number(event.target.value) / 100); resetResult(); }}
+            />
+          </label>
+          <a className="primary download" href={cleanedUrl} download="cleaned.mp4">{u.download}</a>
         </div>
-      )}
-    </section>
+      ) : null}
+
+      <button type="button" className="text-btn" aria-expanded={more} onClick={() => setMore((open) => !open)}>{u.moreOptions}</button>
+      {more ? <p className="small">{u.moreBody}</p> : null}
+    </div>
   );
 }

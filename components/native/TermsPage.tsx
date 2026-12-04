@@ -1,3 +1,16 @@
-import {SiteHeader,SiteFooter} from '../site/SiteChrome';
-import {SectionText,renderCopy,type PageProps} from './HomePage';
-export default function TermsPage({content,config,route}:PageProps){return <><SiteHeader config={config} route={route}/><main id="main" className="wrap inner terms"><div className="inner-head"><h1>{content.h1}</h1><p className="lede">{renderCopy(content.heroText)}</p></div>{content.sections.map(s=><section className="story" key={s.id} id={s.id}><SectionText s={s}/></section>)}{content.faq?.map(q=><details key={q.question}><summary>{q.question}</summary><p>{renderCopy(q.answer)}</p></details>)}{content.ctas.filter(c=>c.action!=="checkout"&&!c.product&&!c.href.startsWith("/api/pay/")).map(c=><a key={c.href} href={c.href}>{c.label}</a>)}</main><SiteFooter config={config}/></>}
+import { SiteFooter, SiteHeader } from '../site/SiteChrome';
+import { renderCopy, SectionText, type PageProps } from './HomePage';
+
+export default function TermsPage({ content, config, route }: PageProps) {
+  return (
+    <>
+      <SiteHeader config={config} route={route} />
+      <main id="main-content" className="wrap inner legal">
+        <div className="inner-head"><h1>{content.h1}</h1><p className="lede">{renderCopy(content.heroText)}</p></div>
+        {content.sections.map((section) => <section className="story" key={section.id} id={section.id}><SectionText s={section} /></section>)}
+        {content.faq?.map((item) => <details key={item.question}><summary>{item.question}</summary><p>{renderCopy(item.answer)}</p></details>)}
+      </main>
+      <SiteFooter config={config} />
+    </>
+  );
+}

@@ -1,6 +1,50 @@
 'use client';
-import {usePathname} from 'next/navigation';
-import type {SiteConfig,Route} from '../../lib/site-config';
-import {uiStringsFor} from '../../lib/ui-strings';
-export function SiteHeader({config,route,currentPath}:{config:SiteConfig;route?:Route;currentPath?:string}){const u=uiStringsFor(config.language);const path=usePathname()||currentPath||route?.path||'/';const links=config.nav.map(n=><a key={n.href} href={n.href} aria-current={n.href===path?'page':undefined}>{n.label}</a>);return <header className="sitehead"><a className="skip" href="#main-content">{u.skipMain}</a><div className="wrap headrow"><a className="brand" href="/">{config.brandLogo&&<img src={config.brandLogo} width="38" height="38" alt=""/>}<span>{config.brandName}</span></a><nav className="wideNav">{links}</nav><details className="phoneNav"><summary>{u.navigationMenu}</summary><nav>{links}</nav></details></div></header>}
-export function SiteFooter({config}:{config:SiteConfig}){const u=uiStringsFor(config.language);return <footer><div className="wrap foot"><div><strong>{config.brandName}</strong><p>{config.footerNote}</p><a href="https://shipsite.ai">{u.siteCredit}</a></div>{config.footerGroups?.map(g=><div key={g.title}><h2>{g.title}</h2>{g.links.map(n=><a key={n.href} href={n.href}>{n.label}</a>)}</div>)}</div></footer>}
+
+import { useState } from 'react';
+import type { SiteConfig, Route } from '../../lib/site-config';
+import { uiStringsFor } from '../../lib/ui-strings';
+
+export function SiteHeader({ config, route }: { config: SiteConfig; route: Route }) {
+  const u = uiStringsFor(config.language);
+  const [open, setOpen] = useState(false);
+  const nav = config.nav;
+  return (
+    <header className="site-header">
+      <a className="skip-link" href="#main-content">{u.skipMain}</a>
+      <div className="wrap header-bar">
+        <a className="brand" href="/">
+          {config.brandLogo ? <img src={config.brandLogo} alt="" width={32} height={32} /> : null}
+          <span>{config.brandName}</span>
+        </a>
+        <button type="button" className="menu-toggle" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen((value) => !value)}>
+          {open ? u.closeMenu : u.openMenu}
+        </button>
+        <nav id="site-nav" className={open ? 'nav-group open' : 'nav-group'} aria-label={u.navigationMenu}>
+          {nav.map((item) => (
+            <a key={item.href} href={item.href} aria-current={item.href === route.path ? 'page' : undefined}>{item.label}</a>
+          ))}
+        </nav>
+        <a className="header-action" href="/#tool">{u.chooseVideo}</a>
+      </div>
+    </header>
+  );
+}
+
+export function SiteFooter({ config }: { config: SiteConfig }) {
+  const groups = config.footerGroups ?? [];
+  return (
+    <footer className="site-footer">
+      <div className="wrap foot-grid">
+        <p className="foot-note">{config.footerNote}</p>
+        {groups.map((group) => (
+          <nav key={group.title} aria-label={group.title}>
+            <p className="foot-title">{group.title}</p>
+            {group.links.map((link) => (
+              <a key={link.href} href={link.href}>{link.label}</a>
+            ))}
+          </nav>
+        ))}
+      </div>
+    </footer>
+  );
+}
