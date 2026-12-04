@@ -1,0 +1,47 @@
+{
+  "title": "How local video cleanup works | Remove Wind Noise From Video",
+  "description": "See how browser-based cleanup treats wind in an outdoor interview and how to listen for changes before exporting.",
+  "h1": "How It Works",
+  "heroText": "Remove Wind Noise From Video is for editors and reporters who need to make an outdoor interview easier to hear.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "method",
+      "title": "From clip to export",
+      "body": "Your browser reads the audio track in the selected video and reduces low wind rumble through local processing. The export keeps the full picture and sound together to preserve audio sync, provided your browser can read the file and your device can handle it."
+    },
+    {
+      "id": "verification",
+      "title": "How to check the result",
+      "body": "Compare the same line at matched loudness, listening for thin vowels or distortion from clipping. To judge the effect on your own recording, [compare original and cleaned audio](/)."
+    },
+    {
+      "id": "scope",
+      "title": "One job: wind reduction",
+      "body": "The tool does not generate a transcript or edit the picture."
+    },
+    {
+      "id": "operator",
+      "title": "Who runs the site",
+      "body": "An independent site run by its owner. Use the [video cleanup contact form](/contact/) to ask about the method."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Remove Wind Noise From Video",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "How It Works",
+        "item": "https://site.example/about/"
+      }
+    ]
+  }
+}

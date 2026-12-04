@@ -1,0 +1,16 @@
+{
+  "name": "Remove Wind Noise From Video",
+  "short_name": "Remove Wind Noise From V",
+  "description": "Reduce wind rumble in interview footage on your device. Compare the same passage and export a synced video without uploading the source.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0c2c4a",
+  "theme_color": "#0c2c4a",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}
