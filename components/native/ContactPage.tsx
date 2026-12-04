@@ -1,7 +1,7 @@
-import { SiteFooter, SiteHeader } from '../site/SiteChrome.tsx';
-import { uiStringsFor } from '../../lib/ui-strings.ts';
-import { ContactForm } from './ContactForm.tsx';
-import { renderCopy, SectionText, type PageProps } from './HomePage.tsx';
+import { SiteFooter, SiteHeader } from '../site/SiteChrome';
+import { uiStringsFor } from '../../lib/ui-strings';
+import { ContactForm } from './ContactForm';
+import { renderCopy, SectionText, type PageProps } from './HomePage';
 
 export default function ContactPage({ content, config, route }: PageProps) {
   const u = uiStringsFor(config.language);

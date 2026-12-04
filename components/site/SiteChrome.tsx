@@ -17,7 +17,8 @@ export function SiteHeader({ config, route, currentPath }: { config: SiteConfig;
       <div className="wrap header-bar">
         <a className="brand" href="/">
           {config.brandLogo ? <img src={config.brandLogo} alt="" width={32} height={32} /> : null}
-          <span>{config.brandName}</span>
+          <span className="brand-full">{config.brandName}</span>
+          <span className="brand-short">Remove wind</span>
         </a>
         <button type="button" className="menu-toggle" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen((value) => !value)}>
           {open ? u.closeMenu : u.openMenu}

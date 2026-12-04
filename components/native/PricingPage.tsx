@@ -1,9 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { uiStringsFor } from '../../lib/ui-strings.ts';
-import { SiteFooter, SiteHeader } from '../site/SiteChrome.tsx';
-import { renderCopy, SectionText, type PageProps } from './HomePage.tsx';
+import { uiStringsFor } from '../../lib/ui-strings';
+import { SiteFooter, SiteHeader } from '../site/SiteChrome';
+import { renderCopy, SectionText, type PageProps } from './HomePage';
 
 const PLANS = [
   {
@@ -35,7 +35,6 @@ const PLANS = [
 export default function PricingPage({ content, config, route }: PageProps) {
   const u = uiStringsFor(config.language);
   const [yearly, setYearly] = useState(false);
-  const checked = content.sections.find((section) => section.table?.lastCheckedAt)?.table?.lastCheckedAt;
   return (
     <>
       <SiteHeader config={config} route={route} />
@@ -70,7 +69,6 @@ export default function PricingPage({ content, config, route }: PageProps) {
         {content.sections.map((section) => (
           <section className="story" key={section.id} id={section.id}>
             <SectionText s={section} />
-            {checked && section.id === 'comparison' ? <p className="checked"><time dateTime={String(checked)}>{u.checkedOn} {String(checked)}</time></p> : null}
           </section>
         ))}
         {content.faq?.length ? content.faq.map((item) => <details key={item.question}><summary>{item.question}</summary><p>{renderCopy(item.answer)}</p></details>) : null}

@@ -1,6 +1,6 @@
-import { SiteFooter, SiteHeader } from '../site/SiteChrome.tsx';
-import { uiStringsFor } from '../../lib/ui-strings.ts';
-import { renderCopy, SectionText, type PageProps } from './HomePage.tsx';
+import { SiteFooter, SiteHeader } from '../site/SiteChrome';
+import { uiStringsFor } from '../../lib/ui-strings';
+import { renderCopy, SectionText, type PageProps } from './HomePage';
 
 export default function AboutPage({ content, config, route }: PageProps) {
   const u = uiStringsFor(config.language);

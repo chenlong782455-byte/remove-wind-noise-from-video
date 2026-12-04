@@ -17,13 +17,40 @@ export function renderCopy(text: string): ReactNode[] {
   });
 }
 
-export function SectionText({ s }: { s: Section }) {
+function checkedOn(iso: string): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return iso.slice(0, 10);
+  return date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+}
+
+export function SectionText({ s, updated }: { s: Section; updated?: string }) {
+  const table = s.table;
+  const checked = table?.lastCheckedAt ? String(table.lastCheckedAt) : '';
   return (
     <>
       <h2>{s.title}</h2>
       <p>{renderCopy(s.body)}</p>
       {s.items?.length ? <ul>{s.items.map((item) => <li key={item.title}><strong>{item.title}.</strong> {renderCopy(item.body)}</li>)}</ul> : null}
       {s.steps?.length ? <ol>{s.steps.map((step) => <li key={step.title}><strong>{step.title}.</strong> {renderCopy(step.body)}</li>)}</ol> : null}
+      {table ? (
+        <div className="table-scroll">
+          <table>
+            <caption>
+              {table.caption}
+              {checked ? <> <time dateTime={checked}>{checkedOn(checked)}</time></> : null}
+            </caption>
+            <thead>
+              <tr>{table.columns.map((column) => <th key={column} scope="col">{column}</th>)}</tr>
+            </thead>
+            <tbody>
+              {table.rows.map((row) => (
+                <tr key={row.cells.join('|')}>{row.cells.map((cell, index) => <td key={index} data-label={table.columns[index]}>{cell}</td>)}</tr>
+              ))}
+            </tbody>
+          </table>
+          {updated ? <p className="updated"><time dateTime="2026-12-03">{updated}</time></p> : null}
+        </div>
+      ) : null}
     </>
   );
 }
@@ -41,14 +68,13 @@ export default function HomePage({ content, config, route }: PageProps) {
         <section className="wrap hero" id="tool">
           <div className="hero-copy">
             <h1>{content.h1}</h1>
-            <p className="updated"><time dateTime="2026-12-03">{u.updated}</time></p>
             <p className="lede">{renderCopy(content.heroText)}</p>
           </div>
           <WindTool u={u} />
         </section>
         {body.map((section) => (
           <section className="wrap story" key={section.id} id={section.id}>
-            <SectionText s={section} />
+            <SectionText s={section} updated={section.table ? u.updated : undefined} />
           </section>
         ))}
         {content.faq?.length ? (

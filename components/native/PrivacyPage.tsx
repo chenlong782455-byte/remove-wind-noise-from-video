@@ -1,5 +1,5 @@
-import { SiteFooter, SiteHeader } from '../site/SiteChrome.tsx';
-import { renderCopy, SectionText, type PageProps } from './HomePage.tsx';
+import { SiteFooter, SiteHeader } from '../site/SiteChrome';
+import { renderCopy, SectionText, type PageProps } from './HomePage';
 
 export default function PrivacyPage({ content, config, route }: PageProps) {
   const chromeConfig = config.publicSalesAllowed === true ? config : {
