@@ -388,3 +388,20 @@ figure.proof { margin-inline: 0; }
 .hear label:has(:checked) { background:#183f45; color:white; }
 .hear label:hover, .hear label:focus-within { outline:2px solid #8a6a2e; outline-offset:2px; }
 .hear input[type=radio] { accent-color:#265b63; width:18px; height:18px; margin:0; }
+
+/* The local-cleanup guide pairs the recording illustration with the explanation. */
+.about-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: clamp(24px, 4vw, 64px); align-items: center; }
+.about-intro h1 { font-size: clamp(40px, 4.1vw, 62px); line-height: 1.08; }
+.about-intro figure { margin: 0; }
+.about .proof img { display: block; }
+.about .story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 64ch); column-gap: 3rem; border-top: 1px solid var(--secondary); padding-block: 1.5rem; }
+.about-intro { margin-bottom: 2rem; }
+.about .story h2 { grid-column: 1; margin: 0; }
+.about .story p, .about .story ol { grid-column: 2; margin: 0; }
+.about .story ol { margin-top: 1rem; }
+.about .story li::marker { color: var(--accent); font-weight: 700; }
+@media (max-width: 800px) {
+  .about-intro, .about .story { grid-template-columns: 1fr; }
+  .about .story p, .about .story ol { grid-column: 1; }
+  .about .story h2 { margin-bottom: .5rem; }
+}

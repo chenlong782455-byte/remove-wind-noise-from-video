@@ -2,23 +2,37 @@
   "title": "How local video cleanup works | Remove Wind Noise From Video",
   "description": "See how browser-based cleanup treats wind in an outdoor interview and how to listen for changes before exporting.",
   "h1": "How It Works",
-  "heroText": "Remove Wind Noise From Video is for editors and reporters who need to make an outdoor interview easier to hear.",
+  "heroText": "Local video cleanup reduces wind rumble in an outdoor interview without uploading the recording. Your browser works on the soundtrack and saves a new video; the original file stays untouched.",
   "ctas": [],
   "sections": [
     {
       "id": "method",
       "title": "From clip to export",
-      "body": "Your browser reads the audio track in the selected video and reduces low wind rumble through local processing. The export keeps the full picture and sound together to preserve audio sync, provided your browser can read the file and your device can handle it."
+      "body": "Start with an MP4 or MOV that your browser can read. A short passage with both a gust and a clear voice makes a useful first test.",
+      "steps": [
+        {
+          "title": "Choose the clip",
+          "body": "The browser reads its duration and checks for an audio track. A silent video has no recorded sound to clean."
+        },
+        {
+          "title": "Reduce the rumble",
+          "body": "A high-pass filter turns down low frequencies, where much of the wind noise sits. Higher strength cuts further into the low notes of the voice as well as the gust."
+        },
+        {
+          "title": "Keep sound in sync",
+          "body": "The browser encodes the filtered audio with its original timing and packages it with the picture in a new MP4. You can listen before downloading it."
+        }
+      ]
     },
     {
       "id": "verification",
       "title": "How to check the result",
-      "body": "Compare the same line at matched loudness, listening for thin vowels or distortion from clipping. To judge the effect on your own recording, [compare original and cleaned audio](/)."
+      "body": "Choose a word the speaker says during a gust. Switch between Original and Cleaned at the same point and compare them at similar loudness. Is the word easier to follow? If the vowel sounds thin, lower Strength under More options and clean the clip again."
     },
     {
       "id": "scope",
       "title": "One job: wind reduction",
-      "body": "The tool does not generate a transcript or edit the picture."
+      "body": "A quieter rumble can reveal speech that was hard to hear. It cannot recover a word the microphone never captured or restore peaks lost to clipping. The tool does not generate a transcript or edit the picture."
     },
     {
       "id": "operator",

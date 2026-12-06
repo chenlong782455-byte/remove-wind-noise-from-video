@@ -577,13 +577,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -703,5 +696,12 @@
       ]
     }
   ],
-  "footerNote": "An independent site run by its owner. Estimates of wind and clipping are warnings, not a promise that missing words return."
+  "footerNote": "An independent site run by its owner. Estimates of wind and clipping are warnings, not a promise that missing words return.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  }
 }
