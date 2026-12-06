@@ -38,7 +38,7 @@ export function ContactForm({ u }: { u: UiStrings }) {
         {u.contactMessage}
         <textarea name="message" rows={6} required />
       </label>
-      <button className="primary" disabled={busy} aria-busy={busy}>{busy ? u.sendingMessage : u.sendMessage}</button>
+      <button type="submit" className="primary" disabled={busy} aria-busy={busy}>{busy ? u.sendingMessage : u.sendMessage}</button>
       <p data-shipsite-status role="status" aria-live="polite">{note}</p>
     </form>
   );

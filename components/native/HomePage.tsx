@@ -78,7 +78,7 @@ export default function HomePage({ content, config, route }: PageProps) {
         </section>
         {body.map((section) => (
           <section className="wrap story" key={section.id} id={section.id}>
-            <SectionText s={section} updated={section.table ? u.updated : undefined} />
+            <SectionText s={section} />
           </section>
         ))}
         {content.faq?.length ? (
@@ -89,6 +89,7 @@ export default function HomePage({ content, config, route }: PageProps) {
         {last ? (
           <section className="wrap story close" id={last.id}>
             <SectionText s={last} />
+            <p className="updated"><time dateTime="2026-12-03">{u.updated}</time></p>
             <a className="return" href="#tool">{u.cleanVideo}</a>
           </section>
         ) : null}

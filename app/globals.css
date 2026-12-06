@@ -382,3 +382,9 @@ td { color: var(--text); border-top: 1px solid rgba(142, 180, 212, 0.35); }
 figure.proof { margin-inline: 0; }
 
 @media (min-width:701px) { .cell-label { display:none; } }
+
+.hear { display:flex; flex-wrap:wrap; gap:8px; }
+.hear label { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:6px 12px; background:#fff; color:#183f45; border:2px solid #49666a; border-radius:6px; cursor:pointer; }
+.hear label:has(:checked) { background:#183f45; color:white; }
+.hear label:hover, .hear label:focus-within { outline:2px solid #8a6a2e; outline-offset:2px; }
+.hear input[type=radio] { accent-color:#265b63; width:18px; height:18px; margin:0; }

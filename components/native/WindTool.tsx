@@ -93,7 +93,20 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
     setProgress(0);
   }
 
+  const pendingReport = useRef<Record<string, string | number> | null>(null);
+  function reportNext(next: string) {
+    if (!pendingReport.current) return;
+    const props = { ...pendingReport.current, next };
+    pendingReport.current = null;
+    navigator.sendBeacon('/api/_site/events', new Blob([JSON.stringify({ name: 'tool_job', path: '/', props })], {type:'application/json'}));
+  }
+  useEffect(() => {
+    const leave = () => reportNext('leave');
+    window.addEventListener('pagehide', leave);
+    return () => window.removeEventListener('pagehide', leave);
+  }, []);
   async function take(next: File) {
+    reportNext('another');
     const c = newJob();
     resume.current = null;
     setFile(next);
@@ -130,7 +143,14 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
       return;
     }
     const c = newJob();
+    reportNext('retry');
     const started = performance.now();
+    const finishReport = (outcome: string, reason?: string) => {
+      const extension = file.name.split('.').pop()?.toLowerCase();
+      pendingReport.current = {outcome, ...(reason ? {reason} : {}), lane:'device', ms:Math.round(performance.now()-started), dur_s:Math.round(duration), fmt:['mp4','mov','webm','m4v'].includes(extension || '') ? extension! : 'other'};
+    };
+    const stopped = () => finishReport('stopped');
+    c.signal.addEventListener('abort', stopped, {once:true});
     resume.current = { time: Math.min(position, duration), play: false };
     setOut('');
     setError(null);
@@ -152,15 +172,19 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
       setMode('cleaned');
       setClipped(result.clipped);
       setOut(URL.createObjectURL(result.blob));
+      finishReport('ok');
     } catch (e) {
       if (c.signal.aborted || (e instanceof DOMException && e.name === 'AbortError')) return;
       setError(codeOf(e));
+      finishReport('error',codeOf(e));
     } finally {
+      c.signal.removeEventListener('abort', stopped);
       if (!c.signal.aborted) setStage('idle');
     }
   }
 
   async function hearAgain() {
+    reportNext('adjust');
     if (!file) return;
     const c = newJob();
     setStage('process');
@@ -281,15 +305,15 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
               if (preview && v.currentTime > duration) { v.pause(); v.currentTime = duration; }
               setPosition(Math.min(duration || v.duration, v.currentTime));
             }}
-            onPlay={() => setPlaying(true)}
+            onPlay={() => { reportNext('play'); setPlaying(true); }}
             onPause={() => setPlaying(false)}
             onEnded={() => setPlaying(false)}
           />
           <div className="listen-panel">
             <p className="done" role="status">{preview ? u.previewReady : u.doneNote}</p>
-            <div className="hear" role="group" aria-label={u.compare}>
+            <div className="hear" role="radiogroup" aria-label={u.compare}>
               {(['original', 'cleaned'] as const).map((v) => (
-                <button type="button" key={v} aria-pressed={mode === v} onClick={() => switchMode(v)}>{v === 'original' ? u.original : u.cleaned}</button>
+                <label key={v}><input type="radio" name="preview-track" checked={mode === v} onChange={() => switchMode(v)} />{v === 'original' ? u.original : u.cleaned}</label>
               ))}
             </div>
             <div className="player-row">
@@ -300,7 +324,7 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
               </label>
             </div>
             {playError ? <p role="alert">{u.playbackUnsupported}</p> : null}
-            {!preview ? <a className="primary download" href={out} download={(file?.name.replace(/\.[^.]+$/, '') || 'video') + '-wind-cleaned.mp4'}>{u.download}</a> : null}
+            {!preview ? <a className="primary download" href={out} onClick={() => reportNext('download')} download={(file?.name.replace(/\.[^.]+$/, '') || 'video') + '-wind-cleaned.mp4'}>{u.download}</a> : null}
             {out && !busy ? <button type="button" className="text-btn" onClick={() => void hearAgain()}>{u.listenAgain}</button> : null}
             <p className="small">{u.windMayRemain}</p>
           </div>
