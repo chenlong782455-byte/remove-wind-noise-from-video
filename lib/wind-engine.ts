@@ -3,7 +3,6 @@
 // the video stream and writes the cleaned audio back in sync. No model, no
 // upload. The tool calls inspectClip, previewClean and processClip.
 
-import { registerAacEncoder } from "@mediabunny/aac-encoder";
 import {
   ALL_FORMATS,
   AudioSample,
@@ -22,8 +21,11 @@ let encoderReady: Promise<void> | null = null;
 /** Browsers without a native AAC encoder still package the cleaned track. */
 export function ensureAudioEncoder(): Promise<void> {
   if (!encoderReady) {
-    encoderReady = canEncodeAudio("aac").then((ok) => {
-      if (!ok) registerAacEncoder();
+    encoderReady = canEncodeAudio("aac").then(async (ok) => {
+      if (!ok) {
+        const { registerAacEncoder } = await import("@mediabunny/aac-encoder");
+        registerAacEncoder();
+      }
     });
   }
   return encoderReady;
@@ -344,8 +346,18 @@ export async function processClip(file: File, strength: number, plan: PlanId, on
   const buffer = output.target.buffer;
   input.dispose();
   if (!buffer || buffer.byteLength < 32) throw new WindError("failed");
+  const finalized = await new Promise<ArrayBuffer>((resolve,reject) => {
+    const worker = new Worker('/remux-worker.js');
+    const close = () => { worker.terminate(); signal?.removeEventListener('abort', abort); };
+    const abort = () => { close(); reject(new DOMException('aborted','AbortError')); };
+    if (signal?.aborted) { abort(); return; }
+    signal?.addEventListener('abort',abort,{once:true});
+    worker.onerror = () => { close(); reject(new WindError('failed')); };
+    worker.onmessage = ({data}) => { close(); if(data instanceof ArrayBuffer && data.byteLength>32) resolve(data); else reject(new WindError('failed')); };
+    worker.postMessage(buffer,[buffer]);
+  });
   onProgress(1, 1, lastStage === "read" ? "mux" : lastStage);
-  const bytes = new Uint8Array(buffer);
+  const bytes = new Uint8Array(finalized);
   return {
     blob: new Blob([bytes], { type: "video/mp4" }),
     fileName: `${baseName(file.name)}-wind-cleaned.mp4`,

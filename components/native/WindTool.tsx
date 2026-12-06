@@ -291,6 +291,8 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
       {out ? (
         <div className="result" data-tool-output data-state="success">
           <video
+            key={mode}
+            preload="auto"
             ref={player}
             playsInline
             src={mode === 'cleaned' ? out : src}
@@ -298,7 +300,11 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
               const v = e.currentTarget;
               const r = resume.current;
               resume.current = null;
-              if (r) { v.currentTime = Math.min(r.time, duration || v.duration); if (r.play) play(v); }
+              if (r) {
+                const target = Math.min(r.time, duration || v.duration);
+                if (Math.abs(v.currentTime - target) > 0.04) v.currentTime = target;
+                if (r.play) play(v);
+              }
             }}
             onTimeUpdate={(e) => {
               const v = e.currentTarget;
