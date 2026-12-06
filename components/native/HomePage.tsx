@@ -24,7 +24,7 @@ function checkedOn(iso: string): string {
 }
 
 export function Updated({ label }: { label: string }) {
-  return <p className="updated">{label} <time dateTime="2026-12-03">December 3, 2026</time></p>;
+  return <p className="updated"><time dateTime="2026-12-03">{label}</time></p>;
 }
 
 export function SectionText({ s, updated }: { s: Section; updated?: string }) {
@@ -48,7 +48,7 @@ export function SectionText({ s, updated }: { s: Section; updated?: string }) {
             </thead>
             <tbody>
               {table.rows.map((row) => (
-                <tr key={row.cells.join('|')}>{row.cells.map((cell, index) => <td key={index} data-label={table.columns[index]}>{cell}</td>)}</tr>
+                <tr key={row.cells.join('|')}>{row.cells.map((cell, index) => <td key={index} data-label={table.columns[index]}><span className="cell-label">{table.columns[index]}</span>{cell}</td>)}</tr>
               ))}
             </tbody>
           </table>
@@ -92,7 +92,6 @@ export default function HomePage({ content, config, route }: PageProps) {
             <a className="return" href="#tool">{u.cleanVideo}</a>
           </section>
         ) : null}
-        <Updated label={u.updated} />
       </main>
       <SiteFooter config={config} />
     </>

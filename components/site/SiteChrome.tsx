@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import type { SiteConfig, Route } from '../../lib/site-config';
 import { uiStringsFor } from '../../lib/ui-strings';
@@ -10,6 +10,11 @@ export function SiteHeader({ config, route, currentPath }: { config: SiteConfig;
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const here = currentPath || pathname || route?.path || '/';
+  useEffect(() => {
+    const navEntry = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+    const entrance = navEntry?.type !== 'reload' && (!document.referrer || new URL(document.referrer).origin !== location.origin);
+    navigator.sendBeacon('/api/_site/events', new Blob([JSON.stringify({name:'page_view',path:here,props:{entrance}})],{type:'application/json'}));
+  }, [here]);
   const nav = config.nav;
   return (
     <header className="site-header">
@@ -28,7 +33,7 @@ export function SiteHeader({ config, route, currentPath }: { config: SiteConfig;
             <a key={item.href} href={item.href} aria-current={item.href === here ? 'page' : undefined}>{item.label}</a>
           ))}
         </nav>
-        <a className="header-action" href="/#tool">{u.chooseVideo}</a>
+        {here !== "/" ? <a className="header-action" href="/#tool">{u.chooseVideo}</a> : null}
       </div>
     </header>
   );

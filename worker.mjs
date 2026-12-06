@@ -182,7 +182,7 @@ async function handleApi(request, url, env) {
   if (path.startsWith("/api/pay/")) return json({ error: "billing_not_connected" }, 503);
   if (path.startsWith("/api/export/")) return json({ error: "billing_not_connected", allowed: false }, 503);
   if (request.method === "POST" && path === "/api/_site/contact") return storeContact(request, url, env);
-  if (request.method === "POST" && path === "/api/_site/events") return json({ ok: true });
+  if (request.method === "POST" && path === "/api/_site/events") return storeEvent(request, env);
   return json({ error: "not_found" }, 404);
 }
 
@@ -257,4 +257,15 @@ async function storeContact(request, url, env) {
   const payload = JSON.stringify({ name, email, message });
   await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)").bind(id, path, payload, new Date().toISOString()).run();
   return json({ ok: true, id });
+}
+
+async function storeEvent(request, env) {
+  if (request.headers.get('origin') && request.headers.get('origin') !== new URL(request.url).origin) return json({error:'invalid_origin'},403);
+  const event = await request.json().catch(() => null);
+  if (!event || !['page_view','task_start','task_complete','task_error','download'].includes(event.name) || !['/','/pricing/','/about/','/privacy/','/terms/','/refund/','/contact/'].includes(event.path)) return json({error:'invalid_event'},400);
+  const props = {};
+  for (const k of ['entrance','retry']) if (typeof event.props?.[k] === 'boolean') props[k] = event.props[k];
+  const id = 'evt_' + crypto.randomUUID().replaceAll('-','').slice(-16);
+  await env.DB.batch([env.DB.prepare('DELETE FROM shipsite_events WHERE occurred_at < ?').bind(new Date(Date.now()-90*86400000).toISOString()),env.DB.prepare('INSERT INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES(?,?,?,?,?,?)').bind(id,event.name,event.path,JSON.stringify(props),new Date().toISOString(),'')]);
+  return json({ok:true});
 }

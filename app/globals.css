@@ -345,10 +345,10 @@ th { color: var(--text); font-family: var(--heading-font); font-weight: 650; bac
 td { color: var(--text); border-top: 1px solid rgba(142, 180, 212, 0.35); }
 @media (max-width: 700px) {
   table, thead, tbody, tr, th, td { display: block; }
-  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  thead { display: none; }
   tr { margin: 0 0 12px; background: var(--surface); border-radius: 12px; padding: 8px 0; }
   td { border-top: 0; padding: 8px 14px; }
-  td::before { content: attr(data-label); display: block; color: var(--muted); font-size: 14px; }
+  td .cell-label { display: block; color: var(--muted); font-size: 14px; }
 }
 
 @media (max-width: 800px) {
@@ -380,3 +380,5 @@ td { color: var(--text); border-top: 1px solid rgba(142, 180, 212, 0.35); }
 
 .story li + li { margin-block-start: .55em; }
 figure.proof { margin-inline: 0; }
+
+@media (min-width:701px) { .cell-label { display:none; } }

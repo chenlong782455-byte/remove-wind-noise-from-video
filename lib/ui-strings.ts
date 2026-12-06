@@ -54,6 +54,7 @@ export type UiStrings = {
   upgradeBody: string;
   upgradeButton: string;
   upgradeTerms: string;
+  longClipNotice: string;
   notNow: string;
   formats: string;
   addVideo: string;
@@ -108,7 +109,7 @@ const en: UiStrings = {
   secondsLeft: "seconds remaining",
   previewReady: "First minute ready to compare",
   playbackUnsupported: "This browser could not play the picture or audio. Try the file in another browser.",
-  chooseVideo: "Choose video",
+  chooseVideo: "Choose a video",
   dropHint: "Drop an interview video, or choose one from your device.",
   fileMeta: "{name} · {duration} · {size}",
   changeVideo: "Change video",
@@ -157,6 +158,7 @@ const en: UiStrings = {
   upgradeBody: "Editor covers a video up to 30 minutes, 360 minutes a month, at $8 a month.",
   upgradeButton: "See Editor, $8 a month",
   upgradeTerms: "Billing is not open yet. Cancel anytime once it is.",
+  longClipNotice: "Longer exports are planned. Your clip is still being cleaned on this device.",
   notNow: "Not now",
   formats: "MP4 or MOV. The picture stays in the file. Audio is cleaned on this device.",
   addVideo: "Choose a video first",

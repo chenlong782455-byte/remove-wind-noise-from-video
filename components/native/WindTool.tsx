@@ -64,6 +64,13 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
   const preview = !!info && info.duration > FREE_SECONDS && plan === 'free';
   const duration = info ? (preview ? FREE_SECONDS : info.duration) : 0;
   const busy = stage !== 'idle';
+  const [waitNotice, setWaitNotice] = useState(false);
+  useEffect(() => {
+    setWaitNotice(false);
+    if (!busy) return;
+    const timer = window.setTimeout(() => setWaitNotice(true), 15000);
+    return () => window.clearTimeout(timer);
+  }, [busy]);
   const canStart = !busy && error !== 'too-long';
   const ready = canStart && !!file && !!info;
   const note = error === 'no-file' ? u.chooseFirst
@@ -197,8 +204,7 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
         onDragLeave={() => setOver(false)}
         onDrop={(e) => { e.preventDefault(); setOver(false); const f = e.dataTransfer.files[0]; if (f) void take(f); }}
       >
-        <button type="button" className="choose" ref={choose} onClick={() => picker.current?.click()}>{u.chooseVideo}</button>
-        {file ? <button type="button" className="text-btn" onClick={() => picker.current?.click()}>{u.changeVideo}</button> : null}
+        <button type="button" className="choose" ref={choose} onClick={() => picker.current?.click()}>{file ? u.changeVideo : u.chooseVideo}</button>
         <input
           ref={picker}
           type="file"
@@ -245,6 +251,7 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
         <div className="progress-block">
           <p role="status">{stage === 'read' ? u.reading : stage === 'mux' ? u.packing : u.cleaning}{eta > 0 ? ` — ${eta} ${u.secondsLeft}` : ''}</p>
           <progress aria-label={u.working} max={1} value={stage === 'read' && progress === 0 ? undefined : progress} />
+          {busy && !error && waitNotice ? <aside data-shipsite-wait-offer="waitlist"><p>{u.longClipNotice}</p><button type="button" className="text-btn" onClick={() => setWaitNotice(false)}>{u.notNow}</button></aside> : null}
           <ol className="steps">
             {([['read', u.reading], ['process', u.cleaning], ['mux', u.packing]] as const).map(([key, text], i) => (
               <li key={key} data-state={stage === key ? 'now' : i < ['read', 'process', 'mux'].indexOf(stage) ? 'done' : 'wait'}>{text}</li>
