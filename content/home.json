@@ -1,0 +1,199 @@
+{
+  "title": "Remove Wind Noise From Video | Free Short-Clip Export",
+  "description": "Remove wind noise from video in your browser. Compare dialogue at matched loudness and export a compatible short clip free.",
+  "h1": "Remove Wind Noise From Video",
+  "heroText": "Use Remove Wind Noise From Video to quiet the rumble under an outdoor interview. Compatible clips up to one minute are free to export without signing in.",
+  "ctas": [
+    {
+      "label": "Choose a video",
+      "href": "/#tool",
+      "primary": true
+    },
+    {
+      "label": "See how cleanup works",
+      "href": "/about/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Clean up your interview",
+      "body": "Your original video, preview and finished copy stay on your device. Read the [media privacy notice](/privacy/) for what the site handles separately.",
+      "items": [
+        {
+          "title": "While it works",
+          "body": "Follow the progress as the browser reads or processes the file. An estimate appears once there's enough progress to calculate one. You can cancel an export in progress."
+        },
+        {
+          "title": "If the file won't open",
+          "body": "Check that your original plays and contains spoken audio before trying another copy. An unreadable file and a playable file with damaged sound are different problems."
+        },
+        {
+          "title": "Who runs this site",
+          "body": "An independent site run by its owner."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Choose the recording",
+          "body": "Select a video saved on this device. If your editing app has the only copy of the cut you want to repair, save that cut as a video file first."
+        },
+        {
+          "title": "Check a line",
+          "body": "Start with a sentence you need in the edit. Compare its original and cleaned sound at the same video position, then adjust the strength if the words lose definition."
+        },
+        {
+          "title": "Save the finished video",
+          "body": "Export the whole compatible clip with its cleaned audio track in sync and no watermark. If your export needs a higher allowance, [see plans](/pricing/) before paying."
+        }
+      ]
+    },
+    {
+      "id": "listen-and-compare",
+      "title": "Listen for the words",
+      "body": "Judge speech clarity by what you can make out, not by which version seems louder. The before and after previews are loudness-matched so you can listen for the difference in the voice itself.",
+      "items": [
+        {
+          "title": "A practical test",
+          "body": "Imagine the speaker says ‘fifteen’ just as the wind hits. If the ending comes through and you can distinguish it from ‘fifty,’ that improvement matters more than a silent gap between answers."
+        },
+        {
+          "title": "Match listening conditions",
+          "body": "Use the same headphones or speakers for both versions and leave your device volume alone during the comparison. Changing playback gear halfway through makes it harder to tell what changed in the file."
+        },
+        {
+          "title": "Ignore the biggest peak",
+          "body": "A single loud thump can dominate a waveform. Its height doesn't tell you whether the rest of a sentence is understandable. Listen through the phrase instead of judging the result from that moment alone."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Find a difficult phrase",
+          "body": "Pick a line where a gust overlaps the interviewee, not just an empty pause. A quieter pause may sound tidier without making the answer any easier to follow."
+        },
+        {
+          "title": "Check word endings",
+          "body": "Listen for a consonant at the end of a name or number. If you need the picture or a transcript to guess the word, a smoother background alone hasn't solved the problem."
+        },
+        {
+          "title": "Check a calm passage",
+          "body": "Move to a quieter sentence before settling on the strength. A setting that helps through a gust can make an already clear stretch sound thinner than it needs to."
+        }
+      ]
+    },
+    {
+      "id": "formats-and-export",
+      "title": "Files and finished exports",
+      "body": "A filename ending in MP4 or WebM identifies a container, not every detail of the tracks inside it, as the [MDN media container guide](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Containers) explains. Two files with the same extension can contain differently encoded sound or picture.",
+      "items": [
+        {
+          "title": "Try the actual source",
+          "body": "Use the file you intend to deliver when checking compatibility. A sample from another camera, or a file a messaging app has already converted, doesn't tell you whether your source will open."
+        },
+        {
+          "title": "Find the earliest intact copy",
+          "body": "If a downloaded file breaks off partway through playback, go back to the camera copy or download it again. Changing the letters after the dot won't repair a damaged recording."
+        },
+        {
+          "title": "Start with a fresh copy if needed",
+          "body": "If an intact original won't open here, try saving a new video from the editor that can read it. Check that the new copy still contains the interview audio before selecting it."
+        },
+        {
+          "title": "Keep the original separate",
+          "body": "Give the finished download a distinct name before importing it into your edit. This makes it easier to find the source again if you later decide to use an untreated quote."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Open the downloaded file",
+          "body": "Check the saved video itself, not the preview still open on the page. If the clip came from a phone, make sure the picture is upright where you plan to watch or edit it."
+        },
+        {
+          "title": "Spot-check audio sync",
+          "body": "Look for a visible consonant near the beginning, middle and end. A clap or a clear mouth movement gives you a better reference than a shot of scenery with speech off camera."
+        },
+        {
+          "title": "Check the end of the take",
+          "body": "Play past the last important answer and confirm the ending you expect is there. Checking only the first playable frame won't tell you whether the whole video export can be used."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "When wind wins",
+      "body": "Low wind rumble is a better candidate for this tool than a gust that has drowned out the syllables you need. Reducing the noise can't put missing words back into the recording.",
+      "items": [
+        {
+          "title": "A low roll under speech",
+          "body": "If you can hear the interviewee through a steady, bassy wash, try a gentle reduction first. Take note of whether the voice still sounds like the person in front of the camera."
+        },
+        {
+          "title": "A burst at the microphone",
+          "body": "A sudden blast can sound like someone hit the mic. Listen to the instant of impact separately from the rest of the answer: that instant may be much harder to use."
+        },
+        {
+          "title": "A high whistle",
+          "body": "Wind through a gap may make a pitched sound instead of a low roll. Don't keep increasing low-frequency reduction to chase a whistle if the voice starts thinning and the whistle stays."
+        },
+        {
+          "title": "A crunchy or torn vowel",
+          "body": "Clipping happens when a recording overloads. Even dedicated reconstruction tools have limits: the [Audacity Clip Fix manual](https://manual.audacityteam.org/man/clip_fix.html) describes its repair as interpolation for lightly clipped audio. This tool doesn't reconstruct clipped speech."
+        },
+        {
+          "title": "Noise from somewhere else",
+          "body": "Traffic or a generator can also leave low sound under a take, while music or people talking behind the speaker can compete directly with the words. Don't expect wind treatment to isolate a speaker."
+        }
+      ]
+    },
+    {
+      "id": "edit-decisions",
+      "title": "Decide what to keep",
+      "body": "Make the keep-or-cut decision around the quote you need in the story.",
+      "items": [
+        {
+          "title": "Check the opening of the answer",
+          "body": "A clean second half won't help if the question is answered in the first few words. Note where the usable speech starts before you decide to shorten a quote in your editor."
+        },
+        {
+          "title": "Look for another recording",
+          "body": "If a crucial word is unusable, check for a separate recorder or another camera angle from the same moment. A second recording may have caught the word clearly, even when the picture is worse."
+        },
+        {
+          "title": "Keep enough of the surroundings",
+          "body": "In a street interview, some location sound can make a cut feel natural. Leave room for it if it doesn't compete with the answer, especially when you're cutting between an interview and street footage."
+        },
+        {
+          "title": "Ask for a fresh listen",
+          "body": "If you already know the answer by heart, ask someone who hasn't heard the interview to repeat the difficult part back. Filling in a familiar word is easy without noticing you did it."
+        }
+      ]
+    },
+    {
+      "id": "finish",
+      "title": "Ready to try your clip?",
+      "body": "Choose the take you want to keep."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Remove Wind Noise From Video",
+        "url": "https://site.example/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Remove Wind Noise From Video"
+        }
+      }
+    ]
+  }
+}

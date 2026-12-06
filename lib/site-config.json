@@ -1,0 +1,707 @@
+{
+  "title": "Remove Wind Noise From Video",
+  "description": "Reduce wind rumble in interview footage on your device. Compare the same passage and export a synced video without uploading the source.",
+  "brandName": "Remove Wind Noise From Video",
+  "domain": "remove-wind-noise-from-video.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Remove Wind Noise From Video | Free Short-Clip Export",
+      "description": "Remove wind noise from video in your browser. Compare dialogue at matched loudness and export a compatible short clip free.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Home",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "c2bdb3c6e9ef5785bf2bd96cc8819d2657895f66e0272868e3ce47ba4f2864e6",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:07106e5d4ef9c739572edb80e02265608f8289ba7b378cf9d0174ae91c3a2262",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Wind Noise Remover Pricing",
+      "description": "Compare Free, Editor and Studio for occasional clips, weekly interview edits and longer production days.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "f7b518959c899cd65f2b095b9b62f1c2e3e813415f459b31912fdb5b9f0c0ff2",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:194a1c4982ab08e0940621a3e586c977aba6a108e79ded04c289acb878db3c59",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "How local video cleanup works | Remove Wind Noise From Video",
+      "description": "See how browser-based cleanup treats wind in an outdoor interview and how to listen for changes before exporting.",
+      "index": false,
+      "canonical": "/about/",
+      "navLabel": "How it works",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/about/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "057f2fb745f1615fe3049c215f896ba66bc3e3c184f6789739581df3bfe74dcc",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:34ae8bc52fbbf3f277b47e23891f1ab92ae53f9e0a0d1142cd12a66bb82b8969",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy — Remove Wind Noise From Video",
+      "description": "Privacy Policy for Remove Wind Noise From Video: data practices, commitments, and how to reach the operator.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:0085627c3561f70dedb386d5bf6cf11b502def36d296a7fb9b3581a814df36b3",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service — Remove Wind Noise From Video",
+      "description": "Terms of Service for Remove Wind Noise From Video: data practices, commitments, and how to reach the operator.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:c15b6f7a069aa39d3d06011a582d6ce54f311d2243d4814443ccf97e08facac4",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refund Policy — Remove Wind Noise From Video",
+      "description": "Refund Policy for Remove Wind Noise From Video: data practices, commitments, and how to reach the operator.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Refunds",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:14764b9d2fd036d6f627e332cf0c0cd16707290097e361fcbf9be89a2ceb3758",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Remove Wind Noise From Video | Contact",
+      "description": "Write to the site owner about a cleanup result, a feature request, billing or privacy.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "e10c120498170f85f221d15b8da9ea604722005041f6dc6322524b754b9c5331",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:ffa7c9824a3540e3f8aa38d016849c241b98c78550682d0501aa60f96f56bca4",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+    "background": "#0c2c4a",
+    "surface": "#14375c",
+    "text": "#f3f6f8",
+    "accent": "#e8a317",
+    "font": "Figtree, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "One audition stage under a short claim, then the editor's qu",
+    "navigationModel": "Logo on the left, navigation grouped, Choose a video on the right",
+    "heroComposition": "One line and one sentence on the sea field, the stage fillin",
+    "radiusFamily": "10px on the stage and buttons",
+    "buttonGeometry": "48px tall flat rectangles, 10px corners, one filled accent p",
+    "surfaceTreatment": "The stage is one step lighter than the sea field; no shadow",
+    "backgroundTexture": "none",
+    "dataDisplay": "Allowances as one comparison table; the player shows a wavef",
+    "iconLanguage": "No icon tiles; a simple upload mark only inside the drop zon",
+    "sectionSequence": [
+      "tool",
+      "listen",
+      "formats",
+      "limits",
+      "decisions",
+      "return"
+    ],
+    "density": "compact",
+    "motion": "subtle",
+    "motionMotifs": [
+      "The playhead moves along the line while audio plays",
+      "The progress bar fills with the named stage"
+    ],
+    "typeScale": 1.25,
+    "headingWeight": 650,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#0c2c4a",
+      "surface": "#14375c",
+      "text": "#f3f6f8",
+      "accent": "#e8a317",
+      "secondary": "#8eb4d4",
+      "gradient": {
+        "angle": 180,
+        "from": "#263a44",
+        "to": "#4e503b"
+      },
+      "font": "Figtree, sans-serif",
+      "headingFont": "Outfit, sans-serif"
+    },
+    "variantDefaults": {
+      "hero": "one line and one sentence on the sea field",
+      "tool": "one bounded audition stage",
+      "button": "48px filled rectangle"
+    },
+    "aestheticDirection": "deep-sea interview stage",
+    "customDialect": {
+      "space": {
+        "related": 0.85,
+        "group": 1.1,
+        "section": 1.3
+      },
+      "displayFloorBoost": 1.15,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.6,
+        "distance": 0.8,
+        "ease": "cubic-bezier(0.2,0.6,0.2,1)"
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Hear the line the wind covered.",
+      "lede": "Compare that sentence at the same moment, then save a synced video that never left this device."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "stack",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "one line and one sentence on the sea field",
+              "source": "tool",
+              "emphasis": "lead"
+            },
+            {
+              "type": "tool",
+              "variant": "one bounded audition stage",
+              "source": "tool",
+              "emphasis": "lead",
+              "capability": "wind-interview-cleanup"
+            },
+            {
+              "type": "prose",
+              "source": "listen-and-compare",
+              "emphasis": "normal"
+            },
+            {
+              "type": "steps",
+              "source": "formats-and-export"
+            },
+            {
+              "type": "cards",
+              "source": "limits"
+            },
+            {
+              "type": "prose",
+              "source": "edit-decisions"
+            },
+            {
+              "type": "actions",
+              "source": "finish",
+              "label": "Choose a video"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "pricing headline and monthly-yearly toggle",
+            "source": "plans"
+          },
+          {
+            "type": "cards",
+            "variant": "three plan columns",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "source": "comparison",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/about/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "source": "method"
+          },
+          {
+            "type": "prose",
+            "source": "method"
+          },
+          {
+            "type": "prose",
+            "source": "verification"
+          },
+          {
+            "type": "prose",
+            "source": "scope"
+          },
+          {
+            "type": "prose",
+            "source": "operator"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "source": "requests"
+          },
+          {
+            "type": "prose",
+            "source": "scope"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "one line and one sentence on the sea field",
+                "source": "tool",
+                "emphasis": "lead"
+              },
+              {
+                "type": "tool",
+                "variant": "one bounded audition stage",
+                "source": "tool",
+                "emphasis": "lead",
+                "capability": "wind-interview-cleanup"
+              },
+              {
+                "type": "prose",
+                "source": "listen-and-compare",
+                "emphasis": "normal"
+              },
+              {
+                "type": "steps",
+                "source": "formats-and-export"
+              },
+              {
+                "type": "cards",
+                "source": "limits"
+              },
+              {
+                "type": "prose",
+                "source": "edit-decisions"
+              },
+              {
+                "type": "actions",
+                "source": "finish",
+                "label": "Choose a video"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "wind-interview-cleanup",
+      "title": "Remove wind noise from video",
+      "jtbd": "Reduce wind rumble in a locally selected video with adjustable strength, play loudness-matched original and cleaned audio at the same video position, and export the full synchronized watermark-free video within plan limits.",
+      "inputs": [
+        {
+          "id": "video",
+          "kind": "file",
+          "label": "Choose a video",
+          "required": true,
+          "typical": {
+            "kind": "video",
+            "profile": "a 45-60 second outdoor phone interview, about 50-150 MB, MP4 or MOV"
+          }
+        },
+        {
+          "id": "strength",
+          "kind": "number",
+          "label": "Wind strength"
+        }
+      ],
+      "output": {
+        "label": "Synced cleaned video",
+        "description": "One player at the same position with Original and Cleaned, plus a local export of the full synchronized watermark-free video when the plan covers the length."
+      },
+      "acceptance": [
+        {
+          "id": "short-clip",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "0:02"
+            },
+            {
+              "kind": "contains",
+              "value": "Cleaned"
+            }
+          ],
+          "files": {
+            "video": {
+              "name": "shipsite-test-video.mp4",
+              "mimeType": "video/mp4",
+              "base64": "AAAAGGZ0eXBpc29t"
+            }
+          }
+        },
+        {
+          "id": "no-audio",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Choose a video"
+            }
+          ],
+          "files": {
+            "video": null
+          },
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The selected video is read and processed in the browser. It is not uploaded."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Reduce wind rumble in a locally selected video with adjustable strength, play loudness-matched original and cleaned audio at the same video position, and export the full synchronized watermark-free video within plan limits."
+    ],
+    "requiresAuth": false,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  },
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "5f3775e7022fdf87dd6462dc9360885e38cf39c46f8e46c1d9bd95d7936b8364",
+  "assetPlan": [
+    {
+      "path": "/images/line-under-wind.png",
+      "subject": "An editor's hand on a phone showing an outdoor interview, lav foam blown sideways",
+      "purpose": "",
+      "alt": "A hand holding a phone during an outdoor interview, with a foam lav mic blown by wind",
+      "source": "ai-image-generated",
+      "sourcePage": null,
+      "license": "ai-image-generated",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "A wide photograph set under the tool, never inside the stage",
+      "caption": "The line is already on the phone. The wind is already in the take."
+    },
+    {
+      "path": "/images/entities/maximum-length-per-video.svg",
+      "subject": "Maximum length per video",
+      "purpose": "",
+      "alt": "Maximum length per video",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "maximum-length-per-video",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/monthly-subscription-minutes.svg",
+      "subject": "Monthly subscription minutes",
+      "purpose": "",
+      "alt": "Monthly subscription minutes",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "monthly-subscription-minutes",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": ":root{--background:#0c2c4a;--surface:#14375c;--text:#f3f6f8;--accent:#e8a317;--ink:#1c1408;--secondary:#8eb4d4;--heading-font:Outfit, sans-serif;--font:Figtree, sans-serif;}html,body{background:var(--background);color:var(--text);font-family:var(--font);font-size:18px;line-height:1.55;}h1,h2,h3{font-family:var(--heading-font);font-weight:650;text-wrap:balance;}p,li{text-wrap:pretty;max-width:72ch;}a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;}button{min-height:48px;}@media (max-width:700px){body{font-size:17px;}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "wind-interview-cleanup"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap"
+  ],
+  "ogImage": "/images/line-under-wind.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "How it works",
+          "href": "/about/"
+        }
+      ]
+    },
+    {
+      "title": "Trust",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Refunds",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "An independent site run by its owner. Estimates of wind and clipping are warnings, not a promise that missing words return."
+}

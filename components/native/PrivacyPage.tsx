@@ -1,0 +1,25 @@
+import { SiteFooter, SiteHeader } from '../site/SiteChrome';
+import { renderCopy, SectionText, type PageProps } from './HomePage';
+
+export default function PrivacyPage({ content, config, route }: PageProps) {
+  const chromeConfig = config.publicSalesAllowed === true ? config : {
+    ...config,
+    publicSalesAllowed: false,
+    runtimeRequirements: config.runtimeRequirements && {
+      ...config.runtimeRequirements,
+      requiresAuth: false,
+      requiresBilling: false,
+    },
+  };
+  return (
+    <>
+      <SiteHeader config={chromeConfig} route={route} />
+      <main id="main-content" className="wrap inner legal">
+        <div className="inner-head"><h1>{content.h1}</h1><p className="lede">{renderCopy(content.heroText)}</p></div>
+        {content.sections.map((section) => <section className="story" key={section.id} id={section.id}><SectionText s={section} /></section>)}
+        {content.faq?.map((item) => <details key={item.question}><summary>{item.question}</summary><p>{renderCopy(item.answer)}</p></details>)}
+      </main>
+      <SiteFooter config={chromeConfig} />
+    </>
+  );
+}

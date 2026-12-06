@@ -1,0 +1,37 @@
+{
+  "title": "Remove Wind Noise From Video | Contact",
+  "description": "Write to the site owner about a cleanup result, a feature request, billing or privacy.",
+  "h1": "Contact",
+  "heroText": "Use the form to send your message and include an address where the owner can reply. There is no guaranteed reply time.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "requests",
+      "title": "What to include",
+      "body": "Choose the details that match your request.",
+      "items": [
+        {
+          "title": "Cleanup or export problem",
+          "body": "Include your device and browser, the file type (such as MP4), the result you expected, and what happened at the affected timestamp."
+        },
+        {
+          "title": "Feature request",
+          "body": "Tell us what you were trying to finish and where your workflow stopped."
+        },
+        {
+          "title": "Billing",
+          "body": "Include your purchase email and the charge you’re asking about. For refunds, see [how to request a charge review](/refund/)."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "Identify the information you want reviewed or deleted, such as a message you sent and its date."
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "What support can’t do",
+      "body": "Support cannot edit footage for you or recover a missing source file."
+    }
+  ]
+}

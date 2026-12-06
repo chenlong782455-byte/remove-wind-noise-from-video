@@ -1,0 +1,28 @@
+# Site memory
+
+<!-- site-memory/1 -->
+
+What this site's agents (the engineer, its repairs, the designer and the maker) decided and learned, so a mistake fixed once stays fixed.
+Every build, repair and design run reads it first. It is your file: edit, add or delete any line, and add sections of your own.
+One line per entry: `- date · what — why: reason (from where)`.
+An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
+
+## Owner decisions
+_(none yet)_
+
+## Never do
+_(none yet)_
+
+## Product decisions
+- 2026-12-04 · Maker chose build: Make the production build check pass end to end. (1) Typecheck to zero: every TS5097 is gone — no import specifier anywhere in the repo ends in .ts or .tsx, wit — why: The layer is code, not plan or design. The gate excerpt shows the version died at TypeScript with 12 TS5097 errors on extensioned imports in 4 native page components — a mechanical defect. The engineer's own blocked report proves the tool i (from run_e83d7830-1d3)
+- 2026-12-04 · The frozen short-clip acceptance fixture in .shipsite/plan/tool-specs.json must be a real, playable ~2s MP4 (H.264 + AAC). Its frozen bytes were a 12-byte truncated ftyp box (AAAAGGZ0eXBpc29t) with no tracks, so the succ — why: Engineer decoded the fixture and proved corruption; a real 52s recording cleans in ~1.7s and downloads correctly, so the tool works and only the fixture bytes were wrong. (from run_e83d7830-1d3)
+
+## Open issues
+_(none yet)_
+
+## Lessons
+- 2026-12-04 · For the free-first launch, remove unused checkout components as well as the pricing buy actions; keep the Worker’s paused-sales contract. — why: The entry-point check found checkout markup in an unimported paywall even though no exported page rendered it. (from run_fbb25d2b-9c9)
+- 2026-12-04 · Fixing TS5097 from a check excerpt's named files is not enough: enumerate every error in the full list, grep the whole tree for import paths ending in .ts/.tsx, and run the typecheck to zero before finishing. — why: The first repair fixed only the 4 excerpted files; the gate failed again on 12 errors in 4 files, two of them (ContactPage, PricingPage) never named in the first brief. (from run_e83d7830-1d3)
+- 2026-12-04 · 验收用的选片必须有可解码的画面和音轨；无文件、无音轨和文件损坏要分别测试，不能把坏片当成功。 — why: 原两秒成功样本只有 12 字节的 MP4 文件头，而名为无音轨的样本实际上没有选片。 (from run_e83d7830-1d3)
+- 2026-12-03 · Native page components must import sibling modules without a .tsx (or .ts) extension. Next typecheck rejects extensioned imports unless allowImportingTsExtensions is on, and that flag must stay off. — why: Build run ver_d30a06e2-154 failed only on TS5097 in AboutPage, PrivacyPage, RefundPage, and TermsPage lines 1–2. (from run_d30a06e2-154)
+- 2026-12-03 · 手机首屏把可用的选片键放在格式说明之前。 — why: 390×844 首绘中导语与重复拖放提示把入口推到 515px；半屏界线是 422px。 (from run_62ca2cd6-737-design)
