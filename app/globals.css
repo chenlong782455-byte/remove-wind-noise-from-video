@@ -149,7 +149,7 @@ button, a, input, textarea { font: inherit; }
 
 .hero { padding-top: 6px; padding-bottom: 0; }
 .hero h1 { font-size: clamp(26px, 2.8vw, 36px); max-width: 22ch; margin-bottom: 0.1em; }
-.lede { color: var(--muted); max-width: 68ch; margin: 0; font-size: 16px; line-height: 1.35; }
+.lede { color: var(--muted); max-width: 68ch; margin: 0; font-size: 16px; line-height: 1.5; }
 
 .tool-card {
   background: var(--surface);
@@ -216,16 +216,16 @@ button, a, input, textarea { font: inherit; }
 .primary.missing-input,
 .primary[aria-disabled="true"],
 .primary:disabled {
-  background: #5c4514;
-  color: #f3f6f8;
+  background: #8a6a2e;
+  color: #fff;
   opacity: 1;
   cursor: pointer;
 }
 .primary.missing-input:hover,
 .primary[aria-disabled="true"]:hover,
 .primary:disabled:hover {
-  background: #5c4514;
-  color: #f3f6f8;
+  background: #8a6a2e;
+  color: #fff;
   box-shadow: none;
 }
 .primary:active { background: #c4840f; color: #1c1408; transform: translateY(2px); }
@@ -377,3 +377,6 @@ td { color: var(--text); border-top: 1px solid rgba(142, 180, 212, 0.35); }
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
 }
+
+.story li + li { margin-block-start: .55em; }
+figure.proof { margin-inline: 0; }
