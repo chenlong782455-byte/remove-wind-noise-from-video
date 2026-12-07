@@ -1,61 +1,77 @@
 {
   "title": "How local video cleanup works | Remove Wind Noise From Video",
   "description": "See how browser-based cleanup treats wind in an outdoor interview and how to listen for changes before exporting.",
-  "h1": "How It Works",
-  "heroText": "Local video cleanup reduces wind rumble in an outdoor interview without uploading the recording. Your browser works on the soundtrack and saves a new video; the original file stays untouched.",
-  "ctas": [],
+  "h1": "How local video cleanup works",
+  "heroText": "Local video cleanup reduces wind rumble in an outdoor interview on the device that already has the file. The picture is not uploaded, and the cleaned track stays in sync.",
+  "ctas": [
+    {
+      "label": "Clean a video",
+      "href": "/#tool",
+      "intent": "primary"
+    }
+  ],
   "sections": [
     {
       "id": "method",
-      "title": "From clip to export",
-      "body": "Start with an MP4 or MOV that your browser can read. A short passage with both a gust and a clear voice makes a useful first test.",
+      "title": "What happens on this device",
+      "body": "The browser reads the video you choose in this tab. A gentle high-pass lowers the low rumble that wind puts under speech, then the same loudness is restored so a quieter filter is not mistaken for a better take. The picture is copied as it is. The cleaned audio is written back in sync.",
       "steps": [
         {
-          "title": "Choose the clip",
-          "body": "The browser reads its duration and checks for an audio track. A silent video has no recorded sound to clean."
+          "title": "The file stays in this tab",
+          "body": "Choose a video already saved on this device, MP4 or MOV. The browser reads its duration and its audio track here. Nothing is sent away for processing, and a file with no audio track is stopped before cleanup starts."
         },
         {
-          "title": "Reduce the rumble",
-          "body": "A high-pass filter turns down low frequencies, where much of the wind noise sits. Higher strength cuts further into the low notes of the voice as well as the gust."
+          "title": "A gentle high-pass, then the same loudness",
+          "body": "Strength starts at 30 percent, under More options. At that setting the cutoff sits near 80 hertz. Raising it toward 100 percent moves the cutoff toward about 220 hertz and can thin the voice. After the filter, the cleaned passage is matched to the original loudness, so the comparison is not just quieter."
         },
         {
-          "title": "Keep sound in sync",
-          "body": "The browser encodes the filtered audio with its original timing and packages it with the picture in a new MP4. You can listen before downloading it."
+          "title": "The picture is copied, the audio is rewritten",
+          "body": "The picture track is copied, not re-encoded. The cleaned audio is encoded and placed back at the same time. The download is an MP4 named from the original, with -wind-cleaned added. A clip longer than the free minute is heard as a first-minute preview until a longer export is available."
         }
       ]
     },
     {
       "id": "verification",
-      "title": "How to check the result",
-      "body": "Choose a word the speaker says during a gust. Switch between Original and Cleaned at the same point and compare them at similar loudness. Is the word easier to follow? If the vowel sounds thin, lower Strength under More options and clean the clip again."
+      "title": "How to hear whether it helped",
+      "body": "Judge one spoken line, not the whole file. Play Original and Cleaned at the same position, then keep the setting only if the words are easier to understand.",
+      "steps": [
+        {
+          "title": "Pick the line you need",
+          "body": "Find a sentence the edit has to keep, ideally one where wind covers the consonants. Seek to that moment before you switch versions."
+        },
+        {
+          "title": "Compare at the same position",
+          "body": "Switch between Original and Cleaned. The playhead stays put, so you hear the same words, not a different moment. Listen for whether the voice lost body as the rumble dropped."
+        },
+        {
+          "title": "Change strength and listen again",
+          "body": "If the words sound thin, lower Strength and press Listen again. If rumble is still in the way, raise it a little. Some wind can remain. A peak that was already clipped cannot be restored."
+        }
+      ]
     },
     {
       "id": "scope",
-      "title": "One job: wind reduction",
-      "body": "A quieter rumble can reveal speech that was hard to hear. It cannot recover a word the microphone never captured or restore peaks lost to clipping. The tool does not generate a transcript or edit the picture."
+      "title": "What this cleanup does not do",
+      "body": "This page describes one local path: reduce low wind rumble in a video you already shot, then export a synced copy. It is not a general repair suite.",
+      "items": [
+        {
+          "title": "No batch, and no timeline",
+          "body": "One video at a time. There is no batch queue, no timeline editor, and no way to pull a clip out of another editing app except by saving that cut as a video file first."
+        },
+        {
+          "title": "No separate audio export",
+          "body": "The result is the video with its cleaned audio in sync. A separate WAV or an isolated voice stem is not offered."
+        },
+        {
+          "title": "Wind, not every noise",
+          "body": "The filter targets low rumble. Handling noise, traffic, music, and a voice already buried in wind can stay. A recording that was clipped before you opened it stays clipped."
+        }
+      ]
     },
     {
       "id": "operator",
-      "title": "Who runs the site",
-      "body": "An independent site run by its owner. Use the [video cleanup contact form](/contact/) to ask about the method."
+      "title": "Who runs this site",
+      "body": "Remove Wind Noise From Video is an independent site run by its owner. Questions about a cleanup result, a feature or privacy go through the [contact form](/contact/). There is no guaranteed reply time."
     }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Remove Wind Noise From Video",
-        "item": "https://site.example/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "How It Works",
-        "item": "https://site.example/about/"
-      }
-    ]
-  }
+  ]
 }
