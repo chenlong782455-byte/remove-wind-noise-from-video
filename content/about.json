@@ -1,8 +1,8 @@
 {
   "title": "How local video cleanup works | Remove Wind Noise From Video",
-  "description": "See how browser-based cleanup treats wind in an outdoor interview and how to listen for changes before exporting.",
+  "description": "How this tool removes wind noise from an interview video entirely in your browser: the file is read, filtered and repacked on your device and never uploaded.",
   "h1": "How local video cleanup works",
-  "heroText": "Local video cleanup reduces wind rumble in an outdoor interview on the device that already has the file. The picture is not uploaded, and the cleaned track stays in sync.",
+  "heroText": "Local video cleanup runs entirely in this browser tab. The browser reads the interview video you choose, filters the wind rumble out of its audio, and hands you a synced MP4. The picture and the sound never leave the device, because there is no upload step at all.",
   "ctas": [
     {
       "label": "Clean a video",
@@ -14,19 +14,23 @@
     {
       "id": "method",
       "title": "What happens on this device",
-      "body": "The browser reads the video you choose in this tab. A gentle high-pass lowers the low rumble that wind puts under speech, then the same loudness is restored so a quieter filter is not mistaken for a better take. The picture is copied as it is. The cleaned audio is written back in sync.",
+      "body": "Every step below runs in the browser's own audio and video engines, on the file you selected. Once this page has loaded, cleanup works with the network unplugged. No copy of your video exists on a server, because no server takes part.",
       "steps": [
         {
-          "title": "The file stays in this tab",
-          "body": "Choose a video already saved on this device, MP4 or MOV. The browser reads its duration and its audio track here. Nothing is sent away for processing, and a file with no audio track is stopped before cleanup starts."
+          "title": "The file is read where it sits",
+          "body": "Choose a video already saved on this device, MP4 or MOV. The browser opens the container itself and reads its duration and its audio track here. Nothing is sent away for processing, and a file with no audio track is stopped before cleanup starts."
         },
         {
-          "title": "A gentle high-pass, then the same loudness",
-          "body": "Strength starts at 30 percent, under More options. At that setting the cutoff sits near 80 hertz. Raising it toward 100 percent moves the cutoff toward about 220 hertz and can thin the voice. After the filter, the cleaned passage is matched to the original loudness, so the comparison is not just quieter."
+          "title": "A high-pass filter takes the rumble out",
+          "body": "Wind puts its energy under speech, mostly below a couple hundred hertz. Cleanup runs a high-pass filter over the audio: at the default 30 percent strength the cutoff sits near 150 hertz, and raising strength toward 100 percent moves it toward about 320 hertz, where the voice starts to thin."
+        },
+        {
+          "title": "The same loudness comes back",
+          "body": "Removing rumble also removes energy, so a quieter track could be mistaken for a better take. After the filter, the cleaned passage is matched back to the original loudness, so what you compare is the same voice at the same volume."
         },
         {
           "title": "The picture is copied, the audio is rewritten",
-          "body": "The picture track is copied, not re-encoded. The cleaned audio is encoded and placed back at the same time. The download is an MP4 named from the original, with -wind-cleaned added. A clip longer than the free minute is heard as a first-minute preview until a longer export is available."
+          "body": "The video stream is copied untouched, not re-encoded, so the picture stays exactly as you shot it. The cleaned audio is re-encoded and placed back at the same timestamps, and the new MP4 is assembled in memory. The download is named from the original with -wind-cleaned added. A clip longer than the free minute is heard as a first-minute preview until a longer export is available."
         }
       ]
     },
