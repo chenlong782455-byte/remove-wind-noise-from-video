@@ -705,6 +705,12 @@
     ]
   },
   "analyticsTags": {
-    "clarity": "zpmkjg8ikr"
+    "ga4": "G-19DY13J02E",
+    "clarity": "zpmkjg8ikr",
+    "gtm": "GTM-T3V58DNP",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "windnoiseclip.com"
+    }
   }
 }
