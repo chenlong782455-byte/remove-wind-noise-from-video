@@ -1,6 +1,6 @@
 "use client";
 
-// The paywall moments' standard cards (Shipsite's starter; the site's engineer owns the file once it is in the tree).
+// The paywall moments' standard cards (this site's own components since 2026-12-04).
 // Owner, 2026-12-04 (conversion system, layer 3): sites stop hand-building paywalls; each moment shows one offer from
 // these components, painted with the site's own tokens (the CSS variables its globals.css defines: --accent,
 // --on-accent, --surface, --text, --text-muted, --line, --radius, --radius-control).
@@ -23,8 +23,8 @@
 // tool in <PaywallMoments> when a card renders on the server; in the browser the page's own registry is used.
 //
 // Every word is a prop (lib/ui-strings.ts and the contract), never a literal here, and every price comes from the
-// pricing contract's entry offer: offer.button, offer.terms and offer.href are the contract's own (Shipsite's brief
-// gives them). The button links /api/pay/checkout only. There is no slot for counts, reviews or deadlines.
+// pricing contract's entry offer: offer.button, offer.terms and offer.href are the contract's own (read from
+// lib/ui-strings.ts). The button links /api/pay/checkout only. There is no slot for counts, reviews or deadlines.
 //
 // Funnel and experiment marks (selling funnel contract): each card carries data-shipsite-paywall with
 // data-shipsite-moment, data-shipsite-offer and, when given, data-shipsite-variant; its button carries
@@ -33,6 +33,7 @@
 
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useReducer, useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, ReactNode, RefObject } from "react";
+import { trackEvent } from "../lib/analytics";
 
 export type PaywallMoment = "wait" | "limit" | "result" | "export" | "return";
 
@@ -42,11 +43,11 @@ export type PaywallOffer = {
   id: string;
   /** The plan's tier id (data-product). */
   tierId: string;
-  /** The button's words with today's price: "Get Studio — $2 first month". */
+  /** The button's words with today's price: "Get Editor — $8/month". */
   button: string;
   /** The terms line under it: "then $9/month"; null when nothing follows today's price. */
   terms: string | null;
-  /** Straight to the plan's checkout: "/api/pay/checkout?plan=studio". */
+  /** Straight to the plan's checkout: "/api/pay/checkout?plan=editor". */
   href: string;
 };
 
@@ -168,6 +169,8 @@ const look = {
   button: { boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", width: "100%", minHeight: "52px", padding: "14px 20px", border: "none", borderRadius: "var(--radius-control, 10px)", background: "var(--accent, CanvasText)", color: "var(--on-accent, Canvas)", fontSize: "1.125rem", fontWeight: 700, lineHeight: 1.3, textAlign: "center", textDecoration: "none", whiteSpace: "normal", overflowWrap: "anywhere", cursor: "pointer" },
   terms: { margin: 0, fontSize: "0.875rem", color: "var(--text-muted, inherit)", textAlign: "center" },
   aside: { margin: 0, fontSize: "0.875rem", color: "var(--text-muted, inherit)" },
+  compare: { margin: 0, fontSize: "0.875rem", color: "var(--text-muted, inherit)", textAlign: "center" },
+  compareLink: { color: "inherit", textDecoration: "underline" },
   facts: { margin: 0, display: "grid", gap: "8px" },
   fact: { display: "grid", gridTemplateColumns: "minmax(0, 1fr) auto", alignItems: "center", columnGap: "12px", rowGap: "4px" },
   factName: { margin: 0, fontWeight: 600 },
@@ -195,9 +198,19 @@ function Title({ level, id, children }: { level: HeadingLevel; id: string; child
 }
 
 function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks }) {
+  useEffect(() => {
+    trackEvent("paywall_shown", { moment, offer_id: offer.id });
+  }, [moment, offer.id]);
   return (
     <>
-      <a href={offer.href} {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</a>
+      <a
+        href={offer.href}
+        {...ctaMarks(moment, offer, marks)}
+        style={look.button}
+        onClick={() => trackEvent("cta_click", { moment, offer_id: offer.id })}
+      >
+        {offer.button}
+      </a>
       {offer.terms ? <p style={look.terms}>{offer.terms}</p> : null}
     </>
   );
@@ -206,8 +219,8 @@ function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: Payw
 // ---- OfferCard ----
 
 export type OfferCardProps = Marks & {
-  /** The result, the export or download, or a return visit. */
-  moment?: "result" | "export" | "return";
+  /** The result, the export or download, a return visit, or the limit moment the free plan just met. */
+  moment?: "limit" | "result" | "export" | "return";
   offer: PaywallOffer;
   /** The pain just met or the value just felt, in one line. */
   title: string;
@@ -215,10 +228,12 @@ export type OfferCardProps = Marks & {
   bullets: readonly string[];
   /** The free path that still works (one secondary line). */
   workaround?: string | null;
+  /** A second tier as one smaller comparison line under the button; never as a second button. */
+  compare?: { offer: PaywallOffer };
   headingLevel?: HeadingLevel;
 };
 
-export function OfferCard({ moment = "result", offer, title, bullets, workaround, headingLevel = 3, ...marks }: OfferCardProps) {
+export function OfferCard({ moment = "result", offer, title, bullets, workaround, compare, headingLevel = 3, ...marks }: OfferCardProps) {
   const mine = useMomentSlot(moment, marks.experiment);
   const titleId = useTitleId();
   if (!mine || !offerIsShowable(offer) || !title.trim()) return null;
@@ -229,6 +244,18 @@ export function OfferCard({ moment = "result", offer, title, bullets, workaround
       {shown.length ? <ul style={look.list}>{shown.map((line) => <li key={line}>{line}</li>)}</ul> : null}
       <Checkout moment={moment} offer={offer} marks={marks} />
       {workaround?.trim() ? <p style={look.aside}>{workaround}</p> : null}
+      {compare && offerIsShowable(compare.offer) ? (
+        <p style={look.compare}>
+          <a
+            href={compare.offer.href}
+            {...ctaMarks(moment, compare.offer, marks)}
+            style={look.compareLink}
+            onClick={() => trackEvent("cta_click", { moment, offer_id: compare.offer.id })}
+          >
+            {compare.offer.button}
+          </a>
+        </p>
+      ) : null}
     </section>
   );
 }

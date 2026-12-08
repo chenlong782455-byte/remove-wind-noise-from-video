@@ -1,7 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { uiStringsFor } from '../../lib/ui-strings';
+import { trackEvent } from '../../lib/analytics';
 import { SiteFooter, SiteHeader } from '../site/SiteChrome';
 import { renderCopy, SectionText, Updated, type PageProps } from './HomePage';
 
@@ -35,6 +36,7 @@ const PLANS = [
 export default function PricingPage({ content, config, route }: PageProps) {
   const u = uiStringsFor(config.language);
   const [yearly, setYearly] = useState(false);
+  useEffect(() => { trackEvent('price_view', {}); }, []);
   return (
     <>
       <SiteHeader config={config} route={route} />
@@ -62,7 +64,20 @@ export default function PricingPage({ content, config, route }: PageProps) {
                 <ul>{plan.points.map((point) => <li key={point}>{point}</li>)}</ul>
                 {plan.id === 'free'
                   ? <a className="quiet" href="/#tool">{u.startFree}</a>
-                  : <span className="soon">{u.billingSoon}</span>}
+                  : (
+                    <a
+                      className={plan.id === 'editor' ? 'primary' : 'quiet'}
+                      href={`/api/pay/checkout?plan=${plan.id}`}
+                      data-shipsite-cta=""
+                      data-shipsite-moment="pricing"
+                      data-shipsite-offer={plan.id}
+                      data-shipsite-checkout=""
+                      data-product={plan.id}
+                      onClick={() => trackEvent('cta_click', { moment: 'pricing', offer_id: plan.id })}
+                    >
+                      {plan.id === 'editor' ? u.upgradeButton : u.getStudio}
+                    </a>
+                  )}
               </article>
             );
           })}

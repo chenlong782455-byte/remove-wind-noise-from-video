@@ -698,10 +698,10 @@
   ],
   "footerNote": "An independent site run by its owner. Estimates of wind and clipping are warnings, not a promise that missing words return.",
   "freeFirstLaunch": {
-    "reason": "no_domain",
+    "reason": "accounts_missing",
     "deferred": [
-      "own_domain",
-      "google_sign_in"
+      "google_sign_in",
+      "live_payment_keys"
     ]
   },
   "analyticsTags": {

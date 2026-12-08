@@ -10,6 +10,8 @@ import {
   type PlanId,
   type WindErrorCode,
 } from '../../lib/wind-engine';
+import { OfferCard, type PaywallOffer } from '../Paywall';
+import { trackEvent } from '../../lib/analytics';
 
 type Stage = 'idle' | 'read' | 'process' | 'mux';
 const WAVE = 'M8 40 C 24 40, 32 16, 48 16 S 72 54, 92 46 S 120 8, 144 18 S 176 56, 204 36 S 240 6, 268 18 S 304 54, 336 34 S 372 8, 400 22 S 436 52, 464 30 S 500 10, 524 26 S 548 42, 552 34';
@@ -62,6 +64,8 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
   useEffect(() => () => { if (out) URL.revokeObjectURL(out); }, [out]);
 
   const preview = !!info && info.duration > FREE_SECONDS && plan === 'free';
+  const editorOffer: PaywallOffer = { id: 'editor', tierId: 'editor', button: u.offerButton, terms: u.priceTerms, href: '/api/pay/checkout?plan=editor' };
+  const studioOffer: PaywallOffer = { id: 'studio', tierId: 'studio', button: u.offerStudioLine, terms: null, href: '/api/pay/checkout?plan=studio' };
   const duration = info ? (preview ? FREE_SECONDS : info.duration) : 0;
   const busy = stage !== 'idle';
   const [waitNotice, setWaitNotice] = useState(false);
@@ -71,6 +75,7 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
     const timer = window.setTimeout(() => setWaitNotice(true), 15000);
     return () => window.clearTimeout(timer);
   }, [busy]);
+  useEffect(() => { if (waitNotice) trackEvent('paywall_shown', { moment: 'wait', offer_id: 'editor' }); }, [waitNotice]);
   const canStart = !busy && error !== 'too-long';
   const ready = canStart && !!file && !!info;
   const note = error === 'no-file' ? u.chooseFirst
@@ -144,6 +149,7 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
     }
     const c = newJob();
     reportNext('retry');
+    trackEvent('tool_start', { lane: 'device', dur_s: Math.round(duration), preview });
     const started = performance.now();
     const finishReport = (outcome: string, reason?: string) => {
       const extension = file.name.split('.').pop()?.toLowerCase();
@@ -173,6 +179,7 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
       setClipped(result.clipped);
       setOut(URL.createObjectURL(result.blob));
       finishReport('ok');
+      trackEvent('result', { dur_s: Math.round(duration), ms: Math.round(performance.now() - started) });
     } catch (e) {
       if (c.signal.aborted || (e instanceof DOMException && e.name === 'AbortError')) return;
       setError(codeOf(e));
@@ -244,7 +251,19 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
       </div>
       {error ? <p className="error" role="alert" data-error-kind={error} data-tool-output>{note}</p> : null}
       {clipped ? <p className="warn">{u.clippingWarn}</p> : null}
-      {preview ? <p className="small">{u.previewHint}</p> : null}
+      {preview ? (
+        <>
+          <p className="small">{u.previewHint}</p>
+          <OfferCard
+            moment="limit"
+            offer={editorOffer}
+            title={u.offerTitleLimit}
+            bullets={[u.offerBulletUpload, u.offerBulletAllowance]}
+            workaround={u.offerWorkaroundFree}
+            compare={{ offer: studioOffer }}
+          />
+        </>
+      ) : null}
       <div className="action-row">
         <button
           type="button"
@@ -275,7 +294,22 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
         <div className="progress-block">
           <p role="status">{stage === 'read' ? u.reading : stage === 'mux' ? u.packing : u.cleaning}{eta > 0 ? ` — ${eta} ${u.secondsLeft}` : ''}</p>
           <progress aria-label={u.working} max={1} value={stage === 'read' && progress === 0 ? undefined : progress} />
-          {busy && !error && waitNotice ? <aside data-shipsite-wait-offer="waitlist"><p>{u.longClipNotice}</p><button type="button" className="text-btn" onClick={() => setWaitNotice(false)}>{u.notNow}</button></aside> : null}
+          {busy && !error && waitNotice ? (
+            <aside data-shipsite-wait-offer="waitlist">
+              <p>{u.longClipNotice}</p>
+              <a
+                className="primary"
+                href={editorOffer.href}
+                data-shipsite-cta
+                data-shipsite-moment="wait"
+                data-shipsite-offer={editorOffer.id}
+                data-shipsite-checkout=""
+                data-product={editorOffer.tierId}
+                onClick={() => trackEvent('cta_click', { moment: 'wait', offer_id: editorOffer.id })}
+              >{editorOffer.button}</a>
+              <button type="button" className="text-btn" onClick={() => setWaitNotice(false)}>{u.notNow}</button>
+            </aside>
+          ) : null}
           <ol className="steps">
             {([['read', u.reading], ['process', u.cleaning], ['mux', u.packing]] as const).map(([key, text], i) => (
               <li key={key} data-state={stage === key ? 'now' : i < ['read', 'process', 'mux'].indexOf(stage) ? 'done' : 'wait'}>{text}</li>

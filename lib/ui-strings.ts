@@ -54,6 +54,12 @@ export type UiStrings = {
   upgradeBody: string;
   upgradeButton: string;
   upgradeTerms: string;
+  offerButton: string;
+  offerStudioLine: string;
+  offerTitleLimit: string;
+  offerBulletUpload: string;
+  offerBulletAllowance: string;
+  offerWorkaroundFree: string;
   longClipNotice: string;
   notNow: string;
   formats: string;
@@ -73,6 +79,7 @@ export type UiStrings = {
   overLength: string;
   upgradeEditor: string;
   priceTerms: string;
+  getStudio: string;
   compare: string;
   seek: string;
   windMayRemain: string;
@@ -82,7 +89,6 @@ export type UiStrings = {
   recommended: string;
   startFree: string;
   comingSoon: string;
-  billingSoon: string;
   billingPeriod: string;
   monthly: string;
   yearlySave: string;
@@ -156,9 +162,15 @@ const en: UiStrings = {
   remaining: "{minutes} minutes left this month",
   upgradeTitle: "Keep the longer interview",
   upgradeBody: "Editor covers a video up to 30 minutes, 360 minutes a month, at $8 a month.",
-  upgradeButton: "See Editor, $8 a month",
-  upgradeTerms: "Billing is not open yet. Cancel anytime once it is.",
-  longClipNotice: "Longer exports are planned. Your clip is still being cleaned on this device.",
+  upgradeButton: "Get Editor — $8/month",
+  upgradeTerms: "Cancel anytime.",
+  offerButton: "Get Editor — $8/month",
+  offerStudioLine: "Studio $29/mo · save $58/yr",
+  offerTitleLimit: "That interview runs past the free minute",
+  offerBulletUpload: "Take the whole interview back to your edit without uploading it.",
+  offerBulletAllowance: "Up to 30 minutes per video and 360 minutes per month.",
+  offerWorkaroundFree: "Keeping it free? Trim the video to a 1-minute clip and export it whole.",
+  longClipNotice: "Long recordings take this device a while. Editor takes the whole interview back to your edit without uploading it.",
   notNow: "Not now",
   formats: "MP4 or MOV. The picture stays in the file. Audio is cleaned on this device.",
   addVideo: "Choose a video first",
@@ -176,7 +188,8 @@ const en: UiStrings = {
   overSize: "This file is over 500 MB.",
   overLength: "This video is longer than the free minute. Editor covers videos up to 30 minutes, 360 minutes a month, at $8 a month.",
   upgradeEditor: "See plans",
-  priceTerms: "Billing is not open yet.",
+  priceTerms: "Cancel anytime.",
+  getStudio: "Get Studio — $29/month",
   compare: "Compare the same passage",
   seek: "Seek",
   windMayRemain: "Some wind may remain. Listen to the same passage before you keep it.",
@@ -186,7 +199,6 @@ const en: UiStrings = {
   recommended: "Recommended",
   startFree: "Try a short clip",
   comingSoon: "Coming soon",
-  billingSoon: "Coming soon",
   billingPeriod: "Billing period",
   monthly: "Monthly",
   yearlySave: "Yearly, save 17%",

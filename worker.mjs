@@ -289,7 +289,7 @@ async function storeContact(request, url, env) {
 async function storeEvent(request, env) {
   if (request.headers.get('origin') && request.headers.get('origin') !== new URL(request.url).origin) return json({error:'invalid_origin'},403);
   const event = await request.json().catch(() => null);
-  if (!event || !['page_view','tool_job','task_start','task_complete','task_error','download'].includes(event.name) || !['/','/pricing/','/about/','/privacy/','/terms/','/refund/','/contact/'].includes(event.path)) return json({error:'invalid_event'},400);
+  if (!event || !['page_view','tool_job','task_start','task_complete','task_error','download','tool_start','result','paywall_shown','cta_click','price_view'].includes(event.name) || !['/','/pricing/','/about/','/privacy/','/terms/','/refund/','/contact/'].includes(event.path)) return json({error:'invalid_event'},400);
   const props = {};
   for (const k of ['entrance','retry']) if (typeof event.props?.[k] === 'boolean') props[k] = event.props[k];
   if (event.name === 'tool_job') {
@@ -300,6 +300,18 @@ async function storeEvent(request, env) {
     }
     for (const key of ['ms','dur_s']) if (Number.isFinite(input[key]) && input[key]>=0) props[key]=Math.round(input[key]);
     if (['no-audio','too-long','unsupported','damaged','failed','retry'].includes(input.reason)) props.reason=input.reason;
+  } else if (['paywall_shown','cta_click'].includes(event.name)) {
+    const input = event.props || {};
+    if (!['wait','limit','result','export','return','pricing'].includes(input.moment)) return json({error:'invalid_event'},400);
+    if (!/^[a-z0-9][a-z0-9_.-]{0,39}$/i.test(String(input.offer_id || ''))) return json({error:'invalid_event'},400);
+    props.moment = input.moment;
+    props.offer_id = String(input.offer_id);
+  }
+  if (['tool_start','result'].includes(event.name)) {
+    const input = event.props || {};
+    for (const key of ['ms','dur_s']) if (Number.isFinite(input[key]) && input[key]>=0) props[key]=Math.round(input[key]);
+    if (input.lane === 'device') props.lane = input.lane;
+    if (typeof input.preview === 'boolean') props.preview = input.preview;
   }
   const id = 'evt_' + crypto.randomUUID().replaceAll('-','').slice(-16);
   await env.DB.batch([env.DB.prepare('DELETE FROM shipsite_events WHERE occurred_at < ?').bind(new Date(Date.now()-90*86400000).toISOString()),env.DB.prepare('INSERT INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES(?,?,?,?,?,?)').bind(id,event.name,event.path,JSON.stringify(props),new Date().toISOString(),'')]);
