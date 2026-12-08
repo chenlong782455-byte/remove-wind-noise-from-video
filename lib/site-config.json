@@ -697,6 +697,7 @@
     }
   ],
   "footerNote": "An independent site run by its owner. Estimates of wind and clipping are warnings, not a promise that missing words return.",
+  "contactEmail": "hello@windnoiseclip.com",
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -704,6 +705,7 @@
       "google_sign_in"
     ]
   },
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-19DY13J02E",
     "clarity": "zpmkjg8ikr",
