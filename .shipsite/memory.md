@@ -14,6 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2026-12-08 · The site's mailbox is set up on windnoiseclip.com: Cloudflare Email Routing is enabled (Cloudflare MX, SPF and DKIM records), and hello@windnoiseclip.com forwards to chenlong782455@gmail.com (owner's destination address, — why: The contact page (P14) needs a genuinely reachable hello@ address; this repair set the forwarding up on the owner's zone so mail to it arrives at the owner's Gmail. (from run_37c5685f-d4a)
 - 2026-12-04 · Maker chose build: Make the production build check pass end to end. (1) Typecheck to zero: every TS5097 is gone — no import specifier anywhere in the repo ends in .ts or .tsx, wit — why: The layer is code, not plan or design. The gate excerpt shows the version died at TypeScript with 12 TS5097 errors on extensioned imports in 4 native page components — a mechanical defect. The engineer's own blocked report proves the tool i (from run_e83d7830-1d3)
 - 2026-12-04 · The frozen short-clip acceptance fixture in .shipsite/plan/tool-specs.json must be a real, playable ~2s MP4 (H.264 + AAC). Its frozen bytes were a 12-byte truncated ftyp box (AAAAGGZ0eXBpc29t) with no tracks, so the succ — why: Engineer decoded the fixture and proved corruption; a real 52s recording cleans in ~1.7s and downloads correctly, so the tool works and only the fixture bytes were wrong. (from run_e83d7830-1d3)
 
