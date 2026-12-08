@@ -10,8 +10,11 @@ import {
   type PlanId,
   type WindErrorCode,
 } from '../../lib/wind-engine';
+import { LimitCard, type PaywallOffer } from '../Paywall';
 
 type Stage = 'idle' | 'read' | 'process' | 'mux';
+// The pricing contract's entry offer, verbatim.
+const EDITOR_OFFER: PaywallOffer = { id: 'editor', tierId: 'editor', button: 'Get Editor — $8/month', terms: null, href: '/api/pay/checkout?plan=editor' };
 const WAVE = 'M8 40 C 24 40, 32 16, 48 16 S 72 54, 92 46 S 120 8, 144 18 S 176 56, 204 36 S 240 6, 268 18 S 304 54, 336 34 S 372 8, 400 22 S 436 52, 464 30 S 500 10, 524 26 S 548 42, 552 34';
 const GUST = 'M8 48 C 40 48, 60 58, 90 58 S 130 44, 170 46 S 210 58, 250 56 S 300 42, 340 48 S 390 60, 430 56 S 480 46, 520 50 S 540 52, 552 50';
 
@@ -56,6 +59,7 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
   const [position, setPosition] = useState(0);
   const [clipped, setClipped] = useState(false);
   const resume = useRef<{ time: number; play: boolean } | null>(null);
+  const startedFor = useRef<File | null>(null);
 
   useEffect(() => () => { job.current?.abort(); }, []);
   useEffect(() => () => { if (src) URL.revokeObjectURL(src); }, [src]);
@@ -128,6 +132,10 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
       setInfo(facts);
       setSrc(URL.createObjectURL(next));
       setClipped(facts.clipped);
+      if (startedFor.current !== next) {
+        startedFor.current = next;
+        navigator.sendBeacon('/api/_site/events', new Blob([JSON.stringify({ name: 'tool_start', path: '/', props: { path: '/' } })], {type:'application/json'}));
+      }
     } catch (e) {
       if (!c.signal.aborted) setError(codeOf(e));
     } finally {
@@ -167,12 +175,13 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
         setStage(next);
         const elapsed = (performance.now() - started) / 1000;
         setEta(elapsed >= 2 && ratio > 0.04 && ratio < 1 ? Math.ceil((elapsed * (1 - ratio)) / ratio) : 0);
-      }, c.signal);
+      }, c.signal, preview ? FREE_SECONDS : undefined);
       if (c.signal.aborted) return;
       setMode('cleaned');
       setClipped(result.clipped);
       setOut(URL.createObjectURL(result.blob));
       finishReport('ok');
+      navigator.sendBeacon('/api/_site/events', new Blob([JSON.stringify({ name: 'result', path: '/', props: { path: '/', outcome: 'ok' } })], {type:'application/json'}));
     } catch (e) {
       if (c.signal.aborted || (e instanceof DOMException && e.name === 'AbortError')) return;
       setError(codeOf(e));
@@ -334,6 +343,17 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
             {out && !busy ? <button type="button" className="text-btn" onClick={() => void hearAgain()}>{u.listenAgain}</button> : null}
             <p className="small">{u.windMayRemain}</p>
           </div>
+          {preview && out ? (
+            <LimitCard
+              offer={EDITOR_OFFER}
+              title={u.payLimitTitle.replace('{minutes}', String(Math.max(1, Math.round(info ? info.duration / 60 : 0))))}
+              limit={{ free: 1, paid: 30, unit: 'minute' }}
+              freeLabel={u.payLimitFreeLabel}
+              paidLabel={u.payLimitPaidLabel}
+              workaround={u.payLimitWorkaround}
+              lang="en"
+            />
+          ) : null}
         </div>
       ) : null}
     </div>

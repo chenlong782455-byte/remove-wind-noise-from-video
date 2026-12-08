@@ -100,6 +100,10 @@ export type UiStrings = {
   samePosition: string;
   updated: string;
   moreBody: string;
+  payLimitTitle: string;
+  payLimitFreeLabel: string;
+  payLimitPaidLabel: string;
+  payLimitWorkaround: string;
 };
 
 const en: UiStrings = {
@@ -204,6 +208,10 @@ const en: UiStrings = {
   samePosition: "Same position in both versions",
   updated: "Updated 3 December 2026",
   moreBody: "A higher strength cuts more low rumble and can thin the voice. The default is gentle.",
+  payLimitTitle: "Your {minutes}-minute video runs past the free minute. Editor cleans the whole interview without uploading it — up to 30 minutes per video and 360 minutes a month.",
+  payLimitFreeLabel: "Free",
+  payLimitPaidLabel: "Editor",
+  payLimitWorkaround: "Free still works: trim the video to one minute and clean that.",
 };
 
 export function uiStringsFor(language: string): UiStrings {

@@ -290,12 +290,14 @@ function baseName(name: string): string {
  * Clean the whole clip and export a synced MP4: the video stream is copied,
  * the audio is re-encoded after the high-pass. The file never leaves the device.
  */
-export async function processClip(file: File, strength: number, plan: PlanId, onProgress: ProgressFn, signal?: AbortSignal): Promise<ProcessResult> {
+export async function processClip(file: File, strength: number, plan: PlanId, onProgress: ProgressFn, signal?: AbortSignal, maxSeconds?: number): Promise<ProcessResult> {
   if (!file) throw new WindError("no-file");
   await ensureAudioEncoder();
   const info = await inspectClip(file, plan);
-  const limit = planLimitSeconds(plan);
-  if (info.duration > limit + 0.05) throw new WindError("too-long");
+  // A capped run is the free plan's first-minute preview the button promises:
+  // trim instead of refusing. Without a cap the whole-clip limit still applies.
+  const cap = maxSeconds !== undefined ? Math.min(maxSeconds, info.duration) : null;
+  if (cap === null && info.duration > planLimitSeconds(plan) + 0.05) throw new WindError("too-long");
   onProgress(0, 1, "read");
 
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
@@ -306,6 +308,7 @@ export async function processClip(file: File, strength: number, plan: PlanId, on
   const conversion = await Conversion.init({
     input,
     output,
+    trim: cap !== null ? { start: 0, end: cap } : undefined,
     audio: {
       codec: "aac",
       forceTranscode: true,
