@@ -100,8 +100,8 @@ export function httpsRedirectStatus(method) {
 //   /_next/static assets and /api alike — is moved once, permanently, to the
 //   same path and query on the domain. The domain itself, and the preview and
 //   dev Workers (their own workers.dev names), are never redirected here.
-export const PRODUCTION_DOMAIN = "windnoiseclip.com";
-export const LEGACY_WORKERS_DEV_HOST =
+const PRODUCTION_DOMAIN = "windnoiseclip.com";
+const LEGACY_WORKERS_DEV_HOST =
   "shipsite-site-prj-6573cf10-3b9-remove-wind-noi.chenlong782455.workers.dev";
 
 export function domainRedirectFor(requestUrl) {
