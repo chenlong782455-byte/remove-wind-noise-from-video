@@ -93,6 +93,27 @@ export function httpsRedirectStatus(method) {
   return method === "GET" || method === "HEAD" ? 301 : 308;
 }
 
+// - The production Worker's workers.dev address was the site's first home.
+//   Once the owner's domain (windnoiseclip.com) went live, that host still
+//   answered 200, so old links and search engines held a second live copy of
+//   every page and asset. Any request that arrives on the old host — pages,
+//   /_next/static assets and /api alike — is moved once, permanently, to the
+//   same path and query on the domain. The domain itself, and the preview and
+//   dev Workers (their own workers.dev names), are never redirected here.
+export const PRODUCTION_DOMAIN = "windnoiseclip.com";
+export const LEGACY_WORKERS_DEV_HOST =
+  "shipsite-site-prj-6573cf10-3b9-remove-wind-noi.chenlong782455.workers.dev";
+
+export function domainRedirectFor(requestUrl) {
+  let url;
+  try { url = new URL(requestUrl); } catch { return null; }
+  if (url.hostname.toLowerCase() !== LEGACY_WORKERS_DEV_HOST) return null;
+  url.protocol = "https:";
+  url.hostname = PRODUCTION_DOMAIN;
+  url.port = "";
+  return url.toString();
+}
+
 // - The asset layer's trailing-slash redirect (/pricing -> /pricing/) is a
 //   307, which says "temporary"; the slash URL is the canonical one for
 //   good, so the redirect says so (308 keeps the method like 307 does).
@@ -114,6 +135,12 @@ export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    // The old production workers.dev host answers nothing itself any more:
+    // every request it gets is the domain's to serve (see domainRedirectFor).
+    // A plain http request on it takes the two hops http -> https workers.dev
+    // -> https domain, which is fine for a one-time move of old links.
+    const domainUrl = domainRedirectFor(request.url);
+    if (domainUrl) return new Response(null, { status: 301, headers: { Location: domainUrl, "Cache-Control": "public, max-age=3600" } });
     const url = new URL(request.url);
     if (url.pathname.startsWith("/api/")) return handleApi(request, url, env);
     const response = await env.ASSETS.fetch(request);
