@@ -64,6 +64,7 @@ export const CSP_EXTRA_SCRIPT_HOSTS = Object.freeze([
  */
 export function cspScriptSrcHosts(siteConfig) {
   const hosts = new Set(CSP_EXTRA_SCRIPT_HOSTS);
+  if (process.env.NEXT_PUBLIC_BUILD_ENV === "production") hosts.add("https://cloudflareinsights.com");
   for (const prefix of SANCTIONED_SCRIPT_URL_PREFIXES) {
     try {
       hosts.add(new URL(prefix).origin);

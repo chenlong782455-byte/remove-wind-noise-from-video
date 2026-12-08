@@ -703,5 +703,8 @@
       "own_domain",
       "google_sign_in"
     ]
+  },
+  "analyticsTags": {
+    "clarity": "zpmkjg8ikr"
   }
 }
