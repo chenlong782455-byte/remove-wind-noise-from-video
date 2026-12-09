@@ -1,6 +1,6 @@
 {
   "title": "How local video cleanup works | Remove Wind Noise From Video",
-  "description": "How this tool removes wind noise from an interview video entirely in your browser: the file is read, filtered and repacked on your device and never uploaded.",
+  "description": "How this tool cleans wind noise from an interview video entirely in your browser, step by step: the file is read, filtered, compared and repacked on your device, and never uploaded.",
   "h1": "How local video cleanup works",
   "heroText": "Local video cleanup runs entirely in this browser tab. The browser reads the interview video you choose, filters the wind rumble out of its audio, and hands you a synced MP4. The picture and the sound never leave the device, because there is no upload step at all.",
   "ctas": [
@@ -13,7 +13,7 @@
   "sections": [
     {
       "id": "method",
-      "title": "What happens on this device",
+      "title": "What happens on this device, step by step",
       "body": "Every step below runs in the browser's own audio and video engines, on the file you selected. Once this page has loaded, cleanup works with the network unplugged. No copy of your video exists on a server, because no server takes part.",
       "steps": [
         {
