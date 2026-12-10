@@ -1,149 +1,200 @@
 {
-  "title": "Wind Noise Remover Pricing",
-  "description": "Compare Free, Editor and Studio for occasional clips, weekly interview edits and longer production days.",
-  "h1": "Wind Noise Remover Pricing",
-  "heroText": "Pick a plan for the footage you cut: a one-off clip, a weekly interview, or a batch of long takes.",
+  "title": "Pricing – Remove Wind Noise From Video",
+  "description": "Free local cleanup with 3-minute files and 30 export minutes a month, or from $7 a month for 10-minute files, 300 export minutes and a batch queue.",
+  "h1": "Pricing: free cleanup, paid headroom",
+  "heroText": "These plans are for editors and small teams who rescue outdoor interview footage. The free tier does the whole job in your browser with no account; the paid plans exist for longer files, more monthly export minutes and a batch queue. Every export is watermark-free WebM on every plan.",
   "ctas": [
     {
-      "label": "Try a short clip",
+      "label": "Start free",
       "href": "/",
-      "primary": false
+      "primary": true
     }
   ],
   "sections": [
     {
       "id": "plans",
-      "title": "Choose your plan",
-      "body": "Secure checkout. Your video stays on your device. See the [privacy notice](/privacy/) for billing details. Yearly billing saves about 17% compared with 12 monthly payments.",
+      "title": "Plans",
+      "body": "Pick the plan that matches the length of your source files and how many minutes you hand back each month.",
       "items": [
         {
           "title": "Free",
-          "body": "$0. Save a complete short clip without signing in."
+          "body": "$0. For the editor with one outdoor clip to rescue and no wish to register. Local cleanup, loudness-matched before-and-after listening, watermark-free full export. Files up to 3 minutes and 100 MB, 30 minutes of export per month."
         },
         {
-          "title": "Editor",
-          "body": "Bring a full interview back into your weekly edit. $8 today, then $8 a month until canceled."
+          "title": "Pro",
+          "body": "$1 for your first month — new customers only, then $7/mo (offer ends December 31, 2026). For freelancers with regular field shoots. Files up to 10 minutes and 500 MB, 300 export minutes a month, batch queue of 5 files."
         },
         {
-          "title": "Studio",
-          "body": "Finish long takes without splitting them across exports. $29 today, then $29 a month until canceled."
-        },
-        {
-          "title": "Editor",
-          "body": "$6.67 per month equivalent. Pay $80 today, then $80 a year until canceled."
+          "title": "Pro (yearly)",
+          "body": "$5.83/mo equivalent — save 17% against monthly, billed $70 yearly. The same limits as monthly Pro, one payment a year. For freelancers who know they will use it all year."
         },
         {
           "title": "Studio",
-          "body": "$24.17 per month equivalent. Pay $290 today, then $290 a year until canceled."
+          "body": "$19/mo. For teams handing back long interview days. Files up to 60 minutes and 2 GB, 1,200 export minutes a month, batch queue of 30 files."
+        },
+        {
+          "title": "Studio (yearly)",
+          "body": "$15.83/mo equivalent — save 17% against monthly, billed $190 yearly. The same limits as monthly Studio, one payment a year."
         }
       ]
     },
     {
       "id": "comparison",
-      "title": "Compare export allowances",
-      "body": "Choose by the length of your longest recording and the amount of footage you finish in a month.",
+      "title": "What differs between plans",
+      "body": "Output quality, watermark-free exports and the before-and-after comparison are the same everywhere. These rows are the whole difference.",
       "table": {
-        "caption": "Allowances by plan",
+        "caption": "Plan limits at a glance",
         "columns": [
-          "Export allowance",
           "Free",
-          "Editor",
+          "Pro",
           "Studio"
         ],
         "rows": [
           {
             "cells": [
-              "Maximum length per video",
-              "1 minute",
-              "30 minutes",
-              "60 minutes"
+              "Single file up to",
+              "3 min",
+              "10 min"
             ],
-            "recordKey": "maximum-length-per-video",
-            "observedAt": "2026-12-03T11:58:32.335Z"
+            "status": "working",
+            "observedAt": "2026-12-03"
           },
           {
             "cells": [
-              "Monthly subscription minutes",
-              "Not applicable",
-              "360 minutes",
-              "1,800 minutes"
+              "File size up to",
+              "100 MB",
+              "500 MB"
             ],
-            "recordKey": "monthly-subscription-minutes",
-            "observedAt": "2026-12-03T11:58:32.335Z"
+            "status": "working",
+            "observedAt": "2026-12-03"
+          },
+          {
+            "cells": [
+              "Export minutes per month",
+              "30",
+              "300"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-03"
+          },
+          {
+            "cells": [
+              "Batch queue",
+              "1 file",
+              "5 files"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-03"
+          },
+          {
+            "cells": [
+              "Sign-in",
+              "Not required",
+              "Required"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-03"
           }
         ],
-        "lastCheckedAt": "2026-12-03T11:58:32.335Z"
+        "lastCheckedAt": "2026-12-03"
       }
     },
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "Applicable taxes are shown before you confirm payment."
+      "body": "Everything about paying, cancelling and getting money back. The full terms live on the [refund and cancellation page](/refund/)."
     }
   ],
   "faq": [
     {
-      "question": "When do paid minutes reset?",
-      "answer": "They reset monthly from your subscription start date, including on yearly plans. Your account shows your remaining minutes and next reset date."
+      "question": "How does the $1 first month work?",
+      "answer": "New customers pay $1 for their first month of Pro, then $7 per month from the second month. The offer ends December 31, 2026, and it applies only to the first month of a new subscription. You can cancel before the second month and pay nothing more."
     },
     {
-      "question": "Does a failed export use my minutes?",
-      "answer": "No. Only a successful paid export uses your allowance. A failed or timed-out export releases the minutes held for that task."
-    },
-    {
-      "question": "How do I stop renewal?",
-      "answer": "Cancel online from your account before the next renewal. You keep access through the end of the paid billing period."
+      "question": "Can I cancel a paid plan?",
+      "answer": "Yes, any time, through your account. Your plan keeps working until the end of the period you have paid for, and you are not charged again after that. Cancelling does not delete anything you already exported — those files are on your device."
     },
     {
       "question": "How do refunds work?",
-      "answer": "Read the [refund policy](/refund/) for the terms and how to request a refund."
+      "answer": "Refunds follow the refund and cancellation policy, which states who is eligible, how to ask and how long it takes. If you believe a charge was wrong, message us through the form on the contact page with the email on the account and the date of the charge."
+    },
+    {
+      "question": "How do I pay, and is checkout secure?",
+      "answer": "Checkout is hosted by Stripe, and card details go to Stripe, never to this site. The hosted checkout shows any tax that applies before you confirm. Yearly plans are one charge per year; monthly plans charge every month until you cancel."
+    },
+    {
+      "question": "What happens when I hit a limit mid-project?",
+      "answer": "A file longer than your plan allows, or export minutes running out, stops the export rather than producing a partial result. Upgrading raises the limit immediately, and your free monthly export allowance resets each month on every plan."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
+        "@type": "Product",
+        "@id": "https://windnoiseclip.com/#plans",
+        "name": "Remove Wind Noise From Video plans",
+        "description": "Free local wind-noise cleanup and paid plans for longer files, more monthly export minutes and batch processing.",
+        "brand": {
+          "@type": "Organization",
+          "name": "Remove Wind Noise From Video"
+        },
+        "offers": [
           {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://site.example/"
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD",
+            "description": "Files up to 3 minutes and 100 MB, 30 export minutes per month, no account, no watermark."
           },
           {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Pricing",
-            "item": "https://site.example/pricing/"
+            "@type": "Offer",
+            "name": "Pro (monthly)",
+            "price": "7.00",
+            "priceCurrency": "USD",
+            "description": "Files up to 10 minutes and 500 MB, 300 export minutes per month, batch of 5 files. $1 first month for new customers until 2026-12-31."
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro (yearly)",
+            "price": "70.00",
+            "priceCurrency": "USD",
+            "description": "Same limits as monthly Pro, billed $70 a year."
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio (monthly)",
+            "price": "19.00",
+            "priceCurrency": "USD",
+            "description": "Files up to 60 minutes and 2 GB, 1,200 export minutes per month, batch of 30 files."
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio (yearly)",
+            "price": "190.00",
+            "priceCurrency": "USD",
+            "description": "Same limits as monthly Studio, billed $190 a year."
           }
         ]
       },
       {
         "@type": "FAQPage",
+        "@id": "https://windnoiseclip.com/pricing/#faq",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "When do paid minutes reset?",
+            "name": "How does the $1 first month work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "They reset monthly from your subscription start date, including on yearly plans. Your account shows your remaining minutes and next reset date."
+              "text": "New customers pay $1 for their first month of Pro, then $7 per month from the second month. The offer ends December 31, 2026, and it applies only to the first month of a new subscription. You can cancel before the second month and pay nothing more."
             }
           },
           {
             "@type": "Question",
-            "name": "Does a failed export use my minutes?",
+            "name": "Can I cancel a paid plan?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Only a successful paid export uses your allowance. A failed or timed-out export releases the minutes held for that task."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do I stop renewal?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Cancel online from your account before the next renewal. You keep access through the end of the paid billing period."
+              "text": "Yes, any time, through your account. Your plan keeps working until the end of the period you have paid for, and you are not charged again after that."
             }
           },
           {
@@ -151,7 +202,15 @@
             "name": "How do refunds work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Read the <a href=\"https://site.example/refund/\">refund policy</a> for the terms and how to request a refund."
+              "text": "Refunds follow the refund and cancellation policy, which states who is eligible, how to ask and how long it takes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I pay, and is checkout secure?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Checkout is hosted by Stripe, and card details go to Stripe, never to this site. The hosted checkout shows any tax that applies before you confirm."
             }
           }
         ]

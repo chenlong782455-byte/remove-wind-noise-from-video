@@ -1,37 +1,55 @@
 {
-  "title": "Remove Wind Noise From Video | Contact",
-  "description": "Write to the site owner about a cleanup result, a feature request, billing or privacy.",
-  "h1": "Contact",
-  "heroText": "Use the form to send your message and include an address where the owner can reply. There is no guaranteed reply time.",
+  "title": "Contact & Support",
+  "description": "Reach the owner of Remove Wind Noise From Video through the message form: wrong results, missing formats, billing questions, privacy requests.",
+  "h1": "Contact & Support",
+  "heroText": "The form below goes straight to the site's owner, who reads and answers every message. No ticket queue, no bot.",
   "ctas": [],
   "sections": [
     {
-      "id": "requests",
-      "title": "What to include",
-      "body": "Choose the details that match your request.",
+      "id": "what-to-write-about",
+      "title": "What to write about",
+      "body": "Most messages fall into one of these kinds. Whichever yours is, a sentence of context is enough; answers usually go out within a few days.",
       "items": [
         {
-          "title": "Cleanup or export problem",
-          "body": "Include your device and browser, the file type (such as MP4), the result you expected, and what happened at the affected timestamp."
+          "title": "A result that looks wrong",
+          "body": "Include the video's length, the strength setting you used, what you expected to hear and what you got. That is enough to reproduce the problem."
         },
         {
-          "title": "Feature request",
-          "body": "Tell us what you were trying to finish and where your workflow stopped."
+          "title": "A missing feature or format",
+          "body": "Say what you tried to export and what you needed instead."
         },
         {
-          "title": "Billing",
-          "body": "Include your purchase email and the charge you’re asking about. For refunds, see [how to request a charge review](/refund/)."
+          "title": "Billing and plan questions",
+          "body": "Include the email address you paid with and the date of the charge."
         },
         {
-          "title": "Privacy or deletion",
-          "body": "Identify the information you want reviewed or deleted, such as a message you sent and its date."
+          "title": "Privacy or deletion requests",
+          "body": "Tell us what you asked us to keep and we will confirm once it is gone."
         }
       ]
     },
     {
-      "id": "scope",
-      "title": "What support can’t do",
-      "body": "Support cannot edit footage for you or recover a missing source file."
+      "id": "what-we-cannot-help-with",
+      "title": "What we cannot help with",
+      "body": "We cannot recover a file you did not keep, repair audio problems other than wind rumble, or give advice on footage you do not have the right to edit. If your clip needs picture editing or transcription, those are different tools."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Remove Wind Noise From Video",
+        "item": "https://windnoiseclip.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Contact & Support",
+        "item": "https://windnoiseclip.com/contact/"
+      }
+    ]
+  }
 }

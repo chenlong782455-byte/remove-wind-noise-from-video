@@ -30,12 +30,20 @@ export type Account =
   | { status: "signed-out"; signInReady: boolean }
   | { status: "signed-in"; user: AccountUser; plan: string; subscription: boolean };
 
+const HINT_COOKIE = "shipsite_session_hint";
 
 let current: Account = { status: "loading" };
 let pending: Promise<void> | null = null;
 const listeners = new Set<() => void>();
 const publish = (next: Account) => { current = next; listeners.forEach((listener) => listener()); };
 
+function hasSessionHint(): boolean {
+  return typeof document !== "undefined" && document.cookie.split(";").some((part) => part.trim().startsWith(`${HINT_COOKIE}=`));
+}
+
+function clearSessionHint(): void {
+  try { document.cookie = `${HINT_COOKIE}=; Path=/; Max-Age=0; SameSite=Lax`; } catch { /* no cookie access */ }
+}
 
 /** The signed-in user in an account answer, whatever its envelope ({data: …}, signedIn or authenticated). */
 export function accountOf(body: unknown): { user: AccountUser; plan: string; subscription: boolean } | null {
@@ -56,11 +64,14 @@ export function accountOf(body: unknown): { user: AccountUser; plan: string; sub
 async function readAccount(): Promise<void> {
   const readiness = fetch("/api/auth/config", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" })
     .then((response) => response.ok ? response.json() : null).then((body) => Boolean(body?.sign_in_ready)).catch(() => false);
+  if (hasSessionHint()) {
     try {
       const response = await fetch("/api/auth/me", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" });
       const signedIn = response.ok ? accountOf(await response.json().catch(() => null)) : null;
       if (signedIn) { publish({ status: "signed-in", ...signedIn }); return; }
+      if (response.status === 401) clearSessionHint();
     } catch { /* read as signed out */ }
+  }
   publish({ status: "signed-out", signInReady: await readiness });
 }
 
@@ -78,6 +89,7 @@ export function refreshAccount(): Promise<void> {
 /** Ends the session: the Worker clears its cookies, the header shows Sign in again at once. The fetch marker keeps the JSON answer — this is a button that fetches, never a bare link to the API. */
 export async function signOut(): Promise<void> {
   await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin", headers: { "x-requested-with": "fetch" } }).then((response) => response.body?.cancel()).catch(() => undefined);
+  clearSessionHint();
   publish({ status: "signed-out", signInReady: true });
 }
 

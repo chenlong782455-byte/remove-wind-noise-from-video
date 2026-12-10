@@ -1,7 +1,75 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03T17:11:30.599Z",
+  "updatedAt": "2026-12-10T03:59:28.102Z",
   "assets": {
+    "/images/about-listening-check.png": {
+      "path": "/images/about-listening-check.png",
+      "width": 1184,
+      "height": 864,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#0b1515",
+        "#141916",
+        "#29241b",
+        "#172121",
+        "#332519"
+      ],
+      "contentDescription": "Two people in a dim wood-paneled room pass headphones between them while a monitor shows an audio editing timeline, lit by a single wall lamp.",
+      "subjectTags": [
+        "studio",
+        "headphones",
+        "audio",
+        "people",
+        "editing",
+        "dim-light"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 72,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "hero-subject"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-10T03:59:28.102Z",
+      "sourceEtag": "ceffc99e757fbb2adbef9973d466c840"
+    },
+    "/images/camera-in-the-wind.png": {
+      "path": "/images/camera-in-the-wind.png",
+      "width": 1184,
+      "height": 864,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#343426",
+        "#161916",
+        "#a9b1ae",
+        "#b1b9b6",
+        "#a4aca9"
+      ],
+      "contentDescription": "A gloved person adjusts an action camera mounted on an orange rig outdoors, with grass and cables visible on gravel ground under an overcast sky.",
+      "subjectTags": [
+        "camera",
+        "outdoors",
+        "wind",
+        "rig",
+        "grass",
+        "overcast"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-10T03:59:28.102Z",
+      "sourceEtag": "b3ca330741fa461e8eec24d8c133a340"
+    },
     "/images/line-under-wind.png": {
       "path": "/images/line-under-wind.png",
       "width": 1248,
@@ -38,6 +106,6 @@
     }
   },
   "vision": {
-    "lastVlmSuccessAt": "2026-12-03T17:11:30.599Z"
+    "lastVlmSuccessAt": "2026-12-10T03:59:28.102Z"
   }
 }

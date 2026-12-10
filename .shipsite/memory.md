@@ -22,6 +22,9 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
+- 2026-12-10 · check_design 的 visual_recipe.css 括号必须严格配平：结尾 @media(prefers-reduced-motion) 块多写一个 } 会让整份 recipe 被静默拒收（只在 advice 里出现，passes 仍 true）。 — why: 连续 4 轮「unbalanced braces」拒收，真因是末尾多一个闭合括号，删掉后通过。 (from run_53885a8d-f28-design)
+- 2026-12-10 · 工具的 A/B/Original/Cleaned 按钮行必须 flex-wrap + 子元素 min-width:0，手机上主动作要留在首屏（可在 ≤899px 用 sticky bottom 或紧凑行）。 — why: 首屏渲染实测 Cleaned 被 80px 容器裁切、手机 Play 落在 980px 超出 844 首屏，均判 blocking。 (from run_53885a8d-f28-design)
+- 2026-12-10 · 风噪站（及同类深色工具站）：控件边线 --edge 必须对 --surface 达到 3:1（用 #6d7f72 系），#3a463c 只有 ~1.5:1 会被渲染测量判 controls:contrast 阻断。 — why: render_draft 实测 drop zone/Choose file/Play 边线 1.4-1.6:1 判 blocking；#6d7f72 对 #1a231c 约 3.9:1 通过。 (from run_53885a8d-f28-design)
 - 2026-12-08 · The runner has no ffmpeg on PATH: for MP4 test fixtures use `npm install --no-save ffmpeg-static`, then `$(node -e "process.stdout.write(require('ffmpeg-static'))")` as the binary, writing fixtures under .cache/fixtures  — why: A long clip over the free 60-second limit is needed to reach the preview/paywall state on /; without ffmpeg the fixture can't be made. (from run_0919ae17-d80)
 - 2026-12-08 · In worker.mjs, keep exports to functions and the default handler: a plain const export (e.g. a host-name constant) makes the Workers runtime fail at startup with "Incorrect type for map entry … not of type 'function or E — why: Run 1 of the workers.dev→windnoiseclip.com redirect repair exported the two redirect constants and the build check died on MiniflareCoreError ERR_RUNTIME_FAILURE before the tool smoke could run; making them module-local fixed it on run 2. (from run_0d44812d-4e4)
 - 2026-12-04 · For the free-first launch, remove unused checkout components as well as the pricing buy actions; keep the Worker’s paused-sales contract. — why: The entry-point check found checkout markup in an unimported paywall even though no exported page rendered it. (from run_fbb25d2b-9c9)

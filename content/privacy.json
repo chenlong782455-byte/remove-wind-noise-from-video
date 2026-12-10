@@ -1,40 +1,47 @@
 {
-  "title": "Privacy Policy — Remove Wind Noise From Video",
-  "description": "Privacy Policy for Remove Wind Noise From Video: data practices, commitments, and how to reach the operator.",
+  "title": "Privacy Policy",
+  "description": "Remove Wind Noise From Video processes your video locally in your browser. We do not upload, store or see your files. Read the full policy.",
   "h1": "Privacy Policy",
-  "heroText": "This page states the privacy policy for Remove Wind Noise From Video. Practices change only after this page is updated.",
+  "heroText": "Short version: your video never leaves your device. The cleanup runs locally in your browser, so there is no upload to intercept, store or leak.",
   "ctas": [],
   "sections": [
     {
-      "id": "data-categories",
-      "title": "Data Categories",
-      "body": "This site does not actively collect personal data; browsing requires no account and no identifying information."
-    },
-    {
-      "id": "rights-contact",
-      "title": "Rights/Contact",
-      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
-    },
-    {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
-    },
-    {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
-    },
-    {
       "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "title": "Your files",
+      "body": "Wind rumble reduction happens through local processing: the browser reads the audio track from the file you selected, cleans it on your device, and hands you the result. No copy of your video or its audio is transmitted to this site or anyone else, and nothing is kept on a server after you close the tab."
+    },
+    {
+      "id": "messages-you-send",
+      "title": "Messages you send",
+      "body": "If you write to us through the contact form, we receive what you typed and any contact details you chose to include. We use it only to answer you, and we do not sell or share it. When a conversation is over, the message serves no further purpose."
+    },
+    {
+      "id": "cookies-and-accounts",
+      "title": "Cookies, accounts and payments",
+      "body": "The site sets no advertising or tracking cookies; the [cookie notice](/cookies/) lists what is stored and why. If you buy a plan, payment is handled by our payment provider and we receive only the records needed to keep your plan working. The [terms of service](/terms/) govern use of the site; the [refund and cancellation page](/refund/) explains what happens to a paid plan when you stop it."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to this policy",
+      "body": "If the policy changes in a way that matters, the changed page states what changed and when. Questions go through the [contact page](/contact/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Privacy Policy",
-    "dateModified": "2026-12-06"
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Remove Wind Noise From Video",
+        "item": "https://windnoiseclip.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Privacy Policy",
+        "item": "https://windnoiseclip.com/privacy/"
+      }
+    ]
   }
 }

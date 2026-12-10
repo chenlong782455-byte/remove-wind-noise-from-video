@@ -8,8 +8,6 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   turbopack: {
     root: process.cwd(),
-    // The AAC plug-in and conversion pipeline must share a codec registry.
-    resolveAlias: { mediabunny: "./node_modules/mediabunny/dist/modules/src/index.js" },
   },
   experimental: {
     cpus: 2,

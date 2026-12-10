@@ -1,81 +1,67 @@
 {
-  "title": "How local video cleanup works | Remove Wind Noise From Video",
-  "description": "How this tool cleans wind noise from an interview video entirely in your browser, step by step: the file is read, filtered, compared and repacked on your device, and never uploaded.",
-  "h1": "How local video cleanup works",
-  "heroText": "Local video cleanup runs entirely in this browser tab. The browser reads the interview video you choose, filters the wind rumble out of its audio, and hands you a synced MP4. The picture and the sound never leave the device, because there is no upload step at all.",
+  "title": "About – Remove Wind Noise From Video",
+  "description": "Remove Wind Noise From Video is an independent, owner-run site that cleans wind rumble from video audio entirely in your browser.",
+  "h1": "About Remove Wind Noise From Video",
+  "heroText": "This site exists for one job: taking the wind rumble out of a video's audio track so people can hear the words. It is an independent site run by its owner, with no company behind it and no outside investors.",
   "ctas": [
     {
-      "label": "Clean a video",
-      "href": "/#tool",
-      "intent": "primary"
+      "label": "Clean a video now",
+      "href": "/",
+      "primary": true
     }
   ],
   "sections": [
     {
-      "id": "method",
-      "title": "What happens on this device, step by step",
-      "body": "Every step below runs in the browser's own audio and video engines, on the file you selected. Once this page has loaded, cleanup works with the network unplugged. No copy of your video exists on a server, because no server takes part.",
-      "steps": [
-        {
-          "title": "The file is read where it sits",
-          "body": "Choose a video already saved on this device, MP4 or MOV. The browser opens the container itself and reads its duration and its audio track here. Nothing is sent away for processing, and a file with no audio track is stopped before cleanup starts."
-        },
-        {
-          "title": "A high-pass filter takes the rumble out",
-          "body": "Wind puts its energy under speech, mostly below a couple hundred hertz. Cleanup runs a high-pass filter over the audio: at the default 30 percent strength the cutoff sits near 150 hertz, and raising strength toward 100 percent moves it toward about 320 hertz, where the voice starts to thin."
-        },
-        {
-          "title": "The same loudness comes back",
-          "body": "Removing rumble also removes energy, so a quieter track could be mistaken for a better take. After the filter, the cleaned passage is matched back to the original loudness, so what you compare is the same voice at the same volume."
-        },
-        {
-          "title": "The picture is copied, the audio is rewritten",
-          "body": "The video stream is copied untouched, not re-encoded, so the picture stays exactly as you shot it. The cleaned audio is re-encoded and placed back at the same timestamps, and the new MP4 is assembled in memory. The download is named from the original with -wind-cleaned added. A clip longer than the free minute is heard as a first-minute preview until a longer export is available."
-        }
-      ]
+      "id": "who-this-is-for",
+      "title": "Who this is for",
+      "body": "Journalists and students recording an outdoor interview, vloggers filming on a windy day, anyone whose clip is watchable but hard to hear. If wind rumble buried the speech, this site was built for that exact fix."
     },
     {
-      "id": "verification",
-      "title": "How to hear whether it helped",
-      "body": "Judge one spoken line, not the whole file. Play Original and Cleaned at the same position, then keep the setting only if the words are easier to understand.",
-      "steps": [
-        {
-          "title": "Pick the line you need",
-          "body": "Find a sentence the edit has to keep, ideally one where wind covers the consonants. Seek to that moment before you switch versions."
-        },
-        {
-          "title": "Compare at the same position",
-          "body": "Switch between Original and Cleaned. The playhead stays put, so you hear the same words, not a different moment. Listen for whether the voice lost body as the rumble dropped."
-        },
-        {
-          "title": "Change strength and listen again",
-          "body": "If the words sound thin, lower Strength and press Listen again. If rumble is still in the way, raise it a little. Some wind can remain. A peak that was already clipped cannot be restored."
-        }
-      ]
-    },
-    {
-      "id": "scope",
-      "title": "What this cleanup does not do",
-      "body": "This page describes one local path: reduce low wind rumble in a video you already shot, then export a synced copy. It is not a general repair suite.",
+      "id": "how-a-result-is-made",
+      "title": "How a result is made",
+      "body": "You pick a video from your own device. The audio track is analysed and cleaned by local processing in your browser: the file is never uploaded to a server, and the work runs on your machine. What you get back is the cleaned audio, played at the same video position with audio sync preserved, so you can compare it against the original before you export an MP4. A full walkthrough of the free tool is on the [home page](/), and what the paid plans add is on the [pricing page](/pricing/). Because everything runs locally, an older phone or a browser without modern audio support may not manage long files; a current Chrome, Edge, Firefox or Safari on a desktop handles them best.",
       "items": [
         {
-          "title": "No batch, and no timeline",
-          "body": "One video at a time. There is no batch queue, no timeline editor, and no way to pull a clip out of another editing app except by saving that cut as a video file first."
+          "title": "What it reads",
+          "body": "The audio inside the video file you select. Video frames are passed through untouched."
         },
         {
-          "title": "No separate audio export",
-          "body": "The result is the video with its cleaned audio in sync. A separate WAV or an isolated voice stem is not offered."
+          "title": "Where it runs",
+          "body": "Entirely in your browser. No account, no upload, no server-side processing."
         },
         {
-          "title": "Wind, not every noise",
-          "body": "The filter targets low rumble. Handling noise, traffic, music, and a voice already buried in wind can stay. A recording that was clipped before you opened it stays clipped."
+          "title": "What it returns",
+          "body": "A wind-reduced audio track, loudness-matched for comparison, and an export of the full synced video within your plan's limits."
         }
       ]
     },
     {
-      "id": "operator",
-      "title": "Who runs this site",
-      "body": "Remove Wind Noise From Video is an independent site run by its owner. Questions about a cleanup result, a feature or privacy go through the [contact form](/contact/). There is no guaranteed reply time."
+      "id": "what-it-does-not-do",
+      "title": "What it does not do",
+      "body": "It does not edit picture, does not remove echo or crowd noise by design, does not transcribe speech, and does not generate any new content. It also does not act as a clipping tool: you export the whole video, not a trimmed section. When a recording needs a deeper repair than wind rumble, a full audio editor is the better tool — [start with the home page](/) to see what it does cover."
+    },
+    {
+      "id": "who-runs-it",
+      "title": "Who runs it and how to reach them",
+      "body": "One independent owner runs the site and reads every message that arrives through the [contact page](/contact/). If a result looks wrong or a format you need is missing, that form is the fastest way to say so."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Remove Wind Noise From Video",
+        "item": "https://windnoiseclip.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "About",
+        "item": "https://windnoiseclip.com/about/"
+      }
+    ]
+  }
 }

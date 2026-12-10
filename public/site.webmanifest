@@ -1,11 +1,11 @@
 {
   "name": "Remove Wind Noise From Video",
   "short_name": "Remove Wind Noise From V",
-  "description": "Reduce wind rumble in interview footage on your device. Compare the same passage and export a synced video without uploading the source.",
+  "description": "Fix windy interview footage in your browser. Hear a loudness-matched before/after, then export a watermark-free synced video. No upload, no sign-up.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#0c2c4a",
-  "theme_color": "#0c2c4a",
+  "background_color": "#0f1411",
+  "theme_color": "#0f1411",
   "icons": [
     {
       "src": "/favicon.svg",

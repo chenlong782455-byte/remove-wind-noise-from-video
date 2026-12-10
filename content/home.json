@@ -1,178 +1,136 @@
 {
-  "title": "Remove Wind Noise From Video | Free Short-Clip Export",
-  "description": "Remove wind noise from video in your browser. Compare dialogue at matched loudness and export a compatible short clip free.",
-  "h1": "Remove Wind Noise From Video",
-  "heroText": "Use Remove Wind Noise From Video to quiet the rumble under an outdoor interview. Compatible clips up to one minute are free to export without signing in.",
+  "title": "Remove Wind Noise From Video – Free, No Upload",
+  "description": "Remove wind noise from video right in your browser. Nothing uploads; hear a loudness-matched before and after; export a watermark-free WebM. Free to start.",
+  "h1": "Remove Wind Noise From Video in Your Browser",
+  "heroText": "You need to remove wind noise from a video before delivery, and re-recording is not an option. Wind rumble has buried your best sound bites. This tool cleans the audio of a video you pick on your own device, plays the original and cleaned sound back at the same video position for a loudness-matched before and after, and exports the full synchronized video without a watermark. Your footage never leaves your browser, and the free tier needs no account.",
   "ctas": [
     {
-      "label": "Choose a video",
-      "href": "/#tool",
+      "label": "Clean My Video",
+      "href": "/",
       "primary": true
     },
     {
-      "label": "See how cleanup works",
-      "href": "/about/",
+      "label": "See plan limits",
+      "href": "/pricing/",
       "primary": false
     }
   ],
   "sections": [
     {
       "id": "tool",
-      "title": "Clean up your interview",
-      "body": "Your original video, preview and finished copy stay on your device. Read the [media privacy notice](/privacy/) for what the site handles separately.",
-      "items": [
-        {
-          "title": "While it works",
-          "body": "Follow the progress as the browser reads or processes the file. An estimate appears once there's enough progress to calculate one. You can cancel an export in progress."
-        },
-        {
-          "title": "If the file won't open",
-          "body": "Check that your original plays and contains spoken audio before trying another copy. An unreadable file and a playable file with damaged sound are different problems."
-        },
-        {
-          "title": "Who runs this site",
-          "body": "An independent site run by its owner."
-        }
-      ],
+      "title": "How it works",
+      "body": "Four steps, all on this page. Every one of them runs on your device, so even unreleased client footage stays yours.",
       "steps": [
         {
-          "title": "Choose the recording",
-          "body": "Select a video saved on this device. If your editing app has the only copy of the cut you want to repair, save that cut as a video file first."
+          "title": "Pick your video",
+          "body": "Choose the file from your device. Nothing is uploaded, and the file is never stored by the site."
         },
         {
-          "title": "Check a line",
-          "body": "Start with a sentence you need in the edit. Compare its original and cleaned sound at the same video position, then adjust the strength if the words lose definition."
+          "title": "Set the strength",
+          "body": "Tell the tool how hard the wind was hitting with one adjustable strength setting. Start gentle; a light touch often recovers speech clarity without touching the voice."
         },
         {
-          "title": "Save the finished video",
-          "body": "Export the whole compatible clip with its cleaned audio track in sync and no watermark. If your export needs a higher allowance, [see plans](/pricing/) before paying."
+          "title": "Listen before and after",
+          "body": "Play the original and cleaned audio at the same video position, matched to the same loudness, and judge with your own ears."
+        },
+        {
+          "title": "Export the full video",
+          "body": "Get back the complete video with its cleaned audio in sync, watermark-free, within your plan's limits. Paid plans unlock longer files, more export minutes per month and a batch queue."
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/line-under-wind.png",
+        "alt": "A waveform illustration of wind rumble being separated from a voice recording",
+        "caption": "Wind rumble sits low under the voice; the cleaner targets that band.",
+        "credit": "Remove Wind Noise From Video",
+        "sourceUrl": "https://windnoiseclip.com/"
+      }
     },
     {
       "id": "listen-and-compare",
-      "title": "Listen for the words",
-      "body": "Judge speech clarity by what you can make out, not by which version seems louder. The before and after previews are loudness-matched so you can listen for the difference in the voice itself.",
+      "title": "Before and after you can trust",
+      "body": "Most cleanup demos sound better because they play louder. Here the original and cleaned audio play at matched loudness at the same video position, so what you hear is recovered speech clarity, not added volume.",
       "items": [
         {
-          "title": "A practical test",
-          "body": "Imagine the speaker says ‘fifteen’ just as the wind hits. If the ending comes through and you can distinguish it from ‘fifty,’ that improvement matters more than a silent gap between answers."
+          "title": "Why wind buries a voice",
+          "body": "Wind hitting a microphone capsule creates low-frequency rumble and distortion that sits directly under speech, which is why an outdoor interview can be ruined even in a light breeze ([Schulze-Brakel's microphone wind-guard guide](https://www.schulze-brakel.com/blog/blog-10/microphone-wind-guard-shielding-your-audio-from-wind-noise-14))."
         },
         {
-          "title": "Match listening conditions",
-          "body": "Use the same headphones or speakers for both versions and leave your device volume alone during the comparison. Changing playback gear halfway through makes it harder to tell what changed in the file."
-        },
-        {
-          "title": "Ignore the biggest peak",
-          "body": "A single loud thump can dominate a waveform. Its height doesn't tell you whether the rest of a sentence is understandable. Listen through the phrase instead of judging the result from that moment alone."
+          "title": "Judge the fix, not the fader",
+          "body": "A loudness-matched comparison shows whether the words came back. If a cleaned clip still sounds off, write to us through the form on the contact page with the file details and what you expected."
         }
       ],
-      "steps": [
-        {
-          "title": "Find a difficult phrase",
-          "body": "Pick a line where a gust overlaps the interviewee, not just an empty pause. A quieter pause may sound tidier without making the answer any easier to follow."
-        },
-        {
-          "title": "Check word endings",
-          "body": "Listen for a consonant at the end of a name or number. If you need the picture or a transcript to guess the word, a smoother background alone hasn't solved the problem."
-        },
-        {
-          "title": "Check a calm passage",
-          "body": "Move to a quieter sentence before settling on the strength. A setting that helps through a gust can make an already clear stretch sound thinner than it needs to."
-        }
-      ]
+      "image": {
+        "src": "/images/line-under-wind.png",
+        "alt": "Before and after waveforms of an outdoor interview clip",
+        "caption": "Same clip, same loudness: only the speech changes.",
+        "credit": "Remove Wind Noise From Video",
+        "sourceUrl": "https://windnoiseclip.com/"
+      }
     },
     {
       "id": "formats-and-export",
-      "title": "Files and finished exports",
-      "body": "A filename ending in MP4 or WebM identifies a container, not every detail of the tracks inside it, as the [MDN media container guide](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Containers) explains. Two files with the same extension can contain differently encoded sound or picture.",
+      "title": "Export a clean WebM, no watermark",
+      "body": "The export is the whole point: you get the full video back with its cleaned audio in sync, ready to drop into your edit. Exports are watermark-free WebM files on every plan, including the free one.",
       "items": [
         {
-          "title": "Try the actual source",
-          "body": "Use the file you intend to deliver when checking compatibility. A sample from another camera, or a file a messaging app has already converted, doesn't tell you whether your source will open."
+          "title": "Audio stays in sync",
+          "body": "The cleaned audio is written back to the same timeline as the picture, so lip sync survives the export."
         },
         {
-          "title": "Find the earliest intact copy",
-          "body": "If a downloaded file breaks off partway through playback, go back to the camera copy or download it again. Changing the letters after the dot won't repair a damaged recording."
-        },
-        {
-          "title": "Start with a fresh copy if needed",
-          "body": "If an intact original won't open here, try saving a new video from the editor that can read it. Check that the new copy still contains the interview audio before selecting it."
-        },
-        {
-          "title": "Keep the original separate",
-          "body": "Give the finished download a distinct name before importing it into your edit. This makes it easier to find the source again if you later decide to use an untreated quote."
-        }
-      ],
-      "steps": [
-        {
-          "title": "Open the downloaded file",
-          "body": "Check the saved video itself, not the preview still open on the page. If the clip came from a phone, make sure the picture is upright where you plan to watch or edit it."
-        },
-        {
-          "title": "Spot-check audio sync",
-          "body": "Look for a visible consonant near the beginning, middle and end. A clap or a clear mouth movement gives you a better reference than a shot of scenery with speech off camera."
-        },
-        {
-          "title": "Check the end of the take",
-          "body": "Play past the last important answer and confirm the ending you expect is there. Checking only the first playable frame won't tell you whether the whole video export can be used."
+          "title": "No watermark on any plan",
+          "body": "Free users get the same watermark-free export as paying customers. Plans differ in file length, monthly export minutes and batch size, not in output quality or branding."
         }
       ]
     },
     {
       "id": "limits",
-      "title": "When wind wins",
-      "body": "Low wind rumble is a better candidate for this tool than a gust that has drowned out the syllables you need. Reducing the noise can't put missing words back into the recording.",
+      "title": "Free limits, stated plainly",
+      "body": "The free tier is a real working tier, not a demo: it does the whole job locally with no account. Its limits are the ones below.",
       "items": [
         {
-          "title": "A low roll under speech",
-          "body": "If you can hear the interviewee through a steady, bassy wash, try a gentle reduction first. Take note of whether the voice still sounds like the person in front of the camera."
+          "title": "Free",
+          "body": "Files up to 3 minutes and 100 MB, 30 minutes of export per month, no account, no watermark. For the editor with one outdoor clip to rescue."
         },
         {
-          "title": "A burst at the microphone",
-          "body": "A sudden blast can sound like someone hit the mic. Listen to the instant of impact separately from the rest of the answer: that instant may be much harder to use."
+          "title": "Pro",
+          "body": "$7 a month (yearly $70): files up to 10 minutes and 500 MB, 300 export minutes a month, batch queue of 5 files. For freelancers with regular field shoots."
         },
         {
-          "title": "A high whistle",
-          "body": "Wind through a gap may make a pitched sound instead of a low roll. Don't keep increasing low-frequency reduction to chase a whistle if the voice starts thinning and the whistle stays."
+          "title": "Studio",
+          "body": "$19 a month (yearly $190): files up to 60 minutes and 2 GB, 1,200 export minutes a month, batch queue of 30 files. For teams handing back long interview days."
         },
         {
-          "title": "A crunchy or torn vowel",
-          "body": "Clipping happens when a recording overloads. Even dedicated reconstruction tools have limits: the [Audacity Clip Fix manual](https://manual.audacityteam.org/man/clip_fix.html) describes its repair as interpolation for lightly clipped audio. This tool doesn't reconstruct clipped speech."
-        },
-        {
-          "title": "Noise from somewhere else",
-          "body": "Traffic or a generator can also leave low sound under a take, while music or people talking behind the speaker can compete directly with the words. Don't expect wind treatment to isolate a speaker."
+          "title": "When a file is too long",
+          "body": "The tool stops at your plan's file limit rather than producing a half-cleaned export. [Compare all plan limits](/pricing/) or read [about this site](/about/) to see how it works and who runs it."
         }
       ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why does wind ruin outdoor interview audio?",
+      "answer": "Moving air striking the microphone capsule produces low-frequency rumble and distorted bursts that overlap the frequencies where speech lives, so the voice is still recorded but sits under a blanket of noise. That is why turning up the volume never fixes it — the rumble comes up with the words, as microphone manufacturer Schulze-Brakel explains in its wind-guard guide."
     },
     {
-      "id": "edit-decisions",
-      "title": "Decide what to keep",
-      "body": "Make the keep-or-cut decision around the quote you need in the story.",
-      "items": [
-        {
-          "title": "Check the opening of the answer",
-          "body": "A clean second half won't help if the question is answered in the first few words. Note where the usable speech starts before you decide to shorten a quote in your editor."
-        },
-        {
-          "title": "Look for another recording",
-          "body": "If a crucial word is unusable, check for a separate recorder or another camera angle from the same moment. A second recording may have caught the word clearly, even when the picture is worse."
-        },
-        {
-          "title": "Keep enough of the surroundings",
-          "body": "In a street interview, some location sound can make a cut feel natural. Leave room for it if it doesn't compete with the answer, especially when you're cutting between an interview and street footage."
-        },
-        {
-          "title": "Ask for a fresh listen",
-          "body": "If you already know the answer by heart, ask someone who hasn't heard the interview to repeat the difficult part back. Filling in a familiar word is easy without noticing you did it."
-        }
-      ]
+      "question": "Will the cleaned voice sound processed or robotic?",
+      "answer": "You control this with the strength setting, and the loudness-matched comparison lets you hear the trade-off before you commit. If the voice starts to sound thin, lower the strength and listen again. The tool reduces wind rumble; it cannot recreate speech that the microphone clipped or distorted at the moment of recording."
     },
     {
-      "id": "finish",
-      "title": "Ready to try your clip?",
-      "body": "Choose the take you want to keep."
+      "question": "Do I need to install anything or create an account?",
+      "answer": "No. The tool runs entirely in your browser, and the free tier needs no sign-up, no install and no plugin. You only need an account if you buy a paid plan, because that is what carries your purchase and your higher limits."
+    },
+    {
+      "question": "Can I clean just one section of a video?",
+      "answer": "The cleaner processes the whole audio track and the export is the full video, so there is no section picker. If only one gust needs fixing, export the whole file and trim the good parts in your editor — the picture never changes, only the audio."
+    },
+    {
+      "question": "Is my interview footage private?",
+      "answer": "Yes. Processing happens on your device and your video is never uploaded or stored by the site. The only data the site ever holds is an account email if you sign in and the payment record held by the checkout provider."
+    },
+    {
+      "question": "Is this a general audio denoiser?",
+      "answer": "No, and it is not trying to be. It is built for one job: reducing wind rumble in recorded video so speech comes back. It does not target traffic hum, room echo, music bleed or other background problems, and it does not clean live audio."
     }
   ],
   "schema": {
@@ -180,19 +138,77 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
+        "@id": "https://windnoiseclip.com/#app",
         "name": "Remove Wind Noise From Video",
-        "url": "https://site.example/",
+        "url": "https://windnoiseclip.com/",
         "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Web browser",
+        "operatingSystem": "Any (browser-based)",
+        "description": "Browser-based tool that reduces wind rumble in a locally selected video, plays a loudness-matched before and after, and exports a synchronized watermark-free WebM.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Remove Wind Noise From Video",
+          "url": "https://windnoiseclip.com/"
+        },
         "offers": {
           "@type": "Offer",
           "price": "0",
-          "priceCurrency": "USD"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Remove Wind Noise From Video"
+          "priceCurrency": "USD",
+          "description": "Free tier: files up to 3 minutes and 100 MB, 30 export minutes per month, no account, no watermark."
         }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://windnoiseclip.com/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does wind ruin outdoor interview audio?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Moving air striking the microphone capsule produces low-frequency rumble and distorted bursts that overlap the frequencies where speech lives, so the voice is still recorded but sits under a blanket of noise. That is why turning up the volume never fixes it — the rumble comes up with the words."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will the cleaned voice sound processed or robotic?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You control this with the strength setting, and the loudness-matched comparison lets you hear the trade-off before you commit. If the voice starts to sound thin, lower the strength and listen again. The tool reduces wind rumble; it cannot recreate speech that the microphone clipped or distorted at the moment of recording."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to install anything or create an account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The tool runs entirely in your browser, and the free tier needs no sign-up, no install and no plugin. You only need an account if you buy a paid plan, because that is what carries your purchase and your higher limits."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I clean just one section of a video?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The cleaner processes the whole audio track and the export is the full video, so there is no section picker. If only one gust needs fixing, export the whole file and trim the good parts in your editor — the picture never changes, only the audio."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my interview footage private?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Processing happens on your device and your video is never uploaded or stored by the site. The only data the site ever holds is an account email if you sign in and the payment record held by the checkout provider."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this a general audio denoiser?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No, and it is not trying to be. It is built for one job: reducing wind rumble in recorded video so speech comes back. It does not target traffic hum, room echo, music bleed or other background problems, and it does not clean live audio."
+            }
+          }
+        ]
       }
     ]
   }

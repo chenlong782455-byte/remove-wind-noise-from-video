@@ -1,0 +1,42 @@
+{
+  "title": "Cookie Notice",
+  "description": "Remove Wind Noise From Video uses no advertising or tracking cookies. Read what is stored in your browser and why.",
+  "h1": "Cookie Notice",
+  "heroText": "This site runs its tool without cookies: no advertising networks, no analytics trackers, no cross-site following.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-is-stored",
+      "title": "What is stored in your browser",
+      "body": "Only what the tool itself needs to work on your device, such as remembering your cleaning strength between visits. This stays in your browser's own storage on your machine and is never sent to us."
+    },
+    {
+      "id": "payments",
+      "title": "Payments",
+      "body": "If you subscribe to a paid plan, the payment provider may set its own cookies during checkout to process the payment securely. We do not control those cookies; their handling is described by the provider at checkout."
+    },
+    {
+      "id": "questions",
+      "title": "Questions",
+      "body": "If something stored in your browser looks wrong, clearing site data in your browser settings removes it. Anything else goes through the [contact page](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Remove Wind Noise From Video",
+        "item": "https://windnoiseclip.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Cookie Notice",
+        "item": "https://windnoiseclip.com/cookies/"
+      }
+    ]
+  }
+}

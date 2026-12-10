@@ -1,9 +1,14 @@
 {
   "available": [
+    "/images/about-listening-check.png",
+    "/images/camera-in-the-wind.png",
     "/images/line-under-wind.png",
     "/images/vision-manifest.json",
-    "/images/entities/maximum-length-per-video.svg",
-    "/images/entities/monthly-subscription-minutes.svg"
+    "/images/entities/single-file-up-to.svg",
+    "/images/entities/file-size-up-to.svg",
+    "/images/entities/export-minutes-per-month.svg",
+    "/images/entities/batch-queue.svg",
+    "/images/entities/sign-in.svg"
   ],
   "missing": []
 }
