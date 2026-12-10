@@ -5,7 +5,7 @@ import content from "../../content/pricing.json";
 
 /** Render the comparison table from approved copy, labelled rows that
     restack on a phone. */
-function PlanTable({ table }: { table: { caption: string; columns: string[]; rows: { cells: string[] }[]; lastCheckedAt?: string } }) {
+function PlanTable({ table }: { table: { caption: string; columns: string[]; rows: { cells: string[] }[] } }) {
   return (
     <figure className="cmp-figure">
       <div className="cmp-scroll" role="region" aria-label={table.caption} tabIndex={0}>
@@ -30,11 +30,6 @@ function PlanTable({ table }: { table: { caption: string; columns: string[]; row
           </tbody>
         </table>
       </div>
-      {table.lastCheckedAt ? (
-        <figcaption className="small">
-          Limits checked <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time>
-        </figcaption>
-      ) : null}
     </figure>
   );
 }
@@ -44,7 +39,7 @@ export function PricingPage() {
   return (
     <>
       <SiteHeader config={siteConfig} />
-      <main id="main">
+      <main id="main-content">
         <section className="page-hero">
           <div className="wrap">
             <h1>{c.h1 ?? c.title}</h1>

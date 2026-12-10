@@ -47,7 +47,7 @@
     {
       "path": "/pricing/",
       "contentKey": "pricing",
-      "title": "Pricing – Remove Wind Noise From Video",
+      "title": "Wind Noise Remover Pricing – Remove Wind Noise From Video",
       "description": "Free local cleanup with 3-minute files and 30 export minutes a month, or from $7 a month for 10-minute files, 300 export minutes and a batch queue.",
       "index": true,
       "canonical": "/pricing/",

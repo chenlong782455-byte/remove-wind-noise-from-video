@@ -34,7 +34,7 @@ export function SiteHeader({ config, route, currentPath }: { config: SiteConfig;
               <path d="M18 28c4-6 8-6 10-2" fill="none" stroke="#8a948b" strokeWidth="5" strokeLinecap="round" />
             </svg>
           )}
-          <span className="brand-full">Remove Wind Noise</span>
+          <span className="brand-full">Remove Wind Noise From Video</span>
           <span className="brand-short">Wind noise</span>
         </a>
         <button type="button" className="menu-toggle" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen((v) => !v)}>

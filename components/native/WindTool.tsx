@@ -281,7 +281,7 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
         <label className="strength">
           <span className="strength-name">{u.strength}</span>
           <span className="strength-steppers">
-            <button type="button" aria-label={`-1 ${u.strength}`} className="step" onClick={() => { setStrength((v) => Math.max(1, Math.min(5, Math.round(v) - 1))); setOut(''); }}>−</button>
+            <button type="button" aria-label={`Decrease ${u.strength}`} className="step" onClick={() => { setStrength((v) => Math.max(1, Math.min(5, Math.round(v) - 1))); setOut(''); }}>−</button>
             <input
               type="number"
               data-tool-input="strength"
@@ -291,7 +291,7 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
               value={Number.isFinite(strength) ? strength : ''}
               onChange={(e) => { const v = Number(e.target.value); setStrength(Number.isNaN(v) ? v : v); player.current?.pause(); setOut(''); setStrengthError(Number.isFinite(v) && (v < 1 || v > 5)); }}
             />
-            <button type="button" aria-label={`+1 ${u.strength}`} className="step" onClick={() => { setStrength((v) => Math.max(1, Math.min(5, Math.round(v) + 1))); setOut(''); }}>+</button>
+            <button type="button" aria-label={`Increase ${u.strength}`} className="step" onClick={() => { setStrength((v) => Math.max(1, Math.min(5, Math.round(v) + 1))); setOut(''); }}>+</button>
           </span>
           <output className="strength-word">{Number.isFinite(strength) && strength >= 1 && strength <= 5 ? `${Math.round(strength)} — ${strengthWord}` : strengthWord}</output>
         </label>

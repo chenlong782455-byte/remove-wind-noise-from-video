@@ -1,5 +1,5 @@
 {
-  "title": "Pricing – Remove Wind Noise From Video",
+  "title": "Wind Noise Remover Pricing – Remove Wind Noise From Video",
   "description": "Free local cleanup with 3-minute files and 30 export minutes a month, or from $7 a month for 10-minute files, 300 export minutes and a batch queue.",
   "h1": "Pricing: free cleanup, paid headroom",
   "heroText": "These plans are for editors and small teams who rescue outdoor interview footage. The free tier does the whole job in your browser with no account; the paid plans exist for longer files, more monthly export minutes and a batch queue. Every export is watermark-free MP4 on every plan.",
@@ -18,11 +18,11 @@
       "items": [
         {
           "title": "Free",
-          "body": "$0. For the editor with one outdoor clip to rescue and no wish to register. Local cleanup, loudness-matched before-and-after listening, watermark-free full export. Files up to 3 minutes and 100 MB, 30 minutes of export per month."
+          "body": "$0. For the editor with one outdoor clip to rescue and no wish to register. Local cleanup, loudness-matched before-and-after listening, watermark-free full export."
         },
         {
           "title": "Pro",
-          "body": "$1 for your first month — new customers only, then $7/mo (offer ends December 31, 2026). For freelancers with regular field shoots. Files up to 10 minutes and 500 MB, 300 export minutes a month, batch queue of 5 files."
+          "body": "$1 for your first month — new customers only, then $7/mo (offer ends December 31, 2026). For freelancers with regular field shoots."
         },
         {
           "title": "Pro (yearly)",
@@ -30,11 +30,11 @@
         },
         {
           "title": "Studio",
-          "body": "$19/mo. For teams handing back long interview days. Files up to 60 minutes and 2 GB, 1,200 export minutes a month, batch queue of 30 files."
+          "body": "$19/mo. For teams handing back long interview days."
         },
         {
           "title": "Studio (yearly)",
-          "body": "$15.83/mo equivalent — save 17% against monthly, billed $190 yearly. The same limits as monthly Studio, one payment a year."
+          "body": "$15.83/mo equivalent, billed $190 yearly. The same limits as monthly Studio, one payment a year."
         }
       ]
     },
@@ -56,9 +56,7 @@
               "3 min",
               "10 min",
               "60 min"
-            ],
-            "status": "working",
-            "observedAt": "2026-12-03"
+            ]
           },
           {
             "cells": [
@@ -66,9 +64,7 @@
               "100 MB",
               "500 MB",
               "2 GB"
-            ],
-            "status": "working",
-            "observedAt": "2026-12-03"
+            ]
           },
           {
             "cells": [
@@ -76,9 +72,7 @@
               "30",
               "300",
               "1,200"
-            ],
-            "status": "working",
-            "observedAt": "2026-12-03"
+            ]
           },
           {
             "cells": [
@@ -86,9 +80,7 @@
               "1 file",
               "5 files",
               "30 files"
-            ],
-            "status": "working",
-            "observedAt": "2026-12-03"
+            ]
           },
           {
             "cells": [
@@ -96,12 +88,9 @@
               "Not required",
               "Required",
               "Required"
-            ],
-            "status": "working",
-            "observedAt": "2026-12-03"
+            ]
           }
-        ],
-        "lastCheckedAt": "2026-12-03"
+        ]
       }
     },
     {

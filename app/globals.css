@@ -172,6 +172,14 @@ body {
   top: 12px;
 }
 
+/* ---------- header brand & form widths ---------- */
+.brand-short {
+  display: none;
+}
+.contact-card .btn-primary {
+  width: 100%;
+}
+
 /* ---------- hero / first screen ---------- */
 .hero {
   max-width: var(--wrap);
