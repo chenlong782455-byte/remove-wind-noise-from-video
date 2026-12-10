@@ -60,53 +60,47 @@ export function PricingPage() {
           if (s.id === "plans" && "items" in s) {
             return (
               <section className="page-section" key={s.id} aria-labelledby={`${s.id}-title`}>
-                <div className="wrap">
-                  <div className="section-head">
-                    <h2 id={`${s.id}-title`}>{s.title}</h2>
-                    <p>{s.body}</p>
-                  </div>
-                  <div className="plan-grid">
-                    {s.items!.map((item) => (
-                      <article className="plan-card" key={item.title}>
-                        <h3>{item.title}</h3>
-                        <p>{renderRich(item.body)}</p>
-                      </article>
-                    ))}
-                  </div>
-                  <p className="small">{renderRich("Plans are not open for purchase right now. The free tool needs no account and does the whole job; see the [home page](/).")}</p>
+                <div className="section-head">
+                  <h2 id={`${s.id}-title`}>{s.title}</h2>
+                  <p>{s.body}</p>
                 </div>
+                <div className="plan-grid">
+                  {s.items!.map((item) => (
+                    <article className="plan-card" key={item.title}>
+                      <h3>{item.title}</h3>
+                      <p>{renderRich(item.body)}</p>
+                    </article>
+                  ))}
+                </div>
+                <p className="small">{renderRich("Plans are not open for purchase right now. The free tool needs no account and does the whole job; see the [home page](/).")}</p>
               </section>
             );
           }
           if (s.id === "comparison" && "table" in s) {
             return (
               <section className="page-section" key={s.id} aria-labelledby={`${s.id}-title`}>
-                <div className="wrap">
-                  <div className="section-head">
-                    <h2 id={`${s.id}-title`}>{s.title}</h2>
-                    <p>{s.body}</p>
-                  </div>
-                  <PlanTable table={s.table as never} />
+                <div className="section-head">
+                  <h2 id={`${s.id}-title`}>{s.title}</h2>
+                  <p>{s.body}</p>
                 </div>
+                <PlanTable table={s.table as never} />
               </section>
             );
           }
           if (s.id === "faq") {
             return (
               <section className="page-section" key={s.id} aria-labelledby={`${s.id}-title`}>
-                <div className="wrap">
-                  <div className="section-head">
-                    <h2 id={`${s.id}-title`}>{s.title}</h2>
-                    <p>{renderRich(s.body)}</p>
-                  </div>
-                  <div className="faq-list">
-                    {(c.faq ?? []).map((f) => (
-                      <details key={f.question}>
-                        <summary>{f.question}</summary>
-                        <p>{renderRich(f.answer)}</p>
-                      </details>
-                    ))}
-                  </div>
+                <div className="section-head">
+                  <h2 id={`${s.id}-title`}>{s.title}</h2>
+                  <p>{renderRich(s.body)}</p>
+                </div>
+                <div className="faq-list">
+                  {(c.faq ?? []).map((f) => (
+                    <details key={f.question}>
+                      <summary>{f.question}</summary>
+                      <p>{renderRich(f.answer)}</p>
+                    </details>
+                  ))}
                 </div>
               </section>
             );

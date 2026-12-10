@@ -66,7 +66,8 @@ body {
   font-weight: 600;
   white-space: nowrap;
 }
-.brand-mark {
+.brand-mark,
+.brand-logo {
   width: 32px;
   height: 32px;
   flex: none;
@@ -139,6 +140,17 @@ body {
   }
   .header-action {
     display: none;
+  }
+}
+@media (max-width: 599px) {
+  .header-bar {
+    gap: 12px;
+  }
+  .brand-full {
+    display: none;
+  }
+  .nav-group.open {
+    top: 64px;
   }
 }
 

@@ -25,11 +25,15 @@ export function SiteHeader({ config, route, currentPath }: { config: SiteConfig;
       <a className="skip-link" href="#main-content">{u.skipMain}</a>
       <div className="wrap header-bar">
         <a className="brand" href="/" aria-current={here === "/" ? "page" : undefined}>
-          <svg viewBox="0 0 64 64" aria-hidden="true" className="brand-mark">
-            <rect x="10" y="10" width="44" height="44" rx="10" fill="#1a231c" />
-            <path d="M20 38c6-14 12-14 16-8s8 4 8-6" fill="none" stroke="#e9b44c" strokeWidth="5" strokeLinecap="round" />
-            <path d="M18 28c4-6 8-6 10-2" fill="none" stroke="#8a948b" strokeWidth="5" strokeLinecap="round" />
-          </svg>
+          {config.brandLogo ? (
+            <img src={config.brandLogo} className="brand-logo" alt="" width={32} height={32} />
+          ) : (
+            <svg viewBox="0 0 64 64" aria-hidden="true" className="brand-mark">
+              <rect x="10" y="10" width="44" height="44" rx="10" fill="#1a231c" />
+              <path d="M20 38c6-14 12-14 16-8s8 4 8-6" fill="none" stroke="#e9b44c" strokeWidth="5" strokeLinecap="round" />
+              <path d="M18 28c4-6 8-6 10-2" fill="none" stroke="#8a948b" strokeWidth="5" strokeLinecap="round" />
+            </svg>
+          )}
           <span className="brand-full">Remove Wind Noise</span>
           <span className="brand-short">Wind noise</span>
         </a>
