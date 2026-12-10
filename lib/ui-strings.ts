@@ -22,7 +22,7 @@ const primary = {
   // tool: input
   dropTitle: "Drop your video here",
   chooseFile: "Choose file",
-  formats: "MP4, MOV or WebM — up to 100 MB on the free plan",
+  formats: "MP4, MOV or WebM",
   changeVideo: "Choose another video",
   chooseFirst: "Choose a video to clean",
   removeWind: "Remove the wind",
@@ -48,7 +48,7 @@ const primary = {
   // tool: privacy line
   privacyLine: "Processing happens on this device — the file never uploads.",
   // tool: checkout trust line (refund terms mirror the refund & cancellation policy)
-  trustCheckout: "Secure checkout via Stripe. Cancel anytime. Within 14 days of a charge, if you have not used the paid allowance it covers, a full refund on request — see the ",
+  trustCheckout: "Stripe checkout, cancel anytime — see the ",
   trustRefundLink: "refund policy",
   trustPrivacyLead: " and the ",
   trustPrivacyLink: "privacy notice",
@@ -69,7 +69,7 @@ const primary = {
   clippingWarn: "The original audio is already clipping (loud parts hit full scale). Cleaning can reduce rumble but cannot repair distortion already in the recording.",
   previewHint: "Files over 3 minutes: the free plan cleans and exports the first 3 minutes so you can hear the result before you decide.",
   download: "Export full video",
-  freeExportNote: "Free plan exports the first 3 minutes of files up to 100 MB, watermark-free.",
+  freeExportNote: "Free: first 3 minutes, watermark-free; paid adds longer files and batch.",
   loadExample: "Try a sample clip",
   exampleCta: "Try a sample clip",
   exampleLoading: "Loading sample…",

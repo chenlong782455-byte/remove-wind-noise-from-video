@@ -291,10 +291,14 @@ async function storeEvent(request, env) {
   if (request.headers.get('origin') && request.headers.get('origin') !== new URL(request.url).origin) return json({error:'invalid_origin'},403);
   const event = await request.json().catch(() => null);
   const path = typeof event?.path === 'string' ? (event.path.endsWith('/') ? event.path : event.path + '/') : '';
-  if (!event || !['page_view','tool_job','tool_start','task_start','task_complete','task_error','download','result'].includes(event.name) || !['/','/pricing/','/about/','/privacy/','/terms/','/cookies/','/refund/','/contact/'].includes(path)) return json({error:'invalid_event'},400);
+  if (!event || !['page_view','visit','tool_job','tool_start','task_start','task_complete','task_error','download','export','result'].includes(event.name) || !['/','/pricing/','/about/','/privacy/','/terms/','/cookies/','/refund/','/contact/'].includes(path)) return json({error:'invalid_event'},400);
   event.path = path;
   const props = {};
-  for (const k of ['entrance','retry']) if (typeof event.props?.[k] === 'boolean') props[k] = event.props[k];
+  for (const k of ['entrance', 'retry']) if (typeof event.props?.[k] === 'boolean') props[k] = event.props[k];
+  for (const k of ['tool', 'outcome', 'reason', 'format']) {
+    const v = event.props?.[k];
+    if (typeof v === 'string' && v.length > 0 && v.length <= 40) props[k] = v;
+  }
   if (event.name === 'tool_job') {
     const input = event.props || {};
     for (const [key, allowed] of Object.entries({next:['play','download','adjust','retry','another','leave'], outcome:['ok','error','stopped'],lane:['device'],fmt:['mp4','mov','webm','m4v','other']})) {

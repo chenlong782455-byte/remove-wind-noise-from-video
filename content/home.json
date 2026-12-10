@@ -2,7 +2,7 @@
   "title": "Remove Wind Noise From Video – Free, No Upload",
   "description": "Remove wind noise from video right in your browser. Nothing uploads; hear a loudness-matched before and after; export a watermark-free MP4. Free to start.",
   "h1": "Remove Wind Noise From Video in Your Browser",
-  "heroText": "You need to remove wind noise from a video before delivery, and re-recording is not an option. Wind rumble has buried your best sound bites. This tool cleans the audio of a video you pick on your own device, plays the original and cleaned sound back at the same video position for a loudness-matched before and after, and exports the full synchronized video without a watermark. Your footage never leaves your browser, and the free tier needs no account.",
+  "heroText": "Wind rumble has buried your best sound bites and a re-record is not an option. This tool cleans the audio of a video you pick on your own device, plays the original and cleaned sound back at the same video position for a loudness-matched before and after, and exports the full synchronized video without a watermark. Your footage never leaves your browser, and the free tier needs no account.",
   "ctas": [
     {
       "label": "Clean My Video",
@@ -19,7 +19,7 @@
     {
       "id": "tool",
       "title": "How it works",
-      "body": "Four steps, all on this page. Every one of them runs on your device, so even unreleased client footage stays yours.",
+      "body": "Four steps to remove wind noise from video, all on this page. Every one runs on your device, so even unreleased client footage stays yours.",
       "steps": [
         {
           "title": "Pick your video",
@@ -31,11 +31,11 @@
         },
         {
           "title": "Listen before and after",
-          "body": "Play the original and cleaned audio at the same video position, matched to the same loudness, and judge with your own ears."
+          "body": "Listen to the cleaned track right in the tool and judge the result with your own ears."
         },
         {
           "title": "Export the full video",
-          "body": "Get back the complete video with its cleaned audio in sync, watermark-free, within your plan's limits. Paid plans unlock longer files, more export minutes per month and a batch queue."
+          "body": "Get back the complete video with its cleaned audio in sync, watermark-free, within your plan's limits."
         }
       ],
       "image": {
@@ -71,7 +71,7 @@
     {
       "id": "formats-and-export",
       "title": "Export a clean MP4, no watermark",
-      "body": "The export is the whole point: you get the full video back with its cleaned audio in sync, ready to drop into your edit. Exports are watermark-free MP4 files on every plan, including the free one.",
+      "body": "The export is the whole point: the full video comes back ready to drop into your edit. Exports are watermark-free MP4 files on every plan, including the free one.",
       "items": [
         {
           "title": "Audio stays in sync",
@@ -79,7 +79,7 @@
         },
         {
           "title": "No watermark on any plan",
-          "body": "Free users get the same watermark-free export as paying customers. Plans differ in file length, monthly export minutes and batch size, not in output quality or branding."
+          "body": "Plans differ in file length, monthly export minutes and batch size, not in output quality or branding."
         }
       ]
     },
@@ -90,15 +90,7 @@
       "items": [
         {
           "title": "Free",
-          "body": "Files up to 3 minutes and 100 MB, 30 minutes of export per month, no account, no watermark. For the editor with one outdoor clip to rescue."
-        },
-        {
-          "title": "Pro",
-          "body": "$7 a month (yearly $70): files up to 10 minutes and 500 MB, 300 export minutes a month, batch queue of 5 files. For freelancers with regular field shoots."
-        },
-        {
-          "title": "Studio",
-          "body": "$19 a month (yearly $190): files up to 60 minutes and 2 GB, 1,200 export minutes a month, batch queue of 30 files. For teams handing back long interview days."
+          "body": "Files up to 100 MB, 30 minutes of export per month, no account, no watermark. For the editor with one outdoor clip to rescue."
         },
         {
           "title": "When a file is too long",

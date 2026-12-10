@@ -777,3 +777,25 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Inner-page hero (pricing, about, legal): display-scale title, action row */
+.page-hero { padding-top: clamp(24px, 5vw, 56px); }
+.page-hero h1 { margin: 0 0 8px; font-size: clamp(1.7rem, 3.6vw, 2.5rem); line-height: 1.15; }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+
+/* Plan cards and the comparison table */
+.plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 20px; }
+.plan-card { border: 1px solid var(--edge); border-radius: var(--radius); background: var(--surface); padding: 16px 18px; }
+.plan-card h3 { margin: 0 0 8px; font-size: 1.2rem; }
+.cmp-figure { margin: 20px 0 0; }
+.cmp-scroll { overflow-x: auto; }
+.cmp-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.cmp-table caption { text-align: left; font-weight: 600; padding-bottom: 8px; }
+.cmp-table th, .cmp-table td { border: 1px solid var(--edge); padding: 10px 12px; text-align: left; vertical-align: top; }
+.cmp-table thead th { background: var(--surface-2); }
+.cmp-table tbody tr:nth-child(even) { background: var(--surface-2); }
+.cmp-table tbody th { font-weight: 600; }
+
+/* Notes that sit under the tool card */
+.tool-notes { margin-top: 10px; }
+.tool-notes .privacy { margin: 8px 0 0; }

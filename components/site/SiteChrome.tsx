@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig, Route } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
+import { SiteEvents } from "./SiteEvents";
 
 /** The site's chrome: one dark bar with the brand mark, its nav links grouped
  * close together and the main action at the far right; one menu drawer on a
@@ -22,6 +23,7 @@ export function SiteHeader({ config, route, currentPath }: { config: SiteConfig;
   const nav = config.nav;
   return (
     <header className="site-header">
+      <SiteEvents />
       <a className="skip-link" href="#main-content">{u.skipMain}</a>
       <div className="wrap header-bar">
         <a className="brand" href="/" aria-current={here === "/" ? "page" : undefined}>
