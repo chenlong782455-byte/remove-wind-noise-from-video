@@ -227,6 +227,21 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
     : canStart ? (error ? u.retry : u.removeWind) : u.chooseFirst;
   const strengthWord = u.strengthValues.split("|")[Math.min(Math.max(Math.round(strength) - 1, 0), 4)] ?? "";
 
+  const [exampleBusy, setExampleBusy] = useState(false);
+  const loadExample = async () => {
+    setExampleBusy(true);
+    try {
+      const res = await fetch("/samples/trees-in-the-wind.webm");
+      if (!res.ok) throw new Error("sample fetch failed");
+      const blob = await res.blob();
+      await take(new File([blob], "trees-in-the-wind.webm", { type: "video/webm" }));
+    } catch {
+      /* the drop zone stays as it was; the visitor picks their own file */
+    } finally {
+      setExampleBusy(false);
+    }
+  };
+
   return (
     <div className="bench capability-actions" id="wind-tool" data-tool="wind-clip-cleaner" data-capability="wind-clip-cleaner" data-operation="clean" data-state={state}>
       <div className="benchcol">
@@ -254,6 +269,14 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
             : <p className="formats">{u.formats}</p>}
         </div>
         {error ? <p className="error" role="alert" data-error-kind={error} data-tool-output>{note}</p> : null}
+        <div className="sample-row">
+          <button type="button" className="text-btn" data-shipsite-example onClick={() => void loadExample()} aria-busy={exampleBusy}>{exampleBusy ? u.exampleLoading : u.exampleCta}</button>
+          <p className="sample-credit" data-shipsite-example-credit>
+            Sample clip: “Trees in the wind” by דוד שי,{' '}
+            <a href="https://commons.wikimedia.org/wiki/File:Trees_in_the_wind.webm" target="_blank" rel="noopener">Wikimedia Commons</a>
+            , CC BY-SA 4.0.
+          </p>
+        </div>
         {strengthError ? <p className="error" role="alert" data-tool-output>{u.strengthInvalid}</p> : null}
         <label className="strength">
           <span className="strength-name">{u.strength}</span>

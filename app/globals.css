@@ -358,6 +358,19 @@ body {
 .text-btn:hover {
   color: var(--accent);
 }
+.sample-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin: 2px 0 0;
+}
+.sample-credit {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
 .progress-block {
   display: flex;
   flex-direction: column;

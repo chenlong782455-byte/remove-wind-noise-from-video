@@ -13,8 +13,10 @@ import {
   Mp4OutputFormat,
   Output,
   canEncodeAudio,
+  AudioSampleSink,
   type AudioSample as AudioSampleType,
 } from "mediabunny";
+import { registerAacEncoder as registerAacEncoderPkg } from "./aac-encoder.mjs";
 
 let encoderReady: Promise<void> | null = null;
 
@@ -23,8 +25,7 @@ export function ensureAudioEncoder(): Promise<void> {
   if (!encoderReady) {
     const ready = canEncodeAudio("aac").then(async (ok) => {
       if (!ok) {
-        const { registerAacEncoder } = await import("@mediabunny/aac-encoder");
-        registerAacEncoder();
+        registerAacEncoderPkg();
       }
     });
     encoderReady = ready;
@@ -230,7 +231,7 @@ export async function previewClean(file: File, strength: number, startSeconds: n
   try {
     const audio = await opened.input.getPrimaryAudioTrack();
     if (!audio) throw new WindError("no-audio");
-    const sink = new (await import("mediabunny")).AudioSampleSink(audio);
+    const sink = new AudioSampleSink(audio);
     const start = Math.max(0, Math.min(startSeconds, Math.max(0, opened.duration - 0.5)));
     const end = Math.min(opened.duration, start + seconds);
     const ctx = new AudioContext();

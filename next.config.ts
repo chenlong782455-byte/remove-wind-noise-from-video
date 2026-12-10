@@ -17,4 +17,28 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+const nextConfigWithWebpack: NextConfig = {
+  ...nextConfig,
+  // mediabunny and @mediabunny/aac-encoder must share one module instance:
+  // when webpack splits them across async chunks each copy evaluates its own
+  // module state and the browser warns "Mediabunny was loaded twice" (and the
+  // two copies can race on the shared worker URL).
+  webpack: (config) => {
+    config.optimization.splitChunks = {
+      ...config.optimization.splitChunks,
+      cacheGroups: {
+        ...((config.optimization.splitChunks as { cacheGroups?: Record<string, unknown> } | undefined)?.cacheGroups ?? {}),
+        mediabunny: {
+          test: /[\\/]node_modules[\\/](mediabunny|@mediabunny)[\\/]/,
+          name: "mediabunny",
+          chunks: "all",
+          priority: 30,
+          enforce: true,
+        },
+      },
+    };
+    return config;
+  },
+};
+
+export default nextConfigWithWebpack;
