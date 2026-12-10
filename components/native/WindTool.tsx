@@ -243,6 +243,7 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
   };
 
   return (
+    <>
     <div className="bench capability-actions" id="wind-tool" data-tool="wind-clip-cleaner" data-capability="wind-clip-cleaner" data-operation="clean" data-state={state}>
       <div className="benchcol">
         <div
@@ -306,15 +307,6 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
           >{label}</button>
           {busy ? <button type="button" className="text-btn" onClick={cancel}>{u.cancel}</button> : null}
         </div>
-        <p className="privacy trust">
-          {u.trustCheckout}
-          <a href="/refund/">{u.trustRefundLink}</a>
-          {u.trustPrivacyLead}
-          <a href="/privacy/">{u.trustPrivacyLink}</a>
-          {u.trustEnd}
-        </p>
-        <p className="privacy">{u.freeExportNote}</p>
-        {preview ? <p className="small note-pro">{u.longClipNotice}</p> : null}
         {busy ? (
           <div className="progress-block">
             <p role="status">{stage === 'read' ? u.reading : stage === 'mux' ? u.packing : u.cleaning}{eta > 0 ? ` — ${eta} ${u.secondsLeft}` : ''}</p>
@@ -433,7 +425,7 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
             </div>
             <p className="done" role="status">{preview ? u.previewReady : u.doneNote}</p>
             <div className="result-actions">
-              <a className="btn-primary export" data-tool-primary href={out} download={file ? file.name.replace(/\.[^.]+$/, '') + '-clean.mp4' : 'clean.mp4'} onClick={() => reportNext('export')}>{u.exportVideo}</a>
+              <a className="btn-primary export" data-tool-primary data-shipsite-export href={out} download={file ? file.name.replace(/\.[^.]+$/, '') + '-clean.mp4' : 'clean.mp4'} onClick={() => reportNext('export')}>{u.exportVideo}</a>
               <button type="button" className="text-btn" onClick={() => void hearAgain()}>{u.hearAgain}</button>
             </div>
             <p className="small">{u.windMayRemain}</p>
@@ -443,5 +435,19 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
         {playError ? <p className="error" role="alert">{u.retryFailed}</p> : null}
       </div>
     </div>
+    <div className="tool-notes">
+      {preview ? <p className="small note-pro">{u.longClipNotice}</p> : null}
+      <p className="privacy">{u.freeExportNote}</p>
+      {preview
+        ? <p className="privacy trust">
+            {u.trustCheckout}
+            <a href="/refund/">{u.trustRefundLink}</a>
+            {u.trustPrivacyLead}
+            <a href="/privacy/">{u.trustPrivacyLink}</a>
+            {u.trustEnd}
+          </p>
+        : null}
+    </div>
+    </>
   );
 }

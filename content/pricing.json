@@ -34,7 +34,7 @@
         },
         {
           "title": "Studio (yearly)",
-          "body": "$15.83/mo equivalent, billed $190 yearly. The same limits as monthly Studio, one payment a year."
+          "body": "$15.83/mo equivalent, billed $190 yearly. One renewal a year — cancelling before it stops only the next charge, not the months you have already paid for."
         }
       ]
     },
@@ -101,8 +101,8 @@
   ],
   "faq": [
     {
-      "question": "How does the $1 first month work?",
-      "answer": "New customers pay $1 for their first month of Pro, then $7 per month from the second month. The offer ends December 31, 2026, and it applies only to the first month of a new subscription. You can cancel before the second month and pay nothing more."
+      "question": "How does the first-month intro offer work?",
+      "answer": "Exactly as the Pro plan shows above: the intro price covers a new subscription's first month, and the regular monthly rate starts from the second. The offer ends December 31, 2026 and applies only to the first month of a new subscription; cancel before it and you pay nothing more."
     },
     {
       "question": "Can I cancel a paid plan?",
