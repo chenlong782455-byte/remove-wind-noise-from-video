@@ -176,6 +176,11 @@ body {
 .brand-short {
   display: none;
 }
+@media (max-width: 599px) {
+  .brand-short {
+    display: inline;
+  }
+}
 .contact-card .btn-primary {
   width: 100%;
 }
