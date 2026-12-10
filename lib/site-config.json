@@ -816,12 +816,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "accounts_missing",
-    "deferred": [
-      "google_sign_in"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1041,5 +1035,21 @@
       ]
     }
   ],
-  "footerNote": "An independent site run by its owner, not affiliated with any camera or software maker. Processing happens in your browser; your footage never uploads. Free exports cover the first 3 minutes of a file up to 100 MB and 30 minutes a month."
+  "footerNote": "An independent site run by its owner, not affiliated with any camera or software maker. Processing happens in your browser; your footage never uploads. Free exports cover the first 3 minutes of a file up to 100 MB and 30 minutes a month.",
+  "freeFirstLaunch": {
+    "reason": "accounts_missing",
+    "deferred": [
+      "google_sign_in"
+    ]
+  },
+  "analyticsTags": {
+    "ga4": "G-19DY13J02E",
+    "clarity": "zpmkjg8ikr",
+    "cloudflare": "e47663eaf37043aa9010438fbf8275e6",
+    "gtm": "GTM-T3V58DNP",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "windnoiseclip.com"
+    }
+  }
 }

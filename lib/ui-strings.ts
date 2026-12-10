@@ -47,6 +47,12 @@ const primary = {
   keepTabOpen: "Keep this tab open; the file stays on your device.",
   // tool: privacy line
   privacyLine: "Processing happens on this device — the file never uploads.",
+  // tool: checkout trust line (refund terms mirror the refund & cancellation policy)
+  trustCheckout: "Secure checkout via Stripe. Cancel anytime. Within 14 days of a charge, if you have not used the paid allowance it covers, a full refund on request — see the ",
+  trustRefundLink: "refund policy",
+  trustPrivacyLead: " and the ",
+  trustPrivacyLink: "privacy notice",
+  trustEnd: ".",
   // tool: monitor
   monitor: "Monitor",
   monitorTagOriginal: "Original",

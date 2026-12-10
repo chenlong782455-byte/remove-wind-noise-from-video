@@ -306,6 +306,13 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
           >{label}</button>
           {busy ? <button type="button" className="text-btn" onClick={cancel}>{u.cancel}</button> : null}
         </div>
+        <p className="privacy trust">
+          {u.trustCheckout}
+          <a href="/refund/">{u.trustRefundLink}</a>
+          {u.trustPrivacyLead}
+          <a href="/privacy/">{u.trustPrivacyLink}</a>
+          {u.trustEnd}
+        </p>
         <p className="privacy">{u.freeExportNote}</p>
         {preview ? <p className="small note-pro">{u.longClipNotice}</p> : null}
         {busy ? (
