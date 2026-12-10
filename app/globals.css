@@ -321,6 +321,9 @@ button, a, input, textarea { font: inherit; }
 .plan ul { padding-left: 1.1em; }
 .mark { color: #1c1408; background: var(--accent); font-weight: 700; margin: 0; display: inline-block; padding: 2px 8px; border-radius: 6px; }
 .terms, .checked, .trust { color: var(--muted); font-size: 15px; }
+.offer-trust { margin: 20px 0 0; display: grid; gap: 8px; max-width: 640px; }
+.offer-trust .terms { margin: 0; }
+.offer-trust [data-results-7d] { font-variant-numeric: tabular-nums; }
 
 details { margin: 10px 0; }
 summary { min-height: 44px; cursor: pointer; display: flex; align-items: center; }

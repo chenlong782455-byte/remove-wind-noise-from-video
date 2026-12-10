@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { uiStringsFor } from '../../lib/ui-strings';
 import { SiteFooter, SiteHeader } from '../site/SiteChrome';
 import { renderCopy, SectionText, Updated, type PageProps } from './HomePage';
@@ -35,6 +35,15 @@ const PLANS = [
 export default function PricingPage({ content, config, route }: PageProps) {
   const u = uiStringsFor(config.language);
   const [yearly, setYearly] = useState(false);
+  // Real, measured count from this site's own event log — never a placeholder number.
+  const [results7d, setResults7d] = useState<number | null>(null);
+  useEffect(() => {
+    let live = true;
+    fetch('/api/_site/stats').then((r) => (r.ok ? r.json() : null)).then((d) => {
+      if (live && d && Number.isFinite(d.results7d)) setResults7d(d.results7d);
+    }).catch(() => {});
+    return () => { live = false; };
+  }, []);
   return (
     <>
       <SiteHeader config={config} route={route} />
@@ -66,6 +75,10 @@ export default function PricingPage({ content, config, route }: PageProps) {
               </article>
             );
           })}
+        </div>
+        <div className="offer-trust">
+          <p className="terms">Cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Within 14 days of a charge, if you have not used the paid allowance that charge covers, ask for a full refund through the <a href="/contact/">contact page</a>. Full terms: <a href="/refund/">refund policy</a>.</p>
+          {results7d !== null ? <p className="terms" data-results-7d>Clips cleaned on this site in the last 7 days: {results7d}.</p> : null}
         </div>
         {content.sections.map((section) => (
           <section className="story" key={section.id} id={section.id}>

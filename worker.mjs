@@ -210,6 +210,7 @@ async function handleApi(request, url, env) {
   if (path.startsWith("/api/export/")) return json({ error: "billing_not_connected", allowed: false }, 503);
   if (request.method === "POST" && path === "/api/_site/contact") return storeContact(request, url, env);
   if (request.method === "POST" && path === "/api/_site/events") return storeEvent(request, env);
+  if (request.method === "GET" && path === "/api/_site/stats") return resultsStats(env);
   return json({ error: "not_found" }, 404);
 }
 
@@ -289,7 +290,7 @@ async function storeContact(request, url, env) {
 async function storeEvent(request, env) {
   if (request.headers.get('origin') && request.headers.get('origin') !== new URL(request.url).origin) return json({error:'invalid_origin'},403);
   const event = await request.json().catch(() => null);
-  if (!event || !['page_view','tool_job','task_start','task_complete','task_error','download'].includes(event.name) || !['/','/pricing/','/about/','/privacy/','/terms/','/refund/','/contact/'].includes(event.path)) return json({error:'invalid_event'},400);
+  if (!event || !['page_view','tool_job','tool_start','task_start','task_complete','task_error','download','result'].includes(event.name) || !['/','/pricing/','/about/','/privacy/','/terms/','/refund/','/contact/'].includes(event.path)) return json({error:'invalid_event'},400);
   const props = {};
   for (const k of ['entrance','retry']) if (typeof event.props?.[k] === 'boolean') props[k] = event.props[k];
   if (event.name === 'tool_job') {
@@ -299,9 +300,22 @@ async function storeEvent(request, env) {
       props[key] = input[key];
     }
     for (const key of ['ms','dur_s']) if (Number.isFinite(input[key]) && input[key]>=0) props[key]=Math.round(input[key]);
-    if (['no-audio','too-long','unsupported','damaged','failed','retry'].includes(input.reason)) props.reason=input.reason;
+    if (['no-audio','too-long','unsupported','damaged','failed','retry','no-file','corrupt'].includes(input.reason)) props.reason=input.reason;
   }
   const id = 'evt_' + crypto.randomUUID().replaceAll('-','').slice(-16);
   await env.DB.batch([env.DB.prepare('DELETE FROM shipsite_events WHERE occurred_at < ?').bind(new Date(Date.now()-90*86400000).toISOString()),env.DB.prepare('INSERT INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES(?,?,?,?,?,?)').bind(id,event.name,event.path,JSON.stringify(props),new Date().toISOString(),'')]);
   return json({ok:true});
+}
+
+// Real last-7-days results count, read from this site's own D1 event log.
+// Counts one entry per clip the tool actually finished cleaning (event name "result").
+async function resultsStats(env) {
+  if (!env.DB) return json({ error: "unavailable" }, 503);
+  try {
+    const since = new Date(Date.now() - 7 * 86400000).toISOString();
+    const row = await env.DB.prepare("SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'result' AND occurred_at >= ?").bind(since).first();
+    return json({ results7d: row ? (row.n || 0) : 0 });
+  } catch {
+    return json({ error: "unavailable" }, 503);
+  }
 }
