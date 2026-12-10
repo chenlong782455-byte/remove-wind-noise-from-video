@@ -1,0 +1,417 @@
+'use client';
+import { useEffect, useRef, useState } from 'react';
+import type { UiStrings } from '../../lib/ui-strings';
+import {
+  FREE_SECONDS,
+  inspectClip,
+  previewClean,
+  processClip,
+  type ClipInfo,
+  type PlanId,
+  type WindErrorCode,
+} from '../../lib/wind-engine';
+
+type Stage = 'idle' | 'read' | 'process' | 'mux';
+
+function clock(seconds: number): string {
+  const s = Math.max(0, Math.floor(seconds));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+}
+
+function fileFacts(file: File, duration: number): string {
+  const mb = file.size / (1024 * 1024);
+  const size = mb >= 10 ? `${Math.round(mb)} MB` : `${mb.toFixed(1)} MB`;
+  return `${clock(duration)} · ${size}`;
+}
+
+function codeOf(err: unknown): WindErrorCode {
+  if (err && typeof err === 'object' && 'code' in err) {
+    const code = (err as { code?: string }).code;
+    if (code === 'no-file' || code === 'no-audio' || code === 'unsupported' || code === 'corrupt' || code === 'too-long' || code === 'failed') return code;
+  }
+  return 'failed';
+}
+
+export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) {
+  const picker = useRef<HTMLInputElement>(null);
+  const choose = useRef<HTMLButtonElement>(null);
+  const player = useRef<HTMLVideoElement>(null);
+  const job = useRef<AbortController | null>(null);
+  const [file, setFile] = useState<File | null>(null);
+  const [info, setInfo] = useState<ClipInfo | null>(null);
+  const [src, setSrc] = useState('');
+  const [out, setOut] = useState('');
+  const [mode, setMode] = useState<'original' | 'cleaned'>('cleaned');
+  const [stage, setStage] = useState<Stage>('idle');
+  const [progress, setProgress] = useState(0);
+  const [eta, setEta] = useState(0);
+  const [error, setError] = useState<WindErrorCode | null>(null);
+  const [strengthError, setStrengthError] = useState(false);
+  const [playError, setPlayError] = useState(false);
+  const [over, setOver] = useState(false);
+  const [strength, setStrength] = useState(3);
+  const [playing, setPlaying] = useState(false);
+  const [position, setPosition] = useState(0);
+  const [clipped, setClipped] = useState(false);
+  const resume = useRef<{ time: number; play: boolean } | null>(null);
+  const startedFor = useRef<File | null>(null);
+
+  useEffect(() => () => { job.current?.abort(); }, []);
+  useEffect(() => () => { if (src) URL.revokeObjectURL(src); }, [src]);
+  useEffect(() => () => { if (out) URL.revokeObjectURL(out); }, [out]);
+
+  const preview = !!info && info.duration > FREE_SECONDS && plan === 'free';
+  const duration = info ? (preview ? FREE_SECONDS : info.duration) : 0;
+  const busy = stage !== 'idle';
+  const canStart = !busy && error !== 'too-long';
+  const ready = canStart && !!file && !!info;
+  const note = error === 'no-file' ? u.chooseFirst
+    : error === 'unsupported' ? u.unsupported
+    : error === 'no-audio' ? u.noAudio
+    : error === 'corrupt' ? u.corrupt
+    : error === 'too-long' ? u.tooLongFree
+    : u.retryFailed;
+
+  function newJob() {
+    job.current?.abort();
+    const controller = new AbortController();
+    job.current = controller;
+    return controller;
+  }
+
+  function cancel() {
+    job.current?.abort();
+    setStage('idle');
+    setProgress(0);
+  }
+
+  const pendingReport = useRef<Record<string, string | number> | null>(null);
+  function reportNext(next: string) {
+    if (!pendingReport.current) return;
+    const props = { ...pendingReport.current, next };
+    pendingReport.current = null;
+    navigator.sendBeacon('/api/_site/events', new Blob([JSON.stringify({ name: 'tool_job', path: '/', props })], {type:'application/json'}));
+  }
+  useEffect(() => {
+    const leave = () => reportNext('leave');
+    window.addEventListener('pagehide', leave);
+    return () => window.removeEventListener('pagehide', leave);
+  }, []);
+
+  async function take(next: File) {
+    reportNext('another');
+    const c = newJob();
+    resume.current = null;
+    setFile(next);
+    setInfo(null);
+    setSrc('');
+    setOut('');
+    setError(null);
+    setClipped(false);
+    setStage('read');
+    setProgress(0);
+    setPosition(0);
+    setPlaying(false);
+    setPlayError(false);
+    setStrengthError(false);
+    try {
+      const facts = await inspectClip(next, plan);
+      if (c.signal.aborted) return;
+      setInfo(facts);
+      setSrc(URL.createObjectURL(next));
+      setClipped(facts.clipped);
+      if (startedFor.current !== next) {
+        startedFor.current = next;
+        navigator.sendBeacon('/api/_site/events', new Blob([JSON.stringify({ name: 'tool_start', path: '/', props: { path: '/' } })], {type:'application/json'}));
+      }
+    } catch (e) {
+      if (!c.signal.aborted) setError(codeOf(e));
+    } finally {
+      if (!c.signal.aborted) setStage('idle');
+    }
+  }
+
+  async function start() {
+    if (!file) { setError('no-file'); choose.current?.focus(); return; }
+    if (busy || error === 'too-long') return;
+    if (!Number.isFinite(strength) || strength < 1 || strength > 5) {
+      setStrengthError(true);
+      return;
+    }
+    setStrengthError(false);
+    if (!info || error) {
+      setError(error ?? 'no-audio');
+      return;
+    }
+    const c = newJob();
+    reportNext('retry');
+    const started = performance.now();
+    const finishReport = (outcome: string, reason?: string) => {
+      const extension = file.name.split('.').pop()?.toLowerCase();
+      pendingReport.current = {outcome, ...(reason ? {reason} : {}), lane:'device', ms:Math.round(performance.now()-started), dur_s:Math.round(duration), fmt:['mp4','mov','webm','m4v'].includes(extension || '') ? extension! : 'other'};
+    };
+    const stopped = () => finishReport('stopped');
+    c.signal.addEventListener('abort', stopped, {once:true});
+    resume.current = { time: Math.min(position, duration), play: false };
+    setOut('');
+    setError(null);
+    setPlayError(false);
+    setStage('process');
+    setPlaying(false);
+    setProgress(0);
+    setEta(0);
+    try {
+      const result = await processClip(file, strength, plan, (done, total, next) => {
+        if (c.signal.aborted) return;
+        const ratio = total > 0 ? done / total : 0;
+        setProgress(ratio);
+        setStage(next);
+        const elapsed = (performance.now() - started) / 1000;
+        setEta(elapsed >= 2 && ratio > 0.04 && ratio < 1 ? Math.ceil((elapsed * (1 - ratio)) / ratio) : 0);
+      }, c.signal, preview ? FREE_SECONDS : undefined);
+      if (c.signal.aborted) return;
+      setMode('cleaned');
+      setClipped(result.clipped);
+      setOut(URL.createObjectURL(result.blob));
+      finishReport('ok');
+      navigator.sendBeacon('/api/_site/events', new Blob([JSON.stringify({ name: 'result', path: '/', props: { path: '/', outcome: 'ok' } })], {type:'application/json'}));
+    } catch (e) {
+      if (c.signal.aborted || (e instanceof DOMException && e.name === 'AbortError')) return;
+      setError(codeOf(e));
+      finishReport('error',codeOf(e));
+    } finally {
+      c.signal.removeEventListener('abort', stopped);
+      if (!c.signal.aborted) setStage('idle');
+    }
+  }
+
+  async function hearAgain() {
+    reportNext('adjust');
+    if (!file) return;
+    if (!Number.isFinite(strength) || strength < 1 || strength > 5) {
+      setStrengthError(true);
+      return;
+    }
+    const c = newJob();
+    setStage('process');
+    setError(null);
+    try {
+      const heard = await previewClean(file, strength, position, 8, c.signal);
+      if (c.signal.aborted) return;
+      setClipped(heard.clipped || clipped);
+      setMode('cleaned');
+      setOut(heard.url);
+    } catch (e) {
+      if (!c.signal.aborted && !(e instanceof DOMException && e.name === 'AbortError')) setError(codeOf(e));
+    } finally {
+      if (!c.signal.aborted) setStage('idle');
+    }
+  }
+
+  function switchMode(next: 'original' | 'cleaned') {
+    const v = player.current;
+    if (next === mode || !v) return;
+    resume.current = { time: Math.min(v.currentTime, duration), play: !v.paused };
+    setPlayError(false);
+    setMode(next);
+  }
+
+  function play(v: HTMLVideoElement) {
+    if (duration > 0 && v.currentTime >= duration - 0.04) v.currentTime = 0;
+    void v.play().catch((e: DOMException) => { if (e.name !== 'AbortError') setPlayError(true); });
+  }
+
+  const state = busy ? 'working' : error || strengthError ? 'error' : out ? 'success' : 'idle';
+  const label = busy
+    ? (stage === 'read' ? u.reading : stage === 'mux' ? u.packing : u.working)
+    : canStart ? (error ? u.retry : u.removeWind) : u.chooseFirst;
+  const strengthWord = u.strengthValues.split("|")[Math.min(Math.max(Math.round(strength) - 1, 0), 4)] ?? "";
+
+  return (
+    <div className="bench capability-actions" id="wind-tool" data-tool="wind-clip-cleaner" data-capability="wind-clip-cleaner" data-operation="clean" data-state={state}>
+      <div className="benchcol">
+        <div
+          className={'drop' + (file ? ' filled' : '') + (over ? ' over' : '')}
+          onDragOver={(e) => { e.preventDefault(); setOver(true); }}
+          onDragLeave={() => setOver(false)}
+          onDrop={(e) => { e.preventDefault(); setOver(false); const f = e.dataTransfer.files[0]; if (f) void take(f); }}
+        >
+          <svg className="drop-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v11m0-11-4 4m4-4 4 4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            <rect x="4" y="14" width="16" height="7" rx="2" fill="none" stroke="currentColor" strokeWidth="1.8" />
+          </svg>
+          <button type="button" className="choose" ref={choose} onClick={() => { if (picker.current) picker.current.value = ''; picker.current?.click(); }}>{file ? u.changeVideo : u.chooseVideo}</button>
+          <input
+            ref={picker}
+            type="file"
+            data-tool-input="source"
+            accept="video/*,.mov,.mp4,.m4v"
+            aria-label={u.chooseVideo}
+            onChange={(e) => { const next = e.target.files?.[0]; if (next) void take(next); }}
+          />
+          {file
+            ? <div className="file-facts"><strong className="file-name">{file.name}</strong>{info ? <span className="file-meta">{fileFacts(file, info.duration)}</span> : null}</div>
+            : <p className="formats">{u.formats}</p>}
+        </div>
+        {error ? <p className="error" role="alert" data-error-kind={error} data-tool-output>{note}</p> : null}
+        {strengthError ? <p className="error" role="alert" data-tool-output>{u.strengthInvalid}</p> : null}
+        <label className="strength">
+          <span className="strength-name">{u.strength}</span>
+          <span className="strength-steppers">
+            <button type="button" aria-label={`-1 ${u.strength}`} className="step" onClick={() => { setStrength((v) => Math.max(1, Math.min(5, Math.round(v) - 1))); setOut(''); }}>−</button>
+            <input
+              type="number"
+              data-tool-input="strength"
+              min={1}
+              max={5}
+              step={1}
+              value={Number.isFinite(strength) ? strength : ''}
+              onChange={(e) => { const v = Number(e.target.value); setStrength(Number.isNaN(v) ? v : v); player.current?.pause(); setOut(''); setStrengthError(Number.isFinite(v) && (v < 1 || v > 5)); }}
+            />
+            <button type="button" aria-label={`+1 ${u.strength}`} className="step" onClick={() => { setStrength((v) => Math.max(1, Math.min(5, Math.round(v) + 1))); setOut(''); }}>+</button>
+          </span>
+          <output className="strength-word">{Number.isFinite(strength) && strength >= 1 && strength <= 5 ? `${Math.round(strength)} — ${strengthWord}` : strengthWord}</output>
+        </label>
+        <div className="action-row">
+          <button
+            type="button"
+            className={ready ? 'btn-primary' : 'btn-primary notready'}
+            data-tool-primary
+            data-jtbd-action="clean"
+            aria-disabled={!canStart}
+            onClick={() => void start()}
+          >{label}</button>
+          {busy ? <button type="button" className="text-btn" onClick={cancel}>{u.cancel}</button> : null}
+        </div>
+        <p className="privacy">{u.freeExportNote}</p>
+        {preview ? <p className="small note-pro">{u.longClipNotice}</p> : null}
+        {busy ? (
+          <div className="progress-block">
+            <p role="status">{stage === 'read' ? u.reading : stage === 'mux' ? u.packing : u.cleaning}{eta > 0 ? ` — ${eta} ${u.secondsLeft}` : ''}</p>
+            <div className="bar" role="progressbar" aria-label={u.working} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)}>
+              <div className="bar-fill" style={{ width: `${Math.round(progress * 100)}%` }} />
+            </div>
+            <ol className="steps">
+              {([['read', u.reading], ['process', u.cleaning], ['mux', u.packing]] as const).map(([key, text], i) => (
+                <li key={key} data-state={stage === key ? 'now' : i < ['read', 'process', 'mux'].indexOf(stage) ? 'done' : 'wait'}>{text}</li>
+              ))}
+            </ol>
+          </div>
+        ) : null}
+      </div>
+      <div className="monitor" data-working={busy || undefined}>
+        <div className="lane" data-lane="original">
+          <span className="lane-tag">{u.monitorTagOriginal}</span>
+          <svg className="lane-wave" viewBox="0 0 320 56" preserveAspectRatio="none" aria-hidden="true">
+            <rect className="bar-a" x="6" y="26" width="6" height="20" rx="3" />
+            <rect className="bar-b" x="24" y="16" width="6" height="32" rx="3" />
+            <rect className="bar-a" x="42" y="22" width="6" height="26" rx="3" />
+            <rect className="bar-b" x="60" y="10" width="6" height="38" rx="3" />
+            <rect className="bar-a" x="78" y="18" width="6" height="30" rx="3" />
+            <rect className="bar-b" x="96" y="24" width="6" height="24" rx="3" />
+            <rect className="bar-a" x="114" y="12" width="6" height="36" rx="3" />
+            <rect className="bar-b" x="132" y="20" width="6" height="28" rx="3" />
+            <rect className="bar-a" x="150" y="16" width="6" height="32" rx="3" />
+            <rect className="bar-b" x="168" y="26" width="6" height="22" rx="3" />
+            <rect className="bar-a" x="186" y="14" width="6" height="34" rx="3" />
+            <rect className="bar-b" x="204" y="22" width="6" height="26" rx="3" />
+            <rect className="bar-a" x="222" y="18" width="6" height="30" rx="3" />
+            <rect className="bar-b" x="240" y="12" width="6" height="36" rx="3" />
+            <rect className="bar-a" x="258" y="24" width="6" height="24" rx="3" />
+            <rect className="bar-b" x="276" y="18" width="6" height="30" rx="3" />
+            <rect className="bar-a" x="294" y="22" width="6" height="26" rx="3" />
+            <line className="playhead" x1={12 + (duration > 0 ? position / duration : 0) * 296} y1="2" x2={12 + (duration > 0 ? position / duration : 0) * 296} y2="54" />
+          </svg>
+        </div>
+        <div className="lane" data-lane="cleaned" data-muted={mode === 'cleaned' && playing ? undefined : 'true'}>
+          <span className="lane-tag">{u.monitorTagCleaned}</span>
+          <svg className="lane-wave" viewBox="0 0 320 56" preserveAspectRatio="none" aria-hidden="true">
+            <rect className="bar-a" x="6" y="30" width="6" height="16" rx="3" />
+            <rect className="bar-b" x="24" y="22" width="6" height="26" rx="3" />
+            <rect className="bar-a" x="42" y="26" width="6" height="22" rx="3" />
+            <rect className="bar-b" x="60" y="16" width="6" height="32" rx="3" />
+            <rect className="bar-a" x="78" y="24" width="6" height="24" rx="3" />
+            <rect className="bar-b" x="96" y="28" width="6" height="20" rx="3" />
+            <rect className="bar-a" x="114" y="18" width="6" height="30" rx="3" />
+            <rect className="bar-b" x="132" y="24" width="6" height="24" rx="3" />
+            <rect className="bar-a" x="150" y="22" width="6" height="26" rx="3" />
+            <rect className="bar-b" x="168" y="30" width="6" height="18" rx="3" />
+            <rect className="bar-a" x="186" y="20" width="6" height="28" rx="3" />
+            <rect className="bar-b" x="204" y="26" width="6" height="22" rx="3" />
+            <rect className="bar-a" x="222" y="24" width="6" height="24" rx="3" />
+            <rect className="bar-b" x="240" y="18" width="6" height="30" rx="3" />
+            <rect className="bar-a" x="258" y="28" width="6" height="20" rx="3" />
+            <rect className="bar-b" x="276" y="24" width="6" height="24" rx="3" />
+            <rect className="bar-a" x="294" y="26" width="6" height="22" rx="3" />
+            <line className="playhead" x1={12 + (duration > 0 ? position / duration : 0) * 296} y1="2" x2={12 + (duration > 0 ? position / duration : 0) * 296} y2="54" />
+          </svg>
+        </div>
+        {busy ? <p className="monitor-hint" role="status">{u.working}</p> : null}
+        {out ? (
+          <div className="result" data-tool-output data-state="success">
+            <video
+              key={mode}
+              preload="auto"
+              ref={player}
+              playsInline
+              src={mode === 'cleaned' ? out : src}
+              onLoadedMetadata={(e) => {
+                const v = e.currentTarget;
+                const r = resume.current;
+                resume.current = null;
+                if (r) {
+                  const target = Math.min(r.time, duration || v.duration);
+                  if (Math.abs(v.currentTime - target) > 0.04) v.currentTime = target;
+                  if (r.play) play(v);
+                }
+              }}
+              onTimeUpdate={(e) => {
+                const v = e.currentTarget;
+                if (preview && v.currentTime > duration) { v.pause(); v.currentTime = duration; }
+                setPosition(Math.min(duration || v.duration, v.currentTime));
+              }}
+              onPlay={() => { reportNext('play'); setPlaying(true); }}
+              onPause={() => setPlaying(false)}
+              onEnded={() => setPlaying(false)}
+            />
+            <div className="playrow">
+              <button type="button" className="play" aria-label={playing ? u.pause : u.play} aria-pressed={playing} onClick={() => { const v = player.current; if (!v) return; if (v.paused) play(v); else v.pause(); }}>
+                {playing
+                  ? <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
+                  : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>}
+              </button>
+              <div className="hear" role="radiogroup" aria-label={u.compare}>
+                {(['original', 'cleaned'] as const).map((m) => (
+                  <button key={m} type="button" role="radio" aria-checked={mode === m} data-mode={m} className={'hear-btn' + (mode === m ? ' on' : '')} onClick={() => switchMode(m)}>
+                    {m === 'original' ? u.monitorTagOriginal : u.monitorTagCleaned}
+                  </button>
+                ))}
+              </div>
+              <label className="seek">
+                <span className="visually-hidden">{u.positionLabel}</span>
+                <input
+                  type="range"
+                  aria-label={u.positionLabel}
+                  min={0}
+                  max={Math.max(duration, 0.1)}
+                  step="0.1"
+                  value={Math.min(position, duration || 0)}
+                  onChange={(e) => { const v = player.current; if (v) v.currentTime = Number(e.target.value); setPosition(Number(e.target.value)); }}
+                />
+                <output className="clock">{clock(position)}</output>
+              </label>
+            </div>
+            <p className="done" role="status">{preview ? u.previewReady : u.doneNote}</p>
+            <div className="result-actions">
+              <a className="btn-primary export" data-tool-primary href={out} download={file ? file.name.replace(/\.[^.]+$/, '') + '-clean.mp4' : 'clean.mp4'} onClick={() => reportNext('export')}>{u.exportVideo}</a>
+              <button type="button" className="text-btn" onClick={() => void hearAgain()}>{u.hearAgain}</button>
+            </div>
+            <p className="small">{u.windMayRemain}</p>
+          </div>
+        ) : null}
+        {clipped && !busy ? <p className="warn">{u.clippingWarn}</p> : null}
+        {playError ? <p className="error" role="alert">{u.retryFailed}</p> : null}
+      </div>
+    </div>
+  );
+}

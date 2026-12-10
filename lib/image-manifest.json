@@ -1,1 +1,80 @@
-{}
+{
+  "/images/about-listening-check.png": {
+    "width": 1184,
+    "height": 864,
+    "variants": [
+      {
+        "src": "/images/derived/about-listening-check.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/about-listening-check.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/about-listening-check.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/about-listening-check.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/camera-in-the-wind.png": {
+    "width": 1184,
+    "height": 864,
+    "variants": [
+      {
+        "src": "/images/derived/camera-in-the-wind.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/camera-in-the-wind.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/camera-in-the-wind.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/camera-in-the-wind.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/line-under-wind.png": {
+    "width": 1248,
+    "height": 832,
+    "variants": [
+      {
+        "src": "/images/derived/line-under-wind.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/line-under-wind.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/line-under-wind.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/line-under-wind.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  }
+}

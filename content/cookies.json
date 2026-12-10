@@ -1,42 +1,25 @@
 {
-  "title": "Cookie Notice",
-  "description": "Remove Wind Noise From Video uses no advertising or tracking cookies. Read what is stored in your browser and why.",
-  "h1": "Cookie Notice",
-  "heroText": "This site runs its tool without cookies: no advertising networks, no analytics trackers, no cross-site following.",
+  "title": "Cookie Policy — Remove Wind Noise From Video",
+  "description": "Cookie Policy for Remove Wind Noise From Video: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Remove Wind Noise From Video. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-is-stored",
-      "title": "What is stored in your browser",
-      "body": "Only what the tool itself needs to work on your device, such as remembering your cleaning strength between visits. This stays in your browser's own storage on your machine and is never sent to us."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "payments",
-      "title": "Payments",
-      "body": "If you subscribe to a paid plan, the payment provider may set its own cookies during checkout to process the payment securely. We do not control those cookies; their handling is described by the provider at checkout."
-    },
-    {
-      "id": "questions",
-      "title": "Questions",
-      "body": "If something stored in your browser looks wrong, clearing site data in your browser settings removes it. Anything else goes through the [contact page](/contact/)."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Remove Wind Noise From Video",
-        "item": "https://windnoiseclip.com/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Cookie Notice",
-        "item": "https://windnoiseclip.com/cookies/"
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-10"
   }
 }

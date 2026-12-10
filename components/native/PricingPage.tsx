@@ -1,0 +1,120 @@
+import { SiteHeader, SiteFooter } from "../site/SiteChrome";
+import { renderRich } from "../../lib/rich-text";
+import { siteConfig } from "../../lib/site-config";
+import content from "../../content/pricing.json";
+
+/** Render the comparison table from approved copy, labelled rows that
+    restack on a phone. */
+function PlanTable({ table }: { table: { caption: string; columns: string[]; rows: { cells: string[] }[]; lastCheckedAt?: string } }) {
+  return (
+    <figure className="cmp-figure">
+      <div className="cmp-scroll" role="region" aria-label={table.caption} tabIndex={0}>
+        <table className="cmp-table">
+          <caption>{table.caption}</caption>
+          <thead>
+            <tr>
+              <th scope="col">Limits</th>
+              {table.columns.map((c) => (
+                <th scope="col" key={c}>{c}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {table.rows.map((r, i) => (
+              <tr key={i}>
+                {r.cells.map((cell, j) =>
+                  j === 0 ? <th scope="row" key={j}>{cell}</th> : <td key={j}>{cell}</td>
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {table.lastCheckedAt ? (
+        <figcaption className="small">
+          Limits checked <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time>
+        </figcaption>
+      ) : null}
+    </figure>
+  );
+}
+
+export function PricingPage() {
+  const c = content as typeof content & { h1?: string; heroText?: string; ctas?: { label: string; href: string; primary?: boolean }[]; faq?: { question: string; answer: string }[] };
+  return (
+    <>
+      <SiteHeader config={siteConfig} />
+      <main id="main">
+        <section className="page-hero">
+          <div className="wrap">
+            <h1>{c.h1 ?? c.title}</h1>
+            <p className="lede">{c.heroText}</p>
+            <div className="hero-ctas">
+              {(c.ctas ?? []).map((cta) => (
+                <a key={cta.href + cta.label} className="btn-primary" href={cta.href}>{cta.label}</a>
+              ))}
+            </div>
+          </div>
+        </section>
+        {content.sections.map((s) => {
+          if (s.id === "plans" && "items" in s) {
+            return (
+              <section className="page-section" key={s.id} aria-labelledby={`${s.id}-title`}>
+                <div className="wrap">
+                  <div className="section-head">
+                    <h2 id={`${s.id}-title`}>{s.title}</h2>
+                    <p>{s.body}</p>
+                  </div>
+                  <div className="plan-grid">
+                    {s.items!.map((item) => (
+                      <article className="plan-card" key={item.title}>
+                        <h3>{item.title}</h3>
+                        <p>{renderRich(item.body)}</p>
+                      </article>
+                    ))}
+                  </div>
+                  <p className="small">{renderRich("Plans are not open for purchase right now. The free tool needs no account and does the whole job; see the [home page](/).")}</p>
+                </div>
+              </section>
+            );
+          }
+          if (s.id === "comparison" && "table" in s) {
+            return (
+              <section className="page-section" key={s.id} aria-labelledby={`${s.id}-title`}>
+                <div className="wrap">
+                  <div className="section-head">
+                    <h2 id={`${s.id}-title`}>{s.title}</h2>
+                    <p>{s.body}</p>
+                  </div>
+                  <PlanTable table={s.table as never} />
+                </div>
+              </section>
+            );
+          }
+          if (s.id === "faq") {
+            return (
+              <section className="page-section" key={s.id} aria-labelledby={`${s.id}-title`}>
+                <div className="wrap">
+                  <div className="section-head">
+                    <h2 id={`${s.id}-title`}>{s.title}</h2>
+                    <p>{renderRich(s.body)}</p>
+                  </div>
+                  <div className="faq-list">
+                    {(c.faq ?? []).map((f) => (
+                      <details key={f.question}>
+                        <summary>{f.question}</summary>
+                        <p>{renderRich(f.answer)}</p>
+                      </details>
+                    ))}
+                  </div>
+                </div>
+              </section>
+            );
+          }
+          return null;
+        })}
+      </main>
+      <SiteFooter config={siteConfig} />
+    </>
+  );
+}

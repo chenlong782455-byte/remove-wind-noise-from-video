@@ -2,7 +2,7 @@
   "title": "Pricing – Remove Wind Noise From Video",
   "description": "Free local cleanup with 3-minute files and 30 export minutes a month, or from $7 a month for 10-minute files, 300 export minutes and a batch queue.",
   "h1": "Pricing: free cleanup, paid headroom",
-  "heroText": "These plans are for editors and small teams who rescue outdoor interview footage. The free tier does the whole job in your browser with no account; the paid plans exist for longer files, more monthly export minutes and a batch queue. Every export is watermark-free WebM on every plan.",
+  "heroText": "These plans are for editors and small teams who rescue outdoor interview footage. The free tier does the whole job in your browser with no account; the paid plans exist for longer files, more monthly export minutes and a batch queue. Every export is watermark-free MP4 on every plan.",
   "ctas": [
     {
       "label": "Start free",
@@ -54,7 +54,8 @@
             "cells": [
               "Single file up to",
               "3 min",
-              "10 min"
+              "10 min",
+              "60 min"
             ],
             "status": "working",
             "observedAt": "2026-12-03"
@@ -63,7 +64,8 @@
             "cells": [
               "File size up to",
               "100 MB",
-              "500 MB"
+              "500 MB",
+              "2 GB"
             ],
             "status": "working",
             "observedAt": "2026-12-03"
@@ -72,7 +74,8 @@
             "cells": [
               "Export minutes per month",
               "30",
-              "300"
+              "300",
+              "1,200"
             ],
             "status": "working",
             "observedAt": "2026-12-03"
@@ -81,7 +84,8 @@
             "cells": [
               "Batch queue",
               "1 file",
-              "5 files"
+              "5 files",
+              "30 files"
             ],
             "status": "working",
             "observedAt": "2026-12-03"
@@ -90,6 +94,7 @@
             "cells": [
               "Sign-in",
               "Not required",
+              "Required",
               "Required"
             ],
             "status": "working",
