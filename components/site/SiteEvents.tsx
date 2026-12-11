@@ -38,9 +38,13 @@ export function SiteEvents() {
       if (state === "working" && !running) {
         running = true;
         send("task_start", { tool: name });
+        // The selling funnel's "used the tool" step, under its own name.
+        send("tool_start", { tool: name });
       } else if (running && (state === "success" || state === "error")) {
         running = false;
         send("task_complete", { tool: name, outcome: state === "success" ? "ok" : "error" });
+        // The funnel's "got a result" step: only a finished clean counts.
+        if (state === "success") send("result", { tool: name, outcome: "ok" });
         if (state === "error") {
           const reason =
             el?.querySelector<HTMLElement>("[data-error-kind]")?.getAttribute("data-error-kind") ?? "unknown";

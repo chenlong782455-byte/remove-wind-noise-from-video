@@ -48,7 +48,7 @@ const primary = {
   // tool: privacy line
   privacyLine: "Processing happens on this device — the file never uploads.",
   // tool: checkout trust line (refund terms mirror the refund & cancellation policy)
-  trustCheckout: "Stripe checkout, cancel anytime — see the ",
+  trustCheckout: "Get Pro — $1 for your first month, then $7/month, new customers only. Cancel anytime — see the ",
   trustRefundLink: "refund policy",
   trustPrivacyLead: " and the ",
   trustPrivacyLink: "privacy notice",
@@ -89,7 +89,7 @@ const primary = {
   tooLarge: "This file is over {size}. Trim it or pick a smaller file.",
   retryFailed: "The cleanup did not finish. Your file was not changed — try again.",
   // tool: paywall lines
-  longClipNotice: "Pro cleans files up to 10 minutes and 500 MB, with no 3-minute cut.",
+  longClipNotice: "Get Pro — $1 for your first month, then $7/month. Pro cleans files up to 10 minutes and 500 MB, with no 3-minute cut; the free plan keeps the first 3 minutes and 100 MB.",
   notNow: "Not now",
   // contact form
   contactSend: "Send the message",
