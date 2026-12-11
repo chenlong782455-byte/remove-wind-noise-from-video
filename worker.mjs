@@ -291,11 +291,11 @@ async function storeEvent(request, env) {
   if (request.headers.get('origin') && request.headers.get('origin') !== new URL(request.url).origin) return json({error:'invalid_origin'},403);
   const event = await request.json().catch(() => null);
   const path = typeof event?.path === 'string' ? (event.path.endsWith('/') ? event.path : event.path + '/') : '';
-  if (!event || !['page_view','visit','tool_job','tool_start','task_start','task_complete','task_error','download','export','result'].includes(event.name) || !['/','/pricing/','/about/','/privacy/','/terms/','/cookies/','/refund/','/contact/'].includes(path)) return json({error:'invalid_event'},400);
+  if (!event || !['page_view','visit','tool_job','tool_start','used_tool','task_start','task_complete','task_error','download','export','result','result_ready','paywall_shown','cta_click'].includes(event.name) || !['/','/pricing/','/about/','/privacy/','/terms/','/cookies/','/refund/','/contact/'].includes(path)) return json({error:'invalid_event'},400);
   event.path = path;
   const props = {};
   for (const k of ['entrance', 'retry']) if (typeof event.props?.[k] === 'boolean') props[k] = event.props[k];
-  for (const k of ['tool', 'outcome', 'reason', 'format']) {
+  for (const k of ['tool', 'outcome', 'reason', 'format', 'moment', 'offer_id', 'ref']) {
     const v = event.props?.[k];
     if (typeof v === 'string' && v.length > 0 && v.length <= 40) props[k] = v;
   }
@@ -314,12 +314,13 @@ async function storeEvent(request, env) {
 }
 
 // Real last-7-days results count, read from this site's own D1 event log.
-// Counts one entry per clip the tool actually finished cleaning (event name "result").
+// Counts one entry per clip the tool actually finished cleaning
+// ("result_ready" from the current page, "result" from earlier versions).
 async function resultsStats(env) {
   if (!env.DB) return json({ error: "unavailable" }, 503);
   try {
     const since = new Date(Date.now() - 7 * 86400000).toISOString();
-    const row = await env.DB.prepare("SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'result' AND occurred_at >= ?").bind(since).first();
+    const row = await env.DB.prepare("SELECT COUNT(*) AS n FROM shipsite_events WHERE name IN ('result','result_ready') AND occurred_at >= ?").bind(since).first();
     return json({ results7d: row ? (row.n || 0) : 0 });
   } catch {
     return json({ error: "unavailable" }, 503);

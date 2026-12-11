@@ -122,7 +122,7 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
       setClipped(facts.clipped);
       if (startedFor.current !== next) {
         startedFor.current = next;
-        navigator.sendBeacon('/api/_site/events', new Blob([JSON.stringify({ name: 'tool_start', path: '/', props: { path: '/' } })], {type:'application/json'}));
+        navigator.sendBeacon('/api/_site/events', new Blob([JSON.stringify({ name: 'used_tool', path: '/', props: { path: '/' } })], {type:'application/json'}));
       }
     } catch (e) {
       if (!c.signal.aborted) setError(codeOf(e));
@@ -174,7 +174,7 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
       setClipped(result.clipped);
       setOut(URL.createObjectURL(result.blob));
       finishReport('ok');
-      navigator.sendBeacon('/api/_site/events', new Blob([JSON.stringify({ name: 'result', path: '/', props: { path: '/', outcome: 'ok' } })], {type:'application/json'}));
+      navigator.sendBeacon('/api/_site/events', new Blob([JSON.stringify({ name: 'result_ready', path: '/', props: { path: '/', outcome: 'ok' } })], {type:'application/json'}));
     } catch (e) {
       if (c.signal.aborted || (e instanceof DOMException && e.name === 'AbortError')) return;
       setError(codeOf(e));
@@ -428,6 +428,23 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
               <a className="btn-primary export" data-tool-primary data-shipsite-export href={out} download={file ? file.name.replace(/\.[^.]+$/, '') + '-clean.mp4' : 'clean.mp4'} onClick={() => reportNext('export')}>{u.exportVideo}</a>
               <button type="button" className="text-btn" onClick={() => void hearAgain()}>{u.hearAgain}</button>
             </div>
+            {preview ? (
+              <aside className="upgrade" aria-labelledby="upgrade-title" data-shipsite-paywall data-shipsite-moment="limit" data-shipsite-offer="pro-intro">
+                <p id="upgrade-title" className="upgrade-title">{u.upgradeTitle}</p>
+                <dl className="upgrade-allowance">
+                  <div>
+                    <dt>{u.upgradeFreeLabel}</dt>
+                    <dd>{u.upgradeFreeValue}</dd>
+                  </div>
+                  <div>
+                    <dt>{u.upgradeProLabel}</dt>
+                    <dd>{u.upgradeProValue}</dd>
+                  </div>
+                </dl>
+                <a className="btn-primary upgrade-btn" href="/pricing/" data-shipsite-cta data-shipsite-moment="limit" data-shipsite-offer="pro-intro">{u.upgradeButton}</a>
+                <p className="small upgrade-terms">{u.upgradeTerms}</p>
+              </aside>
+            ) : null}
             <p className="small">{u.windMayRemain}</p>
           </div>
         ) : null}
@@ -436,7 +453,6 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
       </div>
     </div>
     <div className="tool-notes">
-      {preview ? <p className="small note-pro">{u.longClipNotice}</p> : null}
       <p className="privacy">{u.freeExportNote}</p>
       {preview
         ? <p className="privacy trust">

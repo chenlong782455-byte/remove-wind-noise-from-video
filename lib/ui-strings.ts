@@ -91,6 +91,14 @@ const primary = {
   // tool: paywall lines
   longClipNotice: "Pro cleans files up to 10 minutes and 500 MB, with no 3-minute cut.",
   notNow: "Not now",
+  // tool: upgrade prompt at the free 3-minute limit (data-shipsite-paywall: the funnel kit fires paywall_shown)
+  upgradeTitle: "This video runs past the free 3 minutes.",
+  upgradeFreeLabel: "Free",
+  upgradeFreeValue: "first 3 minutes",
+  upgradeProLabel: "Pro",
+  upgradeProValue: "up to 10 minutes",
+  upgradeButton: "Get Pro — $1 first month, then $7/month",
+  upgradeTerms: "New customers only. Pro also lifts the file-size cap to 500 MB.",
   // contact form
   contactSend: "Send the message",
   contactSending: "Sending…",

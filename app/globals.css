@@ -567,6 +567,47 @@ body {
   font-size: 0.9rem;
 }
 
+/* upgrade prompt at the free 3-minute limit (the limit moment's paywall card) */
+.upgrade {
+  margin: 0;
+  padding: 18px 20px;
+  display: grid;
+  gap: 10px;
+  border-radius: var(--radius-control);
+  background: var(--surface-2);
+}
+.upgrade-title {
+  margin: 0;
+  font-weight: 700;
+}
+.upgrade-allowance {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+.upgrade-allowance > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.upgrade-allowance dt {
+  color: var(--muted);
+}
+.upgrade-allowance dd {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.upgrade .btn-primary {
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+}
+.upgrade-terms {
+  margin: 0;
+  color: var(--muted);
+}
+
 /* ---------- sections below ---------- */
 .page-section {
   max-width: var(--wrap);
