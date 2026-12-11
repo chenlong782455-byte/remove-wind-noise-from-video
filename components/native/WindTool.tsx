@@ -10,6 +10,7 @@ import {
   type PlanId,
   type WindErrorCode,
 } from '../../lib/wind-engine';
+import { sendSiteEvent } from '../../lib/site-events';
 
 type Stage = 'idle' | 'read' | 'process' | 'mux';
 
@@ -90,7 +91,7 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
     if (!pendingReport.current) return;
     const props = { ...pendingReport.current, next };
     pendingReport.current = null;
-    navigator.sendBeacon('/api/_site/events', new Blob([JSON.stringify({ name: 'tool_job', path: '/', props })], {type:'application/json'}));
+    sendSiteEvent('tool_job', props);
   }
   useEffect(() => {
     const leave = () => reportNext('leave');
@@ -122,7 +123,9 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
       setClipped(facts.clipped);
       if (startedFor.current !== next) {
         startedFor.current = next;
-        navigator.sendBeacon('/api/_site/events', new Blob([JSON.stringify({ name: 'tool_start', path: '/', props: { path: '/' } })], {type:'application/json'}));
+        // "picked a file" is task_start's lead-in; the task events themselves
+        // come from SiteEvents, which reads the tool's data-state.
+        sendSiteEvent('tool_pick', { tool: 'wind' });
       }
     } catch (e) {
       if (!c.signal.aborted) setError(codeOf(e));
@@ -174,7 +177,7 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
       setClipped(result.clipped);
       setOut(URL.createObjectURL(result.blob));
       finishReport('ok');
-      navigator.sendBeacon('/api/_site/events', new Blob([JSON.stringify({ name: 'result', path: '/', props: { path: '/', outcome: 'ok' } })], {type:'application/json'}));
+      sendSiteEvent('result', { tool: 'wind', outcome: 'ok' });
     } catch (e) {
       if (c.signal.aborted || (e instanceof DOMException && e.name === 'AbortError')) return;
       setError(codeOf(e));
@@ -436,7 +439,7 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
       </div>
     </div>
     <div className="tool-notes">
-      {preview ? <p className="small note-pro">{u.longClipNotice}</p> : null}
+      {preview ? <p className="small note-pro">{u.longClipNotice} <a href="/pricing/">{u.pricingLink}</a></p> : null}
       <p className="privacy">{u.freeExportNote}</p>
       {preview
         ? <p className="privacy trust">

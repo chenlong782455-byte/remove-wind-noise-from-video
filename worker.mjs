@@ -291,14 +291,16 @@ async function storeEvent(request, env) {
   if (request.headers.get('origin') && request.headers.get('origin') !== new URL(request.url).origin) return json({error:'invalid_origin'},403);
   const event = await request.json().catch(() => null);
   const path = typeof event?.path === 'string' ? (event.path.endsWith('/') ? event.path : event.path + '/') : '';
-  if (!event || !['page_view','visit','tool_job','tool_start','task_start','task_complete','task_error','download','export','result'].includes(event.name) || !['/','/pricing/','/about/','/privacy/','/terms/','/cookies/','/refund/','/contact/'].includes(path)) return json({error:'invalid_event'},400);
+  if (!event || !['page_view','visit','tool_pick','tool_job','tool_start','task_start','task_complete','task_error','download','export','result'].includes(event.name) || !['/','/pricing/','/about/','/privacy/','/terms/','/cookies/','/refund/','/contact/'].includes(path)) return json({error:'invalid_event'},400);
   event.path = path;
+  const sid = typeof event?.sid === 'string' && /^[0-9a-f]{16}$/.test(event.sid) ? event.sid : '';
   const props = {};
   for (const k of ['entrance', 'retry']) if (typeof event.props?.[k] === 'boolean') props[k] = event.props[k];
   for (const k of ['tool', 'outcome', 'reason', 'format']) {
     const v = event.props?.[k];
     if (typeof v === 'string' && v.length > 0 && v.length <= 40) props[k] = v;
   }
+  if (typeof event.attempt_id === 'string' && /^[0-9a-z]{1,24}$/.test(event.attempt_id)) props.attempt = event.attempt_id;
   if (event.name === 'tool_job') {
     const input = event.props || {};
     for (const [key, allowed] of Object.entries({next:['play','download','adjust','retry','another','leave'], outcome:['ok','error','stopped'],lane:['device'],fmt:['mp4','mov','webm','m4v','other']})) {
@@ -309,7 +311,7 @@ async function storeEvent(request, env) {
     if (['no-audio','too-long','unsupported','damaged','failed','retry','no-file','corrupt'].includes(input.reason)) props.reason=input.reason;
   }
   const id = 'evt_' + crypto.randomUUID().replaceAll('-','').slice(-16);
-  await env.DB.batch([env.DB.prepare('DELETE FROM shipsite_events WHERE occurred_at < ?').bind(new Date(Date.now()-90*86400000).toISOString()),env.DB.prepare('INSERT INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES(?,?,?,?,?,?)').bind(id,event.name,event.path,JSON.stringify(props),new Date().toISOString(),'')]);
+  await env.DB.batch([env.DB.prepare('DELETE FROM shipsite_events WHERE occurred_at < ?').bind(new Date(Date.now()-90*86400000).toISOString()),env.DB.prepare('INSERT INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES(?,?,?,?,?,?)').bind(id,event.name,event.path,JSON.stringify(props),new Date().toISOString(),sid)]);
   return json({ok:true});
 }
 

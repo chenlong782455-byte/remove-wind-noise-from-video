@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig, Route } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
+import { sendSiteEvent } from "../../lib/site-events";
 import { SiteEvents } from "./SiteEvents";
 
 /** The site's chrome: one dark bar with the brand mark, its nav links grouped
@@ -18,7 +19,7 @@ export function SiteHeader({ config, route, currentPath }: { config: SiteConfig;
   useEffect(() => {
     const navEntry = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
     const entrance = navEntry?.type !== "reload" && (!document.referrer || new URL(document.referrer).origin !== location.origin);
-    navigator.sendBeacon("/api/_site/events", new Blob([JSON.stringify({ name: "page_view", path: here, props: { entrance } })], { type: "application/json" }));
+    sendSiteEvent("page_view", { entrance });
   }, [here]);
   const nav = config.nav;
   return (

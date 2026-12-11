@@ -47,8 +47,9 @@ const primary = {
   keepTabOpen: "Keep this tab open; the file stays on your device.",
   // tool: privacy line
   privacyLine: "Processing happens on this device — the file never uploads.",
-  // tool: checkout trust line (refund terms mirror the refund & cancellation policy)
-  trustCheckout: "Stripe checkout, cancel anytime — see the ",
+  // tool: checkout trust line (the entry offer leads; refund terms mirror the
+  // refund & cancellation policy)
+  trustCheckout: "Pro — $1 for your first month, then $7/month (new customers, offer ends December 31, 2026). Stripe checkout, cancel anytime — see the ",
   trustRefundLink: "refund policy",
   trustPrivacyLead: " and the ",
   trustPrivacyLink: "privacy notice",
@@ -88,8 +89,11 @@ const primary = {
   tooLongPaid: "This file is longer than your plan allows. Trim it or upgrade your plan to clean longer files.",
   tooLarge: "This file is over {size}. Trim it or pick a smaller file.",
   retryFailed: "The cleanup did not finish. Your file was not changed — try again.",
-  // tool: paywall lines
-  longClipNotice: "Pro cleans files up to 10 minutes and 500 MB, with no 3-minute cut.",
+  // tool: offer lines (entry offer leads every paid control; numbers are the
+  // pricing contract's: Free = 3-minute files / 100 MB, Pro = $1 first month,
+  // then $7/mo, files to 10 minutes / 500 MB, 300 export minutes)
+  longClipNotice: "Get Pro — $1 for your first month, then $7/month: files up to 10 minutes and 500 MB, with no 3-minute cut.",
+  pricingLink: "See Pro pricing",
   notNow: "Not now",
   // contact form
   contactSend: "Send the message",
