@@ -146,7 +146,7 @@
             "name": "Pro (monthly)",
             "price": "7.00",
             "priceCurrency": "USD",
-            "description": "Files up to 10 minutes and 500 MB, 300 export minutes per month, batch of 5 files. $1 first month for new customers until 2026-12-31."
+            "description": "Files up to 10 minutes and 500 MB, 300 export minutes per month, batch of 5 files."
           },
           {
             "@type": "Offer",
@@ -177,10 +177,10 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How does the $1 first month work?",
+            "name": "How does the first-month intro offer work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "New customers pay $1 for their first month of Pro, then $7 per month from the second month. The offer ends December 31, 2026, and it applies only to the first month of a new subscription. You can cancel before the second month and pay nothing more."
+              "text": "Exactly as the Pro plan shows above: the intro price covers a new subscription's first month, and the regular monthly rate starts from the second. The offer ends December 31, 2026 and applies only to the first month of a new subscription; cancel before it and you pay nothing more."
             }
           },
           {

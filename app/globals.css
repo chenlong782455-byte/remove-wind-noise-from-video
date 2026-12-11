@@ -780,7 +780,7 @@ body {
 
 /* Inner-page hero (pricing, about, legal): display-scale title, action row */
 .page-hero { padding-top: clamp(24px, 5vw, 56px); }
-.page-hero h1 { margin: 0 0 8px; font-size: clamp(1.7rem, 3.6vw, 2.5rem); line-height: 1.15; }
+.page-hero h1 { margin: 0 0 8px; font-size: var(--text-display); line-height: 1.15; }
 .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
 
 /* Plan cards and the comparison table */
