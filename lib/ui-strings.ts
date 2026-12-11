@@ -69,7 +69,7 @@ const primary = {
   clippingWarn: "The original audio is already clipping (loud parts hit full scale). Cleaning can reduce rumble but cannot repair distortion already in the recording.",
   previewHint: "Files over 3 minutes: the free plan cleans and exports the first 3 minutes so you can hear the result before you decide.",
   download: "Export full video",
-  freeExportNote: "Free: first 3 minutes, watermark-free; paid adds longer files and batch.",
+  freeExportNote: "Free, no account: files up to 3 minutes and 100 MB, 30 export minutes a month, watermark-free, everything stays on your device. Pro raises that to files up to 10 minutes and 500 MB, 300 export minutes a month and a batch of 5.",
   loadExample: "Try a sample clip",
   exampleCta: "Try a sample clip",
   exampleLoading: "Loading sample…",
@@ -89,7 +89,8 @@ const primary = {
   tooLarge: "This file is over {size}. Trim it or pick a smaller file.",
   retryFailed: "The cleanup did not finish. Your file was not changed — try again.",
   // tool: paywall lines
-  longClipNotice: "Pro cleans files up to 10 minutes and 500 MB, with no 3-minute cut.",
+  longClipNotice: "Free cleans only the first 3 minutes (files up to 100 MB). Get Pro — $1 first month, then $7/month, new customers only (offer ends December 31, 2026) — files up to 10 minutes and 500 MB, 300 export minutes a month, no 3-minute cut.",
+  getProCta: "Get Pro — $1 first month, then $7/month",
   notNow: "Not now",
   // contact form
   contactSend: "Send the message",

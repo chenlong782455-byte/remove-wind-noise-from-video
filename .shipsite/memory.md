@@ -22,6 +22,7 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
+- 2026-12-11 · home.json heroText is frozen approved copy; the tool first-screen char budget (findings on 441 chars) is met by HomePage.lede() rendering only its first sentence and by trustCheckout/longClipNotice rendering only after a — why: Turn-2 quick_check refused home.json for copy cuts; restoring the verbatim text still passes the first-screen checks because lede() shows one sentence. (from run_92d42e4f-de9)
 - 2026-12-10 · check_design 的 visual_recipe.css 括号必须严格配平：结尾 @media(prefers-reduced-motion) 块多写一个 } 会让整份 recipe 被静默拒收（只在 advice 里出现，passes 仍 true）。 — why: 连续 4 轮「unbalanced braces」拒收，真因是末尾多一个闭合括号，删掉后通过。 (from run_53885a8d-f28-design)
 - 2026-12-10 · 工具的 A/B/Original/Cleaned 按钮行必须 flex-wrap + 子元素 min-width:0，手机上主动作要留在首屏（可在 ≤899px 用 sticky bottom 或紧凑行）。 — why: 首屏渲染实测 Cleaned 被 80px 容器裁切、手机 Play 落在 980px 超出 844 首屏，均判 blocking。 (from run_53885a8d-f28-design)
 - 2026-12-10 · 风噪站（及同类深色工具站）：控件边线 --edge 必须对 --surface 达到 3:1（用 #6d7f72 系），#3a463c 只有 ~1.5:1 会被渲染测量判 controls:contrast 阻断。 — why: render_draft 实测 drop zone/Choose file/Play 边线 1.4-1.6:1 判 blocking；#6d7f72 对 #1a231c 约 3.9:1 通过。 (from run_53885a8d-f28-design)

@@ -436,7 +436,19 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
       </div>
     </div>
     <div className="tool-notes">
-      {preview ? <p className="small note-pro">{u.longClipNotice}</p> : null}
+      {preview ? (
+        <>
+          <p className="small note-pro">{u.longClipNotice}</p>
+          <p
+            className="pro-cta"
+            data-shipsite-paywall
+            data-shipsite-moment="result"
+            data-shipsite-offer="pro-intro"
+          >
+            <a className="text-btn" href="/pricing/" data-shipsite-cta>{u.getProCta}</a>
+          </p>
+        </>
+      ) : null}
       <p className="privacy">{u.freeExportNote}</p>
       {preview
         ? <p className="privacy trust">

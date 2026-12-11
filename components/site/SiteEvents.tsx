@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { installShipsiteFunnel } from "../../lib/shipsite-funnel";
 
 /** The site's measurement kit: reports the task events a visitor's run
  * produces to the site's own Worker (POST /api/_site/events, D1 table
@@ -52,6 +53,11 @@ export function SiteEvents() {
 
     const observer = new MutationObserver(onState);
     observer.observe(document.body, { attributes: true, subtree: true, attributeFilter: ["data-state"] });
+
+    // The selling funnel's marks ([data-shipsite-paywall], a[data-shipsite-cta])
+    // report paywall_shown and cta_click through this kit (installed once per page;
+    // lib/shipsite-funnel.js guards the double install itself).
+    try { installShipsiteFunnel((name, props) => send(name, props)); } catch { /* the page keeps working */ }
 
     const onClick = (e: MouseEvent) => {
       const target = e.target instanceof Element ? e.target.closest("a[download], [data-shipsite-export]") : null;
