@@ -425,7 +425,7 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
             </div>
             <p className="done" role="status">{preview ? u.previewReady : u.doneNote}</p>
             <div className="result-actions">
-              <a className="btn-primary export" data-tool-primary data-shipsite-export href={out} download={file ? file.name.replace(/\.[^.]+$/, '') + '-clean.mp4' : 'clean.mp4'} onClick={() => reportNext('export')}>{u.exportVideo}</a>
+              <a className="btn-primary export" data-tool-primary data-shipsite-export href={out} download={file ? file.name.replace(/\.[^.]+$/, '') + '-clean.mp4' : 'clean.mp4'} onClick={() => reportNext('download')}>{u.exportVideo}</a>
               <button type="button" className="text-btn" onClick={() => void hearAgain()}>{u.hearAgain}</button>
             </div>
             <p className="small">{u.windMayRemain}</p>

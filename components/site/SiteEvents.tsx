@@ -46,6 +46,10 @@ export function SiteEvents() {
             el?.querySelector<HTMLElement>("[data-error-kind]")?.getAttribute("data-error-kind") ?? "unknown";
           send("task_error", { tool: name, reason });
         }
+      } else if (running && last === "working" && state === "idle") {
+        // The run was stopped without a result (cancel, a new file mid-run):
+        // clear the flag so the visitor's next start is reported too.
+        running = false;
       }
       last = state;
     };
