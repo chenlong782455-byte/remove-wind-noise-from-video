@@ -784,7 +784,7 @@ body {
 .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
 
 /* Plan cards and the comparison table */
-.plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 20px; }
+.plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr)); gap: 16px; margin-top: 20px; }
 .plan-card { border: 1px solid var(--edge); border-radius: var(--radius); background: var(--surface); padding: 16px 18px; }
 .plan-card h3 { margin: 0 0 8px; font-size: 1.2rem; }
 .cmp-figure { margin: 20px 0 0; }
@@ -794,7 +794,7 @@ body {
 .cmp-table th, .cmp-table td { border: 1px solid var(--edge); padding: 10px 12px; text-align: left; vertical-align: top; }
 .cmp-table thead th { background: var(--surface-2); }
 .cmp-table tbody tr:nth-child(even) { background: var(--surface-2); }
-.cmp-table tbody th { font-weight: 600; }
+.cmp-table tbody th { font-weight: 600; white-space: nowrap; }
 
 /* Notes that sit under the tool card */
 .tool-notes { margin-top: 10px; }
