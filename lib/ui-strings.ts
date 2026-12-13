@@ -85,11 +85,11 @@ const primary = {
   noAudio: "This file has no audio track to clean. Pick a video with sound.",
   corrupt: "This file could not be read. It may be damaged or use an unsupported codec — try re-exporting it.",
   tooLongFree: "This file is longer than the free plan's 3-minute limit. Trim it, or export the first 3 minutes by cleaning the preview.",
-  tooLongPaid: "This file is longer than your plan allows. Trim it or upgrade your plan to clean longer files.",
+  tooLongPaid: "This file is longer than your plan allows. Trim it, or get Pro — $1 for your first month, then $7/month — to clean longer files.",
   tooLarge: "This file is over {size}. Trim it or pick a smaller file.",
   retryFailed: "The cleanup did not finish. Your file was not changed — try again.",
   // tool: paywall lines
-  longClipNotice: "Pro cleans files up to 10 minutes and 500 MB, with no 3-minute cut.",
+  longClipNotice: "Get Pro — $1 for your first month, then $7/month — to clean files up to 10 minutes and 500 MB, with no 3-minute cut.",
   notNow: "Not now",
   // contact form
   contactSend: "Send the message",
