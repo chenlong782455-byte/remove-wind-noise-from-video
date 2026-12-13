@@ -227,6 +227,7 @@
         "url": "https://windnoiseclip.com/",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Any (browser-based)",
+      "dateModified": "2026-12-10",
         "description": "Browser-based tool that reduces wind rumble in a locally selected video, plays a loudness-matched before and after, and exports a synchronized watermark-free MP4.",
         "publisher": {
           "@type": "Organization",
