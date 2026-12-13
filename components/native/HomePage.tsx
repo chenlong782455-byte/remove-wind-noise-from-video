@@ -5,8 +5,12 @@ import { uiStringsFor } from "../../lib/ui-strings";
 import { WindTool } from "./WindTool";
 import home from "../../content/home.json";
 
-/** The page's own last-updated date, fixed when the site builds. */
-const UPDATED = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" }).format(new Date());
+/** The page's own last-updated date: the route's recorded lastModified, so the
+ *  visible marker and the JSON-LD dateModified stay one date across builds. */
+const UPDATED_ISO = siteConfig.routes.find((r) => r.path === "/")?.lastModified ?? "";
+const UPDATED = UPDATED_ISO
+  ? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" }).format(new Date(`${UPDATED_ISO}T00:00:00Z`))
+  : "";
 
 function lede(text: string): string {
   const first = text.split(/(?<=\.)\s/)[0];
@@ -84,7 +88,7 @@ export function HomePage() {
           <section className="page-section faq" id="faq">
             <div className="section-head">
               <h2>{u.faqTitle}</h2>
-              <p className="small">Last updated: {UPDATED}</p>
+              <p className="small">Last updated: <time dateTime={UPDATED_ISO}>{UPDATED}</time></p>
             </div>
             <div className="faq-list">
               {faq.map((item) => (
