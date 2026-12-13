@@ -81,6 +81,15 @@ export function ContactPage() {
                 <section key={s.id} id={s.id}>
                   <h2>{s.title}</h2>
                   {richParagraphs(s.body)}
+                  {"items" in s && s.items ? (
+                    <ul className="point-list">
+                      {(s.items as { title: string; body: string }[]).map((item) => (
+                        <li key={item.title}>
+                          <strong>{item.title}</strong> {renderRich(item.body)}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
                 </section>
               ))}
             </div>

@@ -47,6 +47,21 @@
       }
     },
     {
+      "id": "direct-answer",
+      "title": "How to remove wind noise from video: the direct answer",
+      "body": "Short answer: pick the video on your device, set the single strength knob, listen to the loudness-matched before and after in the tool above, and export the cleaned MP4. That is the whole wind noise removal job, and it never needs an upload or an account. It works because wind rumble sits in a low band directly under the speech, so a wind noise remover that targets that band alone can reduce wind noise in a video without touching the voice. One automatic knob plus a preview your ears can judge — no equalizer to learn, no settings to guess. If a gust physically clipped the microphone at recording time, honest wind noise removal stops at less rumble, and the tool tells you so rather than pretending.",
+      "items": [
+        {
+          "title": "What counts as wind noise",
+          "body": "Air moving across a microphone capsule makes low-frequency rumble and distorted bursts that sit directly under speech — which is why removing wind from video footage is its own job, not a general denoiser preset."
+        },
+        {
+          "title": "When the fix works, and when it cannot",
+          "body": "When the words are still audible under the rumble, cleaning recovers them; the loudness-matched preview is where you judge it. When a gust flattened the recording into clipping, nothing restores what was never captured — the tool says so instead of selling false hope."
+        }
+      ]
+    },
+    {
       "id": "listen-and-compare",
       "title": "Before and after you can trust",
       "body": "Most cleanup demos sound better because they play louder. Here the original and cleaned audio play at matched loudness at the same video position, so what you hear is recovered speech clarity, not added volume.",
@@ -69,6 +84,63 @@
       }
     },
     {
+      "id": "common-cases",
+      "title": "The three most common cases: outdoor interview, street interview, vlog",
+      "body": "Almost every clip people bring here is one of three kinds. The right starting strength differs, but the workflow never does: clean, listen loudness-matched, adjust once, export.",
+      "items": [
+        {
+          "title": "Outdoor interviews",
+          "body": "A gust across a lapel or handheld mic buries the speaker mid-sentence. Start at mid strength, listen to the loudness-matched compare, and step down one level if the voice starts to thin — the goal is to remove wind from video while the consonants survive."
+        },
+        {
+          "title": "Street interviews",
+          "body": "Short, sharp gusts as people pass or the mic swings. One step below mid strength is usually enough; the bursts are brief, so over-cleaning costs more than it saves. Reduce the wind, keep the street's energy."
+        },
+        {
+          "title": "Vlogs and walking clips",
+          "body": "Constant airflow into an on-camera mic while you move: a steady low rumble through the whole take. Mid strength handles it when you need to reduce wind noise in video shot on the move; check one loud syllable in the compare before exporting the full video."
+        }
+      ]
+    },
+    {
+      "id": "one-knob",
+      "title": "Why one strength knob is enough",
+      "body": "This tool is honest about what it is: automatic, single-knob cleanup — not an AI model. Wind rumble occupies a known low-frequency band under speech, so the engine's whole job is to reduce that band by the amount the knob sets, then re-align loudness so the before and after tells the truth. Five levels beat forty sliders: fewer settings to guess, and the loudness-matched preview — not a meter — is the judge.",
+      "items": [
+        {
+          "title": "The physics does the work",
+          "body": "Wind energy concentrates below the voice band. A targeted reduction of that band, dialed by one knob, recovers speech without the artefacts a broadband denoise-everything pass leaves behind."
+        },
+        {
+          "title": "Automatic, not artificial",
+          "body": "Search results for an AI wind noise remover usually just want automatic cleanup with no sliders to learn. This tool gives you exactly that, without the AI claim: deterministic processing you can repeat on the same file and get the same result."
+        },
+        {
+          "title": "Limits stay visible",
+          "body": "One knob cannot recreate speech the microphone clipped, and the tool warns when a clip is at that edge instead of hiding it."
+        }
+      ]
+    },
+    {
+      "id": "local-vs-upload",
+      "title": "Cleaning locally vs upload-based wind noise removers",
+      "body": "Upload services process your video on their servers; this wind noise remover does the whole job in your browser. The difference shows the moment you press start — and on the kinds of footage an editor cannot upload anywhere.",
+      "items": [
+        {
+          "title": "Unreleased footage stays yours",
+          "body": "Client cuts, embargoed interviews, personal video: nothing uploads, so no copy of your footage lands on anyone else's server and there is no terms-of-service question about who may process it."
+        },
+        {
+          "title": "No upload, no queue, no round trip",
+          "body": "A large clip never travels, so cleaning starts immediately and finishes as fast as your device allows — not your upload speed. There is no waiting-in-queue page between you and the result."
+        },
+        {
+          "title": "Free means free of accounts too",
+          "body": "The free tier asks for no sign-up and no install, because there is no server side that needs to know who you are."
+        }
+      ]
+    },
+    {
       "id": "formats-and-export",
       "title": "Export a clean MP4, no watermark",
       "body": "The export is the whole point: the full video comes back ready to drop into your edit. Exports are watermark-free MP4 files on every plan, including the free one.",
@@ -85,12 +157,16 @@
     },
     {
       "id": "limits",
-      "title": "Free limits, stated plainly",
-      "body": "The free tier is a real working tier, not a demo: it does the whole job locally with no account. Its limits are the ones below.",
+      "title": "Free and paid limits, stated plainly",
+      "body": "The free tier is a real working tier, not a demo: it does the whole job locally with no account, and using it costs nothing. Paid plans, coming soon, change only the headroom — file length, monthly export minutes, batch size — never the output quality. The current limits are the ones below.",
       "items": [
         {
           "title": "Free",
           "body": "Files up to 100 MB, 30 minutes of export per month, no account, no watermark. For the editor with one outdoor clip to rescue."
+        },
+        {
+          "title": "Paid plans",
+          "body": "Coming soon: the same engine and the same watermark-free MP4 with more headroom — longer files and more export minutes. Plans are not open for purchase right now; the free tier already carries the whole job."
         },
         {
           "title": "When a file is too long",
@@ -123,6 +199,22 @@
     {
       "question": "Is this a general audio denoiser?",
       "answer": "No, and it is not trying to be. It is built for one job: reducing wind rumble in recorded video so speech comes back. It does not target traffic hum, room echo, music bleed or other background problems, and it does not clean live audio."
+    },
+    {
+      "question": "Is this an AI wind noise remover?",
+      "answer": "No, and it does not pretend to be. It is automatic, single-knob wind noise removal: the engine targets the low-frequency band where wind rumble lives and reduces it by the strength you set. Most searches for an AI wind noise remover really want automatic cleanup with no sliders to learn, which is exactly what this tool does — with the honest difference that it is deterministic processing, not a machine-learning model."
+    },
+    {
+      "question": "How do I remove wind noise from a video I already shot?",
+      "answer": "Pick the file on this page — phone .mov, .mp4 or .m4v all work — set the strength knob, listen to the loudness-matched before and after, then export. That is the whole how-to-remove-wind-noise-from-video workflow: four steps, run on your own device, with nothing uploading."
+    },
+    {
+      "question": "Can I remove wind from a video without uploading it?",
+      "answer": "Yes — that is how this tool works by default. Processing happens in your browser, so even embargoed or client footage never leaves your device, and the cleaned file is written back locally."
+    },
+    {
+      "question": "Does wind noise removal work on GoPro, drone or dashcam footage?",
+      "answer": "Yes, as long as the file carries a normal audio track (.mp4, .mov, .m4v, .webm all play). The wind band is the same whatever recorded it; start at mid strength and judge the loudness-matched compare before exporting."
     }
   ],
   "schema": {
@@ -198,6 +290,38 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "No, and it is not trying to be. It is built for one job: reducing wind rumble in recorded video so speech comes back. It does not target traffic hum, room echo, music bleed or other background problems, and it does not clean live audio."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this an AI wind noise remover?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No, and it does not pretend to be. It is automatic, single-knob wind noise removal: the engine targets the low-frequency band where wind rumble lives and reduces it by the strength you set. Most searches for an AI wind noise remover really want automatic cleanup with no sliders to learn, which is exactly what this tool does — with the honest difference that it is deterministic processing, not a machine-learning model."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I remove wind noise from a video I already shot?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pick the file on this page — phone .mov, .mp4 or .m4v all work — set the strength knob, listen to the loudness-matched before and after, then export. That is the whole how-to-remove-wind-noise-from-video workflow: four steps, run on your own device, with nothing uploading."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I remove wind from a video without uploading it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes — that is how this tool works by default. Processing happens in your browser, so even embargoed or client footage never leaves your device, and the cleaned file is written back locally."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does wind noise removal work on GoPro, drone or dashcam footage?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, as long as the file carries a normal audio track (.mp4, .mov, .m4v, .webm all play). The wind band is the same whatever recorded it; start at mid strength and judge the loudness-matched compare before exporting."
             }
           }
         ]

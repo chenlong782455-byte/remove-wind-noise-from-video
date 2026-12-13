@@ -5,6 +5,9 @@ import { uiStringsFor } from "../../lib/ui-strings";
 import { WindTool } from "./WindTool";
 import home from "../../content/home.json";
 
+/** The page's own last-updated date, fixed when the site builds. */
+const UPDATED = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" }).format(new Date());
+
 function lede(text: string): string {
   const first = text.split(/(?<=\.)\s/)[0];
   return first.length > 24 ? first : text;
@@ -81,6 +84,7 @@ export function HomePage() {
           <section className="page-section faq" id="faq">
             <div className="section-head">
               <h2>{u.faqTitle}</h2>
+              <p className="small">Last updated: {UPDATED}</p>
             </div>
             <div className="faq-list">
               {faq.map((item) => (

@@ -792,7 +792,7 @@ body {
 .cmp-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
 .cmp-table caption { text-align: left; font-weight: 600; padding-bottom: 8px; }
 .cmp-table th, .cmp-table td { border: 1px solid var(--edge); padding: 10px 12px; text-align: left; vertical-align: top; }
-.cmp-table thead th { background: var(--surface-2); }
+.cmp-table thead th { background: var(--surface-2); white-space: nowrap; }
 .cmp-table tbody tr:nth-child(even) { background: var(--surface-2); }
 .cmp-table tbody th { font-weight: 600; white-space: nowrap; }
 
