@@ -55,6 +55,7 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
   const [clipped, setClipped] = useState(false);
   const resume = useRef<{ time: number; play: boolean } | null>(null);
   const startedFor = useRef<File | null>(null);
+  const usedFor = useRef<File | null>(null);
 
   useEffect(() => () => { job.current?.abort(); }, []);
   useEffect(() => () => { if (src) URL.revokeObjectURL(src); }, [src]);
@@ -123,6 +124,10 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
       if (startedFor.current !== next) {
         startedFor.current = next;
         navigator.sendBeacon('/api/_site/events', new Blob([JSON.stringify({ name: 'tool_start', path: '/', props: { path: '/' } })], {type:'application/json'}));
+      }
+      if (usedFor.current !== next) {
+        usedFor.current = next;
+        navigator.sendBeacon('/api/_site/events', new Blob([JSON.stringify({ name: 'used_tool', path: '/', props: { path: '/' } })], {type:'application/json'}));
       }
     } catch (e) {
       if (!c.signal.aborted) setError(codeOf(e));
