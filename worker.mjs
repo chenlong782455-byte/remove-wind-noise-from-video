@@ -114,11 +114,61 @@ export function domainRedirectFor(requestUrl) {
   return url.toString();
 }
 
+// - A host that is the twin of the configured canonical host (www.windnoiseclip.com,
+//   or the bare apex when the canonical is the www form) must not serve a second
+//   live copy of the site either. Only static public pages move, and only in
+//   production: never an /api route, payment, auth or preview host, never a
+//   request whose query carries an oauth or checkout parameter, and only when the
+//   configured canonical host is a plain https hostname (never workers.dev,
+//   pages.dev or localhost), so an uncertain or conflicting host rule is skipped.
+export function publicHostRedirect(request, env) {
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || !["GET", "HEAD"].includes(request.method)) return null;
+  const url = new URL(request.url);
+  let site;
+  try { site = new URL(env.NEXT_PUBLIC_SITE_URL); } catch { return null; }
+  if (site.protocol !== "https:" || site.port || site.pathname !== "/" || url.port || url.protocol !== "https:" ||
+      !site.hostname.includes(".") || /(?:^|\.)(?:workers\.dev|pages\.dev|localhost)$/.test(site.hostname)) return null;
+  const twin = site.hostname.startsWith("www.") ? site.hostname.slice(4) : "www." + site.hostname;
+  if (url.hostname !== twin || !/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]*$|^\/(?:robots\.txt|sitemap\.xml)$/i.test(url.pathname) ||
+      /\/(?:api|auth|oauth|callback|login|logout|sign-?in|sign-?up|account|billing|checkout|pay|payment|webhook|admin)(?:\/|$)/i.test(url.pathname) ||
+      /(?:^|[?&])(?:code|token|state|session_id)=/i.test(url.search)) return null;
+  url.hostname = site.hostname;
+  return url.href;
+}
+
 // - The asset layer's trailing-slash redirect (/pricing -> /pricing/) is a
 //   307, which says "temporary"; the slash URL is the canonical one for
 //   good, so the redirect says so (308 keeps the method like 307 does).
 export function permanentRedirectStatus(status) {
   return status === 307 ? 308 : status;
+}
+
+// - A public hashed stylesheet that answers 404 on production (a deploy the
+//   browser cached longer than the Worker kept) is restored from the edge cache's
+//   exact copy of the same URL, and every 200 text/css answer is cached there for
+//   the client-side kit's recovery retry to find. The cache availability never
+//   blocks asset delivery, and the copy is kept without blocking the response.
+export async function retainedStyle(request, response, env, ctx) {
+  const url = new URL(request.url);
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || request.method !== "GET" || url.search ||
+      request.headers.has("Authorization") || request.headers.has("Range") ||
+      !/^\/(?:_next\/static\/(?:chunks|css)|__shipsite\/static)\/(?:recipe\.)?[a-z0-9_-]{8,}\.css$/i.test(url.pathname)) return response;
+  try {
+    const cache = globalThis.caches?.default;
+    if (!cache) return response;
+    if (response.status === 404) {
+      const old = await cache.match(url.href);
+      if (old?.status === 200 && old.headers.get("X-Shipsite-Style") === "1" && /^text\/css\b/i.test(old.headers.get("Content-Type"))) return old;
+    }
+    if (ctx?.waitUntil && response.status === 200 && /^text\/css\b/i.test(response.headers.get("Content-Type")) &&
+        !response.headers.has("Set-Cookie") && !/private|no-store/i.test(response.headers.get("Cache-Control"))) {
+      const copy = new Response(response.clone().body, { headers: {
+        "Content-Type": "text/css; charset=utf-8", "Cache-Control": "public, max-age=2592000, immutable", "X-Shipsite-Style": "1",
+      } });
+      ctx.waitUntil(cache.put(url.href, copy).catch(() => {}));
+    }
+  } catch { /* Cache availability never blocks asset delivery. */ }
+  return response;
 }
 
 // - Next's hashed build output (/_next/static/), and the platform files
@@ -132,7 +182,7 @@ export function cacheControlFor(pathname, status) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     // The old production workers.dev host answers nothing itself any more:
@@ -142,10 +192,17 @@ export default {
     const domainUrl = domainRedirectFor(request.url);
     if (domainUrl) return new Response(null, { status: 301, headers: { Location: domainUrl, "Cache-Control": "public, max-age=3600" } });
     const url = new URL(request.url);
+    // Custom routes first: an alias-host redirect never takes an /api/ route.
     if (url.pathname.startsWith("/api/")) return handleApi(request, url, env);
+    // Static public pages only, production only, after the custom routes.
+    const hostUrl = publicHostRedirect(request, env);
+    if (hostUrl) return new Response(null, { status: 301, headers: { Location: hostUrl, "Cache-Control": "public, max-age=3600" } });
     const response = await env.ASSETS.fetch(request);
-    const headers = new Headers(response.headers);
-    const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
+    // The exact cached public hashed stylesheet on a production 404, awaited
+    // before the response headers below are applied.
+    const styleResponse = await retainedStyle(request, response, env, ctx);
+    const headers = new Headers(styleResponse.headers);
+    const cacheControl = cacheControlFor(new URL(request.url).pathname, styleResponse.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
     // The assets layer answers a miss (404) with no Content-Type header at
     // all. Paired with the nosniff header this worker always sets, firefox
@@ -169,7 +226,7 @@ export default {
       const manifest = await loadCspManifest(env, request.url);
       // Unknown paths serve the exported 404 page, so its hashes are the
       // right ones for every 404 response regardless of the requested path.
-      const routeKey = response.status === 404 ? "/404" : cspRouteKey(new URL(request.url).pathname);
+      const routeKey = styleResponse.status === 404 ? "/404" : cspRouteKey(new URL(request.url).pathname);
       const hashes = manifest?.routes?.[routeKey];
       if (Array.isArray(hashes)) {
         const hosts = Array.isArray(manifest.hosts) ? manifest.hosts : [];
@@ -179,8 +236,8 @@ export default {
         console.warn(`csp-route-unmapped:${routeKey} — withholding script-src (fail-open)`);
       }
     }
-    const status = permanentRedirectStatus(response.status);
-    return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
+    const status = permanentRedirectStatus(styleResponse.status);
+    return new Response(styleResponse.body, { status, statusText: status === styleResponse.status ? styleResponse.statusText : "Permanent Redirect", headers });
   },
 };
 
