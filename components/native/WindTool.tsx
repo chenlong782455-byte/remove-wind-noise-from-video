@@ -93,6 +93,11 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
     pendingReport.current = null;
     navigator.sendBeacon('/api/_site/events', new Blob([JSON.stringify({ name: 'tool_job', path: '/', props })], {type:'application/json'}));
   }
+  function track(name: string) {
+    try {
+      navigator.sendBeacon('/api/_site/events', new Blob([JSON.stringify({ name, path: '/', props: { path: '/' } })], { type: 'application/json' }));
+    } catch { /* beacon is best-effort */ }
+  }
   useEffect(() => {
     const leave = () => reportNext('leave');
     window.addEventListener('pagehide', leave);
@@ -430,7 +435,7 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
             </div>
             <p className="done" role="status">{preview ? u.previewReady : u.doneNote}</p>
             <div className="result-actions">
-              <a className="btn-primary export" data-tool-primary data-shipsite-export href={out} download={file ? file.name.replace(/\.[^.]+$/, '') + '-clean.mp4' : 'clean.mp4'} onClick={() => { reportNext('download'); try { navigator.sendBeacon('/api/_site/events', new Blob([JSON.stringify({ name: 'export', path: '/', props: { path: '/' } })], { type: 'application/json' })); } catch { /* beacon is best-effort */ } }}>{u.exportVideo}</a>
+              <a className="btn-primary export" data-tool-primary data-shipsite-export href={out} download={file ? file.name.replace(/\.[^.]+$/, '') + '-clean.mp4' : 'clean.mp4'} onClick={() => { reportNext('download'); track('export'); }}>{u.exportVideo}</a>
               <button type="button" className="text-btn" onClick={() => void hearAgain()}>{u.hearAgain}</button>
             </div>
             <p className="small">{u.windMayRemain}</p>
@@ -441,12 +446,17 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
       </div>
     </div>
     <div className="tool-notes">
-      {preview ? <p className="small note-pro">{u.longClipNotice}</p> : null}
+      {preview ? (
+            <p className="small note-pro">
+              {u.longClipNotice}{' '}
+              <a href="/pricing/" target="_blank" rel="noopener" onClick={() => track('checkout_open')}>{u.trustPricingLink}</a>.
+            </p>
+          ) : null}
       <p className="privacy">{u.freeExportNote}</p>
       {preview
         ? <p className="privacy trust">
             {u.trustCheckout}
-            <a href="/refund/">{u.trustRefundLink}</a>
+            <a href="/pricing/" target="_blank" rel="noopener" onClick={() => track('checkout_open')}>{u.trustPricingLink}</a>
             {u.trustPrivacyLead}
             <a href="/privacy/">{u.trustPrivacyLink}</a>
             {u.trustEnd}

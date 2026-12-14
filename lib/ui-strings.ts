@@ -47,9 +47,11 @@ const primary = {
   keepTabOpen: "Keep this tab open; the file stays on your device.",
   // tool: privacy line
   privacyLine: "Processing happens on this device — the file never uploads.",
-  // tool: checkout trust line (refund terms mirror the refund & cancellation policy)
-  trustCheckout: "Stripe checkout, cancel anytime — see the ",
-  trustRefundLink: "refund policy",
+  // tool: paid ask line (paid plans are not live yet, so the paid ask opens the
+  // pricing page, never a checkout or the refund policy; the refund and cancel
+  // terms sit beside the offer on the pricing page itself)
+  trustCheckout: "Exports happen on this device — nothing uploads. Paid plans, coming soon, add longer files: see ",
+  trustPricingLink: "pricing",
   trustPrivacyLead: " and the ",
   trustPrivacyLink: "privacy notice",
   trustEnd: ".",
