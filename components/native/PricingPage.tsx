@@ -3,6 +3,13 @@ import { renderRich } from "../../lib/rich-text";
 import { siteConfig } from "../../lib/site-config";
 import content from "../../content/pricing.json";
 
+/** The page's own last-updated date: the route's recorded lastModified, so the
+ *  visible marker and the JSON-LD dateModified stay one date across builds. */
+const UPDATED_ISO = siteConfig.routes.find((r) => r.path === "/pricing/")?.lastModified ?? "";
+const UPDATED = UPDATED_ISO
+  ? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" }).format(new Date(`${UPDATED_ISO}T00:00:00Z`))
+  : "";
+
 /** Render the comparison table from approved copy, labelled rows that
     restack on a phone. */
 function PlanTable({ table }: { table: { caption: string; columns: string[]; rows: { cells: string[] }[] } }) {
@@ -88,6 +95,7 @@ export function PricingPage() {
                 <div className="section-head">
                   <h2 id={`${s.id}-title`}>{s.title}</h2>
                   <p>{renderRich(s.body)}</p>
+                  <p className="small">Last updated: <time dateTime={UPDATED_ISO}>{UPDATED}</time></p>
                 </div>
                 <div className="faq-list">
                   {(c.faq ?? []).map((f) => (
