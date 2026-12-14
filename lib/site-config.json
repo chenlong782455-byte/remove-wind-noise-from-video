@@ -78,7 +78,7 @@
       "contentKey": "about",
       "title": "About – Remove Wind Noise From Video",
       "description": "Remove Wind Noise From Video is an independent, owner-run site that cleans wind rumble from video audio entirely in your browser.",
-      "index": false,
+      "index": true,
       "canonical": "/about/",
       "navLabel": "About",
       "role": "about",
@@ -1042,6 +1042,7 @@
       "google_sign_in"
     ]
   },
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-19DY13J02E",
     "clarity": "zpmkjg8ikr",
