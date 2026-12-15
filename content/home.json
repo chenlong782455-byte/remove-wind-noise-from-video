@@ -84,6 +84,7 @@
       }
     },
     {
+      "layout": "rows",
       "id": "common-cases",
       "title": "The three most common cases: outdoor interview, street interview, vlog",
       "body": "Almost every clip people bring here is one of three kinds. The right starting strength differs, but the workflow never does: clean, listen loudness-matched, adjust once, export.",
@@ -112,6 +113,7 @@
       ]
     },
     {
+      "layout": "split",
       "id": "one-knob",
       "title": "Why one strength knob is enough",
       "body": "This tool is honest about what it is: automatic, single-knob cleanup — not an AI model. Wind rumble occupies a known low-frequency band under speech, so the engine's whole job is to reduce that band by the amount the knob sets, then re-align loudness so the before and after tells the truth. Five levels beat forty sliders: fewer settings to guess, and the loudness-matched preview — not a meter — is the judge.",
@@ -132,6 +134,7 @@
       ]
     },
     {
+      "layout": "offset",
       "id": "local-vs-upload",
       "title": "Cleaning locally vs upload-based wind noise removers",
       "body": "Upload services process your video on their servers; this wind noise remover does the whole job in your browser. The difference shows the moment you press start — and on the kinds of footage an editor cannot upload anywhere.",
@@ -176,6 +179,7 @@
       ]
     },
     {
+      "layout": "spec",
       "id": "limits",
       "title": "Free and paid limits, stated plainly",
       "body": "The free tier is a real working tier, not a demo: it does the whole job locally with no account, and using it costs nothing. Paid plans, coming soon, change only the headroom — file length, monthly export minutes, batch size — never the output quality. The current limits are the ones below.",

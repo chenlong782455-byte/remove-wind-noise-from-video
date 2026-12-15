@@ -73,7 +73,7 @@ export function IphoneGuidePage() {
         <section className="closing">
           <div className="wrap">
             <h2>Clean the wind out now</h2>
-            <p>Load your iPhone clip into the free tool and hear the difference before you export. If your footage runs past the free limits, the plans on the <a href="/pricing/">pricing page</a> raise them.</p>
+            <p>Load your iPhone clip into the free tool and hear the difference before you export — a single file up to three minutes and 100 MB is covered by the free tier.</p>
             <a className="btn-primary" href="/">Open the wind cleaner</a>
           </div>
         </section>
