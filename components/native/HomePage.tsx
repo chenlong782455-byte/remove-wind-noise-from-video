@@ -83,7 +83,7 @@ function CleanupFlowDiagram() {
         <span className="flow-arrow" aria-hidden="true">→</span>
         <span className="flow-step">Export a no-watermark MP4</span>
       </div>
-      <figcaption>The whole wind-noise removal job in one pass — local processing in your browser, confirmed by ear, exported to your disk. No upload, no account.</figcaption>
+      <figcaption>One continuous pass through the stages above: the finished file appears beside the tool, ready to export.</figcaption>
     </figure>
   );
 }
