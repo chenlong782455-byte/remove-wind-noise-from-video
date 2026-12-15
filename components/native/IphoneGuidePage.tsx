@@ -1,4 +1,7 @@
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
+import { LimitCard, PaywallMoments } from "../Paywall";
+import { entry } from "../../lib/paywall-offer";
+import { uiStringsFor } from "../../lib/ui-strings";
 import { renderRich } from "../../lib/rich-text";
 import { siteConfig } from "../../lib/site-config";
 import content from "../../content/remove-wind-noise-from-video-iphone.json";
@@ -9,6 +12,8 @@ const UPDATED_ISO = siteConfig.routes.find((r) => r.path === "/remove-wind-noise
 const UPDATED = UPDATED_ISO
   ? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" }).format(new Date(`${UPDATED_ISO}T00:00:00Z`))
   : "";
+
+const t = uiStringsFor(siteConfig.language);
 
 type GuideSection = {
   id: string;
@@ -74,6 +79,17 @@ export function IphoneGuidePage() {
           <div className="wrap">
             <h2>Clean the wind out now</h2>
             <p>Load your iPhone clip into the free tool and hear the difference before you export — a single file up to three minutes and 100 MB is covered by the free tier.</p>
+            <PaywallMoments>
+              <LimitCard
+                offer={entry.paywall.cards.offer}
+                title={t.payLimitTitle}
+                limit={{ free: 3, paid: 10, unit: "minute" }}
+                freeLabel={t.payLimitFreeLabel}
+                paidLabel={t.payLimitPaidLabel}
+                workaround={t.payLimitWorkaround}
+                lang={siteConfig.language}
+              />
+            </PaywallMoments>
             <a className="btn-primary" href="/">Open the wind cleaner</a>
           </div>
         </section>

@@ -1,6 +1,8 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import type { UiStrings } from '../../lib/ui-strings';
+import { LimitCard } from '../Paywall';
+import { entry } from '../../lib/paywall-offer';
 import {
   FREE_SECONDS,
   inspectClip,
@@ -293,6 +295,16 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
             : <p className="formats">{u.formats}</p>}
         </div>
         {error ? <p className="error" role="alert" data-error-kind={error} data-tool-output>{note}</p> : null}
+        {error === 'too-long' ? (
+          <LimitCard
+            offer={entry.paywall.cards.offer}
+            title={u.payLimitTitle}
+            limit={{ free: 3, paid: 10, unit: 'minute' }}
+            freeLabel={u.payLimitFreeLabel}
+            paidLabel={u.payLimitPaidLabel}
+            workaround={u.payLimitWorkaround}
+          />
+        ) : null}
         <div className="sample-row">
           <button type="button" className="text-btn" data-shipsite-example onClick={() => void loadExample()} aria-busy={exampleBusy}>{exampleBusy ? u.exampleLoading : u.exampleCta}</button>
           <p className="sample-credit" data-shipsite-example-credit>
@@ -460,10 +472,20 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
     </div>
     <div className="tool-notes">
       {preview ? (
+            <>
             <p className="small note-pro">
               {u.longClipNotice}{' '}
               <a href="/pricing/" target="_blank" rel="noopener" onClick={() => track('checkout_open')}>{u.trustPricingLink}</a>.
             </p>
+            <LimitCard
+              offer={entry.paywall.cards.offer}
+              title={u.payLimitTitle}
+              limit={{ free: 3, paid: 10, unit: 'minute' }}
+              freeLabel={u.payLimitFreeLabel}
+              paidLabel={u.payLimitPaidLabel}
+              workaround={u.payLimitWorkaround}
+            />
+            </>
           ) : null}
       <p className="privacy">{u.freeExportNote}</p>
       {preview
