@@ -165,7 +165,7 @@
     {
       "id": "formats-and-export",
       "title": "Export a clean MP4, no watermark",
-      "body": "The export is the whole point: the full video comes back ready to drop into your edit. Exports are watermark-free MP4 files on every plan, including the free one.",
+      "body": "The export is the whole point: the full video comes back ready to drop into your edit. Exports are watermark-free MP4 files on every plan, including the free one. So if the job is to remove wind noise from video and hand a client the finished file, the MP4 arrives as a finished deliverable — no separate audio render to line up in your editor.",
       "diagram": "export-flow",
       "items": [
         {
@@ -183,6 +183,17 @@
       "id": "limits",
       "title": "Free and paid limits, stated plainly",
       "body": "The free tier is a real working tier, not a demo: it does the whole job locally with no account, and using it costs nothing. Paid plans, coming soon, change only the headroom — file length, monthly export minutes, batch size — never the output quality. The current limits are the ones below.",
+      "table": {
+        "caption": "The current limits at a glance",
+        "columns": ["", "Free", "Paid plans (coming soon)"],
+        "rows": [
+          { "cells": ["File size per video", "Up to 100 MB", "More headroom"] },
+          { "cells": ["Export minutes per month", "30 minutes", "More minutes"] },
+          { "cells": ["Batch size", "One video at a time", "Larger batches"] },
+          { "cells": ["Account needed", "None", "None"] },
+          { "cells": ["Watermark on export", "None — on every plan", "None"] }
+        ]
+      },
       "items": [
         {
           "title": "Free",

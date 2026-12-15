@@ -91,10 +91,20 @@ export function HomePage() {
           const diagram = section.diagram === "wind-band" ? <WindBandDiagram /> : section.diagram === "export-flow" ? <ExportFlowDiagram /> : null;
           return (
           <section key={section.id} id={section.id} className="page-section">
-            <div className="section-head">
-              <h2>{section.title}</h2>
-              <p>{richText(section.body)}</p>
-            </div>
+            {layout === "split" && diagram ? (
+              <div className="split-feature">
+                <div className="section-head">
+                  <h2>{section.title}</h2>
+                  <p>{richText(section.body)}</p>
+                </div>
+                <div className="split-figure">{diagram}</div>
+              </div>
+            ) : (
+              <div className="section-head">
+                <h2>{section.title}</h2>
+                <p>{richText(section.body)}</p>
+              </div>
+            )}
             {section.steps ? (
               <ol className="step-list">
                 {section.steps.map((step) => (
@@ -106,16 +116,13 @@ export function HomePage() {
               </ol>
             ) : null}
             {section.items && layout === "split" ? (
-              <div className="split-feature">
-                <div className="split-notes">
-                  {section.items.map((item) => (
-                    <div key={item.title} className="split-note">
-                      <h3>{item.title}</h3>
-                      <p>{richText(item.body)}</p>
-                    </div>
-                  ))}
-                </div>
-                {diagram ? <div className="split-figure">{diagram}</div> : null}
+              <div className="split-notes">
+                {section.items.map((item) => (
+                  <div key={item.title} className="split-note">
+                    <h3>{item.title}</h3>
+                    <p>{richText(item.body)}</p>
+                  </div>
+                ))}
               </div>
             ) : section.items && layout === "rows" ? (
               <div className="point-rows">
