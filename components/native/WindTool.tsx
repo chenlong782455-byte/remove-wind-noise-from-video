@@ -61,6 +61,18 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
   useEffect(() => () => { if (src) URL.revokeObjectURL(src); }, [src]);
   useEffect(() => () => { if (out) URL.revokeObjectURL(out); }, [out]);
 
+  /* An accidental drop anywhere outside the drop zone must never navigate
+     the page away to the dropped file. */
+  useEffect(() => {
+    const stop = (e: DragEvent) => { e.preventDefault(); };
+    window.addEventListener('dragover', stop);
+    window.addEventListener('drop', stop);
+    return () => {
+      window.removeEventListener('dragover', stop);
+      window.removeEventListener('drop', stop);
+    };
+  }, []);
+
   const preview = !!info && info.duration > FREE_SECONDS && plan === 'free';
   const duration = info ? (preview ? FREE_SECONDS : info.duration) : 0;
   const busy = stage !== 'idle';
@@ -259,8 +271,9 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
         <div
           className={'drop' + (file ? ' filled' : '') + (over ? ' over' : '')}
           onDragOver={(e) => { e.preventDefault(); setOver(true); }}
-          onDragLeave={() => setOver(false)}
-          onDrop={(e) => { e.preventDefault(); setOver(false); const f = e.dataTransfer.files[0]; if (f) void take(f); }}
+          onDragLeave={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOver(false); }}
+          onDrop={(e) => { e.preventDefault(); setOver(false); const f = e.dataTransfer?.files?.[0]; if (f) void take(f); }}
+          onClick={(e) => { if ((e.target as HTMLElement).closest('.choose')) return; if (picker.current) picker.current.value = ''; picker.current?.click(); }}
         >
           <svg className="drop-icon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 3v11m0-11-4 4m4-4 4 4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />

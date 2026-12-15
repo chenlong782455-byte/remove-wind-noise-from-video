@@ -86,7 +86,10 @@ export function HomePage() {
           </div>
           <WindTool u={u} />
         </section>
-        {sections.map((section) => (
+        {sections.map((section) => {
+          const layout = section.layout;
+          const diagram = section.diagram === "wind-band" ? <WindBandDiagram /> : section.diagram === "export-flow" ? <ExportFlowDiagram /> : null;
+          return (
           <section key={section.id} id={section.id} className="page-section">
             <div className="section-head">
               <h2>{section.title}</h2>
@@ -102,7 +105,46 @@ export function HomePage() {
                 ))}
               </ol>
             ) : null}
-            {section.items ? (
+            {section.items && layout === "split" ? (
+              <div className="split-feature">
+                <div className="split-notes">
+                  {section.items.map((item) => (
+                    <div key={item.title} className="split-note">
+                      <h3>{item.title}</h3>
+                      <p>{richText(item.body)}</p>
+                    </div>
+                  ))}
+                </div>
+                {diagram ? <div className="split-figure">{diagram}</div> : null}
+              </div>
+            ) : section.items && layout === "rows" ? (
+              <div className="point-rows">
+                {section.items.map((item) => (
+                  <div key={item.title} className="point-row">
+                    <h3>{item.title}</h3>
+                    <p>{richText(item.body)}</p>
+                  </div>
+                ))}
+              </div>
+            ) : section.items && layout === "offset" ? (
+              <div className="offset-list">
+                {section.items.map((item) => (
+                  <div key={item.title} className="offset-note">
+                    <h3>{item.title}</h3>
+                    <p>{richText(item.body)}</p>
+                  </div>
+                ))}
+              </div>
+            ) : section.items && layout === "spec" ? (
+              <dl className="spec-list">
+                {section.items.map((item) => (
+                  <div key={item.title} className="spec-row">
+                    <dt>{item.title}</dt>
+                    <dd>{richText(item.body)}</dd>
+                  </div>
+                ))}
+              </dl>
+            ) : section.items ? (
               <div className="point-grid">
                 {section.items.map((item) => (
                   <div key={item.title} className="point">
@@ -148,10 +190,10 @@ export function HomePage() {
                 </div>
               </figure>
             ) : null}
-            {section.diagram === "wind-band" ? <WindBandDiagram /> : null}
-            {section.diagram === "export-flow" ? <ExportFlowDiagram /> : null}
+            {layout !== "split" ? diagram : null}
           </section>
-        ))}
+          );
+        })}
         {faq.length ? (
           <section className="page-section faq" id="faq">
             <div className="section-head">
