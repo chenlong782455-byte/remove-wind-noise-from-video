@@ -573,7 +573,7 @@ body {
   padding: var(--space-section) 24px 0;
 }
 .section-head {
-  max-width: 66ch;
+  max-width: 54ch;
 }
 .section-head h2 {
   margin: 0 0 12px;
@@ -590,6 +590,7 @@ body {
   display: grid;
   gap: 20px;
   counter-reset: step;
+  max-width: 46rem;
 }
 .step-list li {
   counter-increment: step;
@@ -617,7 +618,7 @@ body {
 .point-grid {
   margin-top: 28px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr));
   gap: 16px;
 }
 .point {
@@ -649,10 +650,15 @@ body {
   font-size: 0.85rem;
 }
 
+/* ---------- about ---------- */
+.about-wrap {
+  max-width: 60ch;
+}
+
 /* ---------- faq ---------- */
 .faq-list {
   margin-top: 24px;
-  max-width: 72ch;
+  max-width: 56ch;
 }
 .faq-list details {
   padding: 14px 0;
@@ -747,9 +753,15 @@ body {
   margin: 0 0 12px;
   font-size: clamp(1.7rem, 3.4vw, 2.3rem);
 }
+.prose-head {
+  max-width: 56ch;
+}
+.prose-lede {
+  margin-top: 8px;
+}
 .prose-body {
   margin-top: 28px;
-  max-width: 72ch;
+  max-width: 54ch;
 }
 .prose-body h2 {
   margin: 36px 0 10px;
@@ -794,6 +806,14 @@ body {
 .cmp-table thead th { background: var(--surface-2); white-space: nowrap; }
 .cmp-table tbody tr:nth-child(even) { background: var(--surface-2); }
 .cmp-table tbody th { font-weight: 600; white-space: nowrap; }
+
+/* Code-drawn diagrams that give long prose runs something to land on */
+.band-figure, .flow-figure { margin: 20px 0 0; }
+.band-figure svg { display: block; width: 100%; max-width: 640px; }
+.band-figure figcaption, .flow-figure figcaption { margin-top: 8px; font-size: 0.9rem; color: var(--muted); }
+.flow-diagram { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.flow-step { border: 1px solid var(--edge); border-radius: var(--radius); background: var(--surface); padding: 8px 12px; font-size: 0.95rem; }
+.flow-arrow { color: var(--muted); }
 
 /* Notes that sit under the tool card */
 .tool-notes { margin-top: 10px; }
