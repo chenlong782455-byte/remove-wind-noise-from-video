@@ -2,6 +2,7 @@ import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { renderRich } from "../../lib/rich-text";
 import { siteConfig } from "../../lib/site-config";
 import content from "../../content/about.json";
+import { GuideFigure } from "./GuideFigures";
 
 export function AboutPage() {
   const c = content as typeof content & { h1?: string; heroText?: string; ctas?: { label: string; href: string; primary?: boolean }[] };
@@ -34,6 +35,9 @@ export function AboutPage() {
                     </li>
                   ))}
                 </ul>
+              ) : null}
+              {"figure" in s && s.figure === "result-flow" ? (
+                <GuideFigure kind="result-flow" />
               ) : null}
             </div>
           </section>

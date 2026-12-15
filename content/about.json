@@ -20,6 +20,7 @@
       "id": "how-a-result-is-made",
       "title": "How a result is made",
       "body": "You pick a video from your own device. The audio track is analysed and cleaned by local processing in your browser: the file is never uploaded to a server, and the work runs on your machine. What you get back is the cleaned audio, played at the same video position with audio sync preserved, so you can compare it against the original before you export an MP4. A full walkthrough of the free tool is on the [home page](/), and what the paid plans add is on the [pricing page](/pricing/). Because everything runs locally, an older phone or a browser without modern audio support may not manage long files; a current Chrome, Edge, Firefox or Safari on a desktop handles them best.",
+      "figure": "result-flow",
       "items": [
         {
           "title": "What it reads",

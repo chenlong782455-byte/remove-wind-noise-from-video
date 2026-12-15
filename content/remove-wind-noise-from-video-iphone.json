@@ -15,25 +15,40 @@
       "id": "iphone-mic-locations",
       "title": "Where your iPhone's microphones sit, and why wind finds them",
       "body": "A modern iPhone carries three microphones: one in the bottom edge next to the charging port, one inside the rear camera module, and one in the top edge beside the earpiece. The Camera app leans on the bottom mic for video, and it is also the most exposed opening on the body — none of the three has a windscreen over it. Film horizontally and the bottom edge points sideways, straight into a crosswind; film vertically and it faces down into air rising off the ground. That is why the same breeze that leaves a dedicated camera's audio untouched buries an iPhone recording.",
-      "items": [
-        {
-          "title": "Bottom edge — the primary video mic",
-          "body": "The mic your interview actually records through. It sits flush with the edge behind a pinhole opening, and a gust running along the body strikes it head-on — which is why a quarter turn of the phone changes how much rumble you hear."
-        },
-        {
-          "title": "Rear camera module — the blender",
-          "body": "On recent models this mic supports noise cancellation and blends into the recording. The camera bump shelters it partly, but it still catches wind passing over the housing when you hold the phone up at arm's length."
-        },
-        {
-          "title": "Top edge — mostly for calls",
-          "body": "The earpiece-area mic serves calls and noise cancellation and contributes little to video audio. If a recording is badly hit, it is almost always the bottom mic that overloaded — and that is the one the habits below protect."
-        }
-      ]
+      "figure": "mic-map",
+      "table": {
+        "caption": "The three microphones and what wind does to each",
+        "columns": ["Microphone", "Job in your recording", "Why wind finds it"],
+        "rows": [
+          {
+            "cells": [
+              "Bottom edge, beside the charging port",
+              "The mic your interview actually records through — it sits flush with the edge behind a pinhole opening",
+              "A gust running along the body strikes it head-on, so a quarter turn of the phone changes how much rumble you hear"
+            ]
+          },
+          {
+            "cells": [
+              "Rear camera module",
+              "Supports noise cancellation on recent models and blends into the recording",
+              "The camera bump shelters it partly, but it still catches wind passing over the housing when you hold the phone up at arm's length"
+            ]
+          },
+          {
+            "cells": [
+              "Top edge, beside the earpiece",
+              "Serves calls and noise cancellation; contributes little to video audio",
+              "If a recording is badly hit, it is almost always the bottom mic that overloaded — the one the habits below protect"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "prevent-it-next-time",
       "title": "For the next shoot: stop wind before it hits the mic",
       "body": "This page is about footage you have already shot, so treat this as a note for next time. These habits remove most wind problems at the source:",
+      "figure": "wind-test-flow",
       "items": [
         {
           "title": "Test the wind with Voice Memos before the interview",
@@ -57,6 +72,7 @@
       "id": "camera-formats",
       "title": "Before the shoot: check Settings > Camera > Formats",
       "body": "One setting decides how the file leaves the phone and whether your computer can play it without extra software. Open Settings > Camera > Formats: High Efficiency records video as HEVC in a MOV container, Most Compatible records H.264 ([Apple documents both](https://support.apple.com/en-us/116944)). This site's tool accepts either, but the choice still matters for everything around the cleanup.",
+      "figure": "format-compare",
       "items": [
         {
           "title": "High Efficiency (HEVC)",
@@ -76,6 +92,7 @@
       "id": "voice-isolation",
       "title": "What Voice Isolation does — and does not do — for wind",
       "body": "iPhone owners often ask whether the phone can just clean the wind itself. Voice Isolation is Apple's on-device machine-learning mic mode: it prioritises the speaker's voice and suppresses surrounding noise ([Apple's mic-mode guide](https://support.apple.com/en-us/101993)). It is genuinely good at what it was built for — a voice in a noisy room — but wind is mostly not that job, and the details matter before you trust an interview to it.",
+      "figure": "mic-mode-where",
       "items": [
         {
           "title": "Where it actually runs",
@@ -133,6 +150,7 @@
       "id": "steps",
       "title": "Step by step: from iPhone to clean export",
       "body": "The whole rescue takes a few minutes, and you confirm the result by ear before you export anything.",
+      "figure": "steps-flow",
       "items": [
         {
           "title": "1. Move the video to your computer",
