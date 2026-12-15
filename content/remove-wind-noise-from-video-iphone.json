@@ -43,7 +43,7 @@
     {
       "id": "why-browser-on-computer",
       "title": "Why finishing in a browser on your computer is the better route",
-      "body": "This site's tool runs the wind-noise cleanup inside your browser on your computer. Nothing is uploaded to a server at any point — the file never leaves your machine — and the processing is purpose-built for wind rather than a general noise reduction, so it targets the low-frequency rumble without smearing the voice. Because there is no round-trip through a cloud service, the original picture and sound quality are kept: what comes out matches what went in, minus the wind. Your client footage stays yours."
+      "body": "This site's tool runs the wind-noise cleanup inside your browser on your computer. Nothing is uploaded to a server at any point — the file never leaves your machine — and the processing is purpose-built for wind rather than a general noise reduction, so it targets the low-frequency rumble without smearing the voice. Because there is no round-trip through a cloud service, the original picture and sound quality are kept: what comes out matches what went in, minus the wind. Your client footage stays yours. Curious how that cleanup actually works on your audio — and how to check for yourself that nothing is uploaded? [How local video cleanup works (and where your files go)](/how-local-video-cleanup-works/) walks through the mechanism step by step."
     },
     {
       "id": "steps",

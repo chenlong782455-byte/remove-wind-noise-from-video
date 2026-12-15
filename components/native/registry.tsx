@@ -7,6 +7,7 @@ import type { PageContent } from "../../lib/content";
 import { HomePage } from "./HomePage";
 import { AboutPage } from "./AboutPage";
 import { IphoneGuidePage } from "./IphoneGuidePage";
+import { HowLocalVideoCleanupWorksPage } from "./HowLocalVideoCleanupWorksPage";
 import { ContactPage } from "./ContactPage";
 import { CookiesPage } from "./CookiesPage";
 import { PricingPage } from "./PricingPage";
@@ -32,6 +33,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
   "/remove-wind-noise-from-video-iphone/": IphoneGuidePage,
+  "/how-local-video-cleanup-works/": HowLocalVideoCleanupWorksPage,
   "/refund/": RefundPage,
   "/terms/": TermsPage,
 };

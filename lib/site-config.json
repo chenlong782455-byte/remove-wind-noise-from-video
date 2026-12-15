@@ -251,6 +251,17 @@
       "navLabel": "iPhone Guide",
       "lastModified": "2026-12-15",
       "canonical": "/remove-wind-noise-from-video-iphone/"
+    },
+    {
+      "path": "/how-local-video-cleanup-works/",
+      "contentKey": "how-local-video-cleanup-works",
+      "role": "guide",
+      "title": "How Local Video Cleanup Works – No Upload Needed",
+      "description": "See how in-browser video cleanup works: where wind rumble is filtered, where your files actually go, and how to verify yourself that nothing uploads.",
+      "index": true,
+      "navLabel": "How It Works",
+      "lastModified": "2026-12-15",
+      "canonical": "/how-local-video-cleanup-works/"
     }
   ],
   "nav": [
@@ -261,6 +272,10 @@
     {
       "label": "iPhone Guide",
       "href": "/remove-wind-noise-from-video-iphone/"
+    },
+    {
+      "label": "How It Works",
+      "href": "/how-local-video-cleanup-works/"
     }
   ],
   "navGroups": [],
@@ -1021,6 +1036,10 @@
         {
           "label": "iPhone Guide",
           "href": "/remove-wind-noise-from-video-iphone/"
+        },
+        {
+          "label": "How It Works",
+          "href": "/how-local-video-cleanup-works/"
         },
         {
           "label": "About",
