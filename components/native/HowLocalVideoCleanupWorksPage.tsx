@@ -15,7 +15,7 @@ type GuideSection = {
   id: string;
   title: string;
   body: string;
-  items?: { title: string; body: string }[];
+  items?: { title: string; body?: string }[];
   figure?: string;
 };
 
@@ -46,7 +46,13 @@ export function HowLocalVideoCleanupWorksPage() {
                   {s.items.map((item) => (
                     <li key={item.title}>
                       <h3>{item.title}</h3>
-                      <p>{renderRich(item.body)}</p>
+                      {(item.body ?? "")
+                        .split(/(?<=[.!?])\s+/)
+                        .map((line) => line.trim())
+                        .filter(Boolean)
+                        .map((line, i) => (
+                          <p className="check-line" key={i}>{renderRich(line)}</p>
+                        ))}
                     </li>
                   ))}
                 </ul>
