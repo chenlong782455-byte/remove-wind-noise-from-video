@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Fragment } from "react";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { siteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
@@ -31,6 +32,42 @@ function richText(text: string): ReactNode[] {
     }
     return <span key={i}>{part}</span>;
   });
+}
+
+/** Frequency-band sketch for the "one knob" section: the strength knob reduces
+ *  the low wind-rumble band; the speech band above it is left alone. */
+function WindBandDiagram() {
+  return (
+    <figure className="band-figure">
+      <svg viewBox="0 0 560 158" role="img" aria-label="Diagram of two frequency bands: a speech band that stays untouched, above a wind-rumble band that the strength knob reduces.">
+        <rect x="40" y="18" width="480" height="46" rx="6" fill="var(--surface-2)" stroke="var(--edge)" />
+        <text x="280" y="46" textAnchor="middle" fontSize="14" fill="currentColor">Speech band — left alone</text>
+        <rect x="40" y="102" width="480" height="46" rx="6" fill="var(--surface)" stroke="var(--accent)" />
+        <text x="280" y="130" textAnchor="middle" fontSize="14" fill="currentColor">Wind rumble — reduced by the knob</text>
+        <path d="M 280 96 L 280 74 M 274 80 L 280 72 L 286 80" fill="none" stroke="var(--accent)" strokeWidth="2" />
+        <text x="8" y="71" fontSize="11" fill="var(--muted)">high</text>
+        <text x="8" y="131" fontSize="11" fill="var(--muted)">low</text>
+        <text x="530" y="131" fontSize="11" fill="var(--muted)">Hz</text>
+      </svg>
+      <figcaption>The strength knob sets how much of the wind band is reduced; the speech band above it is left alone.</figcaption>
+    </figure>
+  );
+}
+
+/** Three-step export sketch for the formats section: clean, re-align, download. */
+function ExportFlowDiagram() {
+  return (
+    <figure className="flow-figure">
+      <div className="flow-diagram">
+        <span className="flow-step">Clean (one strength knob)</span>
+        <span className="flow-arrow" aria-hidden="true">→</span>
+        <span className="flow-step">Loudness re-aligned</span>
+        <span className="flow-arrow" aria-hidden="true">→</span>
+        <span className="flow-step">Watermark-free MP4, audio in sync</span>
+      </div>
+      <figcaption>The cleaned audio is written back onto the same timeline, so speech and picture stay in sync in the downloaded file.</figcaption>
+    </figure>
+  );
 }
 
 export function HomePage() {
@@ -82,6 +119,37 @@ export function HomePage() {
                 <figcaption>{section.image.caption}</figcaption>
               </figure>
             ) : null}
+            {section.table ? (
+              <figure className="cmp-figure">
+                <div className="cmp-scroll ss-scroll">
+                  <table className="cmp-table">
+                    {section.table.caption ? <caption>{section.table.caption}</caption> : null}
+                    <thead>
+                      <tr>
+                        {section.table.columns.map((col) => (
+                          <th key={col} scope="col">{col}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {section.table.rows.map((row) => (
+                        <tr key={row.cells[0]}>
+                          {row.cells.map((cell, i) =>
+                            i === 0 ? (
+                              <th key={cell} scope="row">{cell}</th>
+                            ) : (
+                              <td key={cell}>{cell}</td>
+                            ),
+                          )}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </figure>
+            ) : null}
+            {section.diagram === "wind-band" ? <WindBandDiagram /> : null}
+            {section.diagram === "export-flow" ? <ExportFlowDiagram /> : null}
           </section>
         ))}
         {faq.length ? (

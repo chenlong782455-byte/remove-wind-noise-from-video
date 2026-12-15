@@ -87,6 +87,15 @@
       "id": "common-cases",
       "title": "The three most common cases: outdoor interview, street interview, vlog",
       "body": "Almost every clip people bring here is one of three kinds. The right starting strength differs, but the workflow never does: clean, listen loudness-matched, adjust once, export.",
+      "table": {
+        "caption": "Where to start, per kind of clip",
+        "columns": ["Clip", "Start at", "Why"],
+        "rows": [
+          { "cells": ["Outdoor interview", "Mid strength; step down one level if the voice starts to thin", "A gust across a lapel or handheld mic buries the speaker mid-sentence — reduce the wind while the consonants survive"] },
+          { "cells": ["Street interview", "One step below mid", "Short, sharp gusts as people pass or the mic swings; the bursts are brief, so over-cleaning costs more than it saves"] },
+          { "cells": ["Vlog / walking clip", "Mid strength", "Constant airflow into an on-camera mic: a steady low rumble through the whole take. Check one loud syllable in the compare before exporting the full video"] }
+        ]
+      },
       "items": [
         {
           "title": "Outdoor interviews",
@@ -106,6 +115,7 @@
       "id": "one-knob",
       "title": "Why one strength knob is enough",
       "body": "This tool is honest about what it is: automatic, single-knob cleanup — not an AI model. Wind rumble occupies a known low-frequency band under speech, so the engine's whole job is to reduce that band by the amount the knob sets, then re-align loudness so the before and after tells the truth. Five levels beat forty sliders: fewer settings to guess, and the loudness-matched preview — not a meter — is the judge.",
+      "diagram": "wind-band",
       "items": [
         {
           "title": "The physics does the work",
@@ -125,6 +135,15 @@
       "id": "local-vs-upload",
       "title": "Cleaning locally vs upload-based wind noise removers",
       "body": "Upload services process your video on their servers; this wind noise remover does the whole job in your browser. The difference shows the moment you press start — and on the kinds of footage an editor cannot upload anywhere.",
+      "table": {
+        "caption": "Cleaning locally vs an upload service",
+        "columns": ["", "This tool, in your browser", "Upload services"],
+        "rows": [
+          { "cells": ["Your footage", "Client cuts, embargoed interviews, personal video: nothing uploads, so no copy lands on anyone else's server and there is no terms-of-service question about who may process it", "A copy of your footage lands on someone else's server"] },
+          { "cells": ["Time to result", "The clip never travels, so cleaning starts immediately and finishes as fast as your device allows — not your upload speed. No waiting-in-queue page between you and the result", "Waits on your upload, then a queue"] },
+          { "cells": ["Account", "No sign-up and no install, because there is no server side that needs to know who you are", "Usually required"] }
+        ]
+      },
       "items": [
         {
           "title": "Unreleased footage stays yours",
@@ -144,6 +163,7 @@
       "id": "formats-and-export",
       "title": "Export a clean MP4, no watermark",
       "body": "The export is the whole point: the full video comes back ready to drop into your edit. Exports are watermark-free MP4 files on every plan, including the free one.",
+      "diagram": "export-flow",
       "items": [
         {
           "title": "Audio stays in sync",
@@ -151,7 +171,7 @@
         },
         {
           "title": "No watermark on any plan",
-          "body": "Plans differ in file length, monthly export minutes and batch size, not in output quality or branding."
+          "body": "What downloads is the finished file: the free plan's MP4 carries no logo, overlay or badge of any kind."
         }
       ]
     },
