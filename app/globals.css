@@ -863,6 +863,21 @@ body {
   padding-top: 16px;
   border-top: 1px solid var(--surface-2);
 }
+/* Structured check items: the body split into short scannable lines. */
+.point-list .check-line {
+  margin: 2px 0 0;
+  font-size: 0.95rem;
+  padding-left: 1.1em;
+  text-indent: -1.1em;
+}
+.point-list .check-line::before {
+  content: "–";
+  color: var(--muted);
+  margin-right: 0.45em;
+}
+.point-list li > h3 + .check-line {
+  margin-top: 6px;
+}
 
 .split-feature {
   display: grid;
