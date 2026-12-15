@@ -1,5 +1,6 @@
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { renderRich } from "../../lib/rich-text";
+import { GuideFigure } from "./GuideFigures";
 import { siteConfig } from "../../lib/site-config";
 import content from "../../content/how-local-video-cleanup-works.json";
 
@@ -15,6 +16,7 @@ type GuideSection = {
   title: string;
   body: string;
   items?: { title: string; body: string }[];
+  figure?: string;
 };
 
 export function HowLocalVideoCleanupWorksPage() {
@@ -49,6 +51,7 @@ export function HowLocalVideoCleanupWorksPage() {
                   ))}
                 </ul>
               ) : null}
+              {s.figure ? <GuideFigure kind={s.figure} /> : null}
             </div>
           </section>
         ))}

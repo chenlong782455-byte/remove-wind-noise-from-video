@@ -14,17 +14,19 @@
     {
       "id": "what-local-cleanup-is",
       "title": "What local cleanup actually is",
+      "figure": "three-steps-flow",
       "body": "When you select a video in the tool on our homepage, three things happen inside your browser and nothing else. First, the audio track is decoded into raw samples your browser can process. Second, a filter built for wind removes the rumble from those samples. Third, the cleaned audio is re-encoded and wrapped back together with the original video into an export file. There is no server in the loop at any of these steps — the processing code was downloaded with the page, and from then on your browser does all the work on your machine, at your machine's pace."
     },
     {
       "id": "where-wind-rumble-is-cut",
       "title": "Where wind rumble lives, and where it gets cut",
+      "figure": "band-cut",
       "body": "Wind hitting a microphone registers as energy in the low-frequency band — a dull, thumping wash that sits underneath and over the voice. The filter runs over the decoded audio and cuts that low-frequency band where the rumble lives, before the cleaned samples are re-encoded for export. Because the cut is aimed at the rumble's band rather than applied broadly to the whole recording, the lower part of the voice loses its competition instead of losing itself: the consonants and the body of the speech stay intact, which is why the before-and-after listen on the homepage lets you confirm no words were swallowed before you export anything. If your footage was loud enough to overload the mic at recording time, that is a different problem — see the limits section below."
     },
     {
       "id": "where-files-go",
       "title": "Where your files go: the complete on-device path",
-      "body": "So, does video cleanup upload files? No. Here is the entire journey of an outdoor interview clip, end to end. You select the file, and the browser reads it from your disk into memory. The audio is decoded, filtered and re-encoded there. When you export, the finished MP4 is written back to your disk like any other download. At no point does the file, or any part of it, leave your device — there is no upload step in the flow, no queue your footage waits in on someone else's machine, and no copy left behind afterward. If a story about client footage leaking from a cloud service has made you hesitant to upload an interview, that risk simply does not exist here, because there is nothing to leak from anywhere but your own computer."
+      "body": "So, does video cleanup upload files? No. Here is the entire journey of an outdoor interview clip, end to end. You select the file, and the browser reads it from your disk into memory. When you export, the finished MP4 is written back to your disk like any other download. At no point does the file, or any part of it, leave your device — there is no upload step in the flow, no queue your footage waits in on someone else's machine, and no copy left behind afterward. If a story about client footage leaking from a cloud service has made you hesitant to upload an interview, that risk simply does not exist here, because there is nothing to leak from anywhere but your own computer."
     },
     {
       "id": "verify-it-yourself",
@@ -48,11 +50,30 @@
     {
       "id": "honest-limits",
       "title": "The honest limits of in-browser cleanup",
-      "body": "Local processing runs on your hardware, so the boundaries are your browser's and your machine's, not a data centre's. Very large files depend on the memory available to your browser, and the formats accepted are the ones the browser can decode — the file picker on the homepage is the source of truth: it takes what the tool handles and plainly turns away what it does not, rather than producing a broken export. Length limits on free exports exist too, and the export step tells you clearly when your footage runs past them. One limit is not about size at all: audio that was already clipped at recording — where the wind overloaded the mic and cut the tops off the waveform — cannot be repaired, because the lost detail is not in the file for any filter, local or cloud, to bring back. [Our guide to removing wind noise from iPhone video](/remove-wind-noise-from-video-iphone/) covers what to do differently on the next shoot so clipping never happens in the first place."
+      "body": "Local processing runs on your hardware, so the boundaries are your browser's and your machine's, not a data centre's. They fall into four:",
+      "items": [
+        {
+          "title": "Very large files",
+          "body": "Size here is a question of the memory available to your browser, not a cap we set."
+        },
+        {
+          "title": "Accepted formats",
+          "body": "The formats are the ones your browser can decode, and the file picker on the homepage is the source of truth: it takes what the tool handles and plainly turns away what it does not, rather than producing a broken export."
+        },
+        {
+          "title": "Free export length",
+          "body": "Length limits on free exports exist, and the export step tells you clearly when your footage runs past them."
+        },
+        {
+          "title": "Audio already clipped at recording cannot be repaired",
+          "body": "Where the wind overloaded the mic and cut the tops off the waveform, the lost detail is not in the file for any filter, local or cloud, to bring back. [Our guide to removing wind noise from iPhone video](/remove-wind-noise-from-video-iphone/) covers what to do differently on the next shoot so clipping never happens in the first place."
+        }
+      ]
     },
     {
       "id": "try-on-your-own-footage",
       "title": "Verify once with your own footage",
+      "figure": "verify-flow",
       "body": "The fastest way to trust any of this is one pass on a real clip. Open the home tool, select your outdoor interview file, set the single strength dial, and use the loudness-matched before-and-after listen to check the wind is gone and the words are intact. Then export: a no-watermark MP4 that lands on your computer, produced there. If the result convinces you, you have also just run the privacy check yourself — because you watched the whole thing happen without a single upload."
     }
   ],

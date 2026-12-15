@@ -70,6 +70,24 @@ function ExportFlowDiagram() {
   );
 }
 
+/** One-pass sketch for the direct-answer section: the whole job, start to export. */
+function CleanupFlowDiagram() {
+  return (
+    <figure className="flow-figure">
+      <div className="flow-diagram">
+        <span className="flow-step">Select your video</span>
+        <span className="flow-arrow" aria-hidden="true">→</span>
+        <span className="flow-step">Set one strength knob</span>
+        <span className="flow-arrow" aria-hidden="true">→</span>
+        <span className="flow-step">Loudness-matched before-and-after</span>
+        <span className="flow-arrow" aria-hidden="true">→</span>
+        <span className="flow-step">Export a no-watermark MP4</span>
+      </div>
+      <figcaption>The whole wind-noise removal job in one pass — local processing in your browser, confirmed by ear, exported to your disk. No upload, no account.</figcaption>
+    </figure>
+  );
+}
+
 export function HomePage() {
   const config = siteConfig;
   const u = uiStringsFor(config.language);
@@ -88,7 +106,7 @@ export function HomePage() {
         </section>
         {sections.map((section) => {
           const layout = section.layout;
-          const diagram = section.diagram === "wind-band" ? <WindBandDiagram /> : section.diagram === "export-flow" ? <ExportFlowDiagram /> : null;
+          const diagram = section.diagram === "wind-band" ? <WindBandDiagram /> : section.diagram === "export-flow" ? <ExportFlowDiagram /> : section.diagram === "cleanup-flow" ? <CleanupFlowDiagram /> : null;
           return (
           <section key={section.id} id={section.id} className="page-section">
             {layout === "split" && diagram ? (

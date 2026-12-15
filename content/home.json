@@ -49,6 +49,7 @@
     {
       "id": "direct-answer",
       "title": "How to remove wind noise from video: the direct answer",
+      "diagram": "cleanup-flow",
       "body": "Short answer: pick the video on your device, set the single strength knob, listen to the loudness-matched before and after in the tool above, and export the cleaned MP4. That is the whole wind noise removal job, and it never needs an upload or an account. It works because wind rumble sits in a low band directly under the speech, so a wind noise remover that targets that band alone can reduce wind noise in a video without touching the voice. One automatic knob plus a preview your ears can judge — no equalizer to learn, no settings to guess. If a gust physically clipped the microphone at recording time, honest wind noise removal stops at less rumble, and the tool tells you so rather than pretending.",
       "items": [
         {
