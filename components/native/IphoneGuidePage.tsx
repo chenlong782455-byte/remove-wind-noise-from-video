@@ -52,6 +52,14 @@ export function IphoneGuidePage() {
             </div>
           </section>
         ))}
+        <section className="page-section" aria-labelledby="related-guides-title">
+          <div className="wrap about-wrap">
+            <div className="section-head">
+              <h2 id="related-guides-title">Related guide</h2>
+            </div>
+            <p>Want to know what the cleanup actually does to your audio — and where your file goes while it runs? The guide <a href="/how-local-video-cleanup-works/">How local video cleanup works (and where your files go)</a> walks through the on-device mechanism and how to verify yourself that nothing uploads.</p>
+          </div>
+        </section>
         {(c.faq ?? []).length ? (
           <section className="page-section" aria-labelledby="iphone-guide-faq-title">
             <div className="wrap about-wrap">
