@@ -56,7 +56,7 @@
     {
       "id": "camera-formats",
       "title": "Before the shoot: check Settings > Camera > Formats",
-      "body": "One setting decides how the file leaves the phone and whether your computer can play it without extra software. Open Settings > Camera > Formats: High Efficiency records video as HEVC in a MOV container, Most Compatible records H.264 ([Apple documents both](https://support.apple.com/en-us/HT207022)). This site's tool accepts either, but the choice still matters for everything around the cleanup.",
+      "body": "One setting decides how the file leaves the phone and whether your computer can play it without extra software. Open Settings > Camera > Formats: High Efficiency records video as HEVC in a MOV container, Most Compatible records H.264 ([Apple documents both](https://support.apple.com/en-us/116944)). This site's tool accepts either, but the choice still matters for everything around the cleanup.",
       "items": [
         {
           "title": "High Efficiency (HEVC)",
@@ -94,12 +94,40 @@
     {
       "id": "why-built-in-reduction-falls-short",
       "title": "Why CapCut and iMovie usually fall short on wind",
-      "body": "Both CapCut and iMovie ship a noise-reduction control, and on steady hiss or hum it works fine. Wind is a different problem: it is low-frequency and gusty, so it moves around in pitch and level. Standard noise reduction struggles to track it, and much of the rumble survives the pass. Push the settings harder to chase it, and the algorithm starts eating the low end of the voice itself — the result sounds smeared and underwater, which is often worse for an interview than a bit of wind. If you have tried this and your footage still sounds wrong, that is the tool, not you."
+      "body": "Both CapCut and iMovie ship a noise-reduction control, and on steady hiss or hum it works fine. Wind is a different problem: it is low-frequency and gusty, so it moves around in pitch and level.",
+      "items": [
+        {
+          "title": "The pass does not track the gusts",
+          "body": "Standard noise reduction struggles to track wind, and much of the rumble survives the pass."
+        },
+        {
+          "title": "Pushing harder hurts the voice",
+          "body": "Push the settings harder to chase the gusts, and the algorithm starts eating the low end of the voice itself — the result sounds smeared and underwater, which is often worse for an interview than a bit of wind."
+        },
+        {
+          "title": "If your footage still sounds wrong",
+          "body": "If you have tried this and your footage still sounds wrong, that is the tool, not you."
+        }
+      ]
     },
     {
       "id": "why-browser-on-computer",
       "title": "Why finishing in a browser on your computer is the better route",
-      "body": "This site's tool runs the wind-noise cleanup inside your browser on your computer. Nothing is uploaded to a server at any point — the file never leaves your machine — and the processing is purpose-built for wind rather than a general noise reduction, so it targets the low-frequency rumble without smearing the voice. Because there is no round-trip through a cloud service, the original picture and sound quality are kept: what comes out matches what went in, minus the wind. Your client footage stays yours. Curious how that cleanup actually works on your audio — and how to check for yourself that nothing is uploaded? [How local video cleanup works (and where your files go)](/how-local-video-cleanup-works/) walks through the mechanism step by step."
+      "body": "This site's tool runs the wind-noise cleanup inside your browser on your computer. Nothing is uploaded to a server at any point — the file never leaves your machine.",
+      "items": [
+        {
+          "title": "Purpose-built for wind, not general noise",
+          "body": "The processing is purpose-built for wind rather than a general noise reduction, so it targets the low-frequency rumble without smearing the voice."
+        },
+        {
+          "title": "No round trip, no quality tax",
+          "body": "Because there is no round-trip through a cloud service, the original picture and sound quality are kept: what comes out matches what went in, minus the wind. Your client footage stays yours."
+        },
+        {
+          "title": "Check it for yourself",
+          "body": "Curious how that cleanup actually works on your audio — and how to check for yourself that nothing is uploaded? [How local video cleanup works (and where your files go)](/how-local-video-cleanup-works/) walks through the mechanism step by step."
+        }
+      ]
     },
     {
       "id": "steps",
