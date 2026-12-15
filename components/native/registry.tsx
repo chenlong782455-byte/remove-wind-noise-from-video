@@ -6,6 +6,7 @@ import type { PageContent } from "../../lib/content";
 
 import { HomePage } from "./HomePage";
 import { AboutPage } from "./AboutPage";
+import { IphoneGuidePage } from "./IphoneGuidePage";
 import { ContactPage } from "./ContactPage";
 import { CookiesPage } from "./CookiesPage";
 import { PricingPage } from "./PricingPage";
@@ -30,6 +31,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/cookies/": CookiesPage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
+  "/remove-wind-noise-from-video-iphone/": IphoneGuidePage,
   "/refund/": RefundPage,
   "/terms/": TermsPage,
 };

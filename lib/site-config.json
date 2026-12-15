@@ -240,12 +240,27 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-10"
+    },
+    {
+      "path": "/remove-wind-noise-from-video-iphone/",
+      "contentKey": "remove-wind-noise-from-video-iphone",
+      "role": "guide",
+      "title": "Remove Wind Noise From iPhone Video – Free, No Upload",
+      "description": "Shot an outdoor interview on iPhone and wind is covering the speech? A step-by-step guide to removing wind noise free in your browser, with no upload.",
+      "index": true,
+      "navLabel": "iPhone Guide",
+      "lastModified": "2026-12-15",
+      "canonical": "/remove-wind-noise-from-video-iphone/"
     }
   ],
   "nav": [
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "iPhone Guide",
+      "href": "/remove-wind-noise-from-video-iphone/"
     }
   ],
   "navGroups": [],
@@ -1002,6 +1017,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "iPhone Guide",
+          "href": "/remove-wind-noise-from-video-iphone/"
         },
         {
           "label": "About",

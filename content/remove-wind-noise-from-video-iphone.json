@@ -1,0 +1,91 @@
+{
+  "title": "Remove Wind Noise From iPhone Video – Free, No Upload",
+  "description": "Shot an outdoor interview on iPhone and wind is covering the speech? A step-by-step guide to removing wind noise free in your browser, with no upload.",
+  "h1": "How to Remove Wind Noise From a Video Shot on iPhone",
+  "heroText": "You played back the outdoor interview, the picture is fine, and the wind is sitting on top of every word. This page walks you through rescuing that footage on your computer: why iPhone mics catch wind so easily, what to do differently on the next shoot, and a step-by-step cleanup using the tool on our homepage — free, with nothing uploaded.",
+  "ctas": [
+    {
+      "label": "Clean up your video now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-iphone-picks-up-wind",
+      "title": "Why iPhone interviews pick up wind",
+      "body": "The microphones on an iPhone sit at openings on the bottom edge of the body (with a secondary one at the top), and there is no windscreen over any of them. Hold the phone at chest height outdoors and a crosswind strikes those openings directly. The air pressure changes register as a low-frequency rumble — the dull, thumping wash you hear under your subject's voice — and because it overlaps the lower part of speech, it doesn't just sit behind the voice, it covers it."
+    },
+    {
+      "id": "prevent-it-next-time",
+      "title": "For the next shoot: stop wind before it hits the mic",
+      "body": "This page is about footage you have already shot, so treat this as a note for next time. Three habits remove most wind problems at the source:",
+      "items": [
+        {
+          "title": "Turn away from the wind",
+          "body": "Angle yourself and the phone so the bottom mic openings face away from the airflow rather than into it. Even a quarter turn noticeably reduces the rumble."
+        },
+        {
+          "title": "Shield the mic",
+          "body": "Your body, a wall, a car door — anything solid between the mic openings and the wind helps. If you must hold the phone out, cup a hand loosely behind it without touching the openings."
+        },
+        {
+          "title": "Use a lavalier or a windscreen mic",
+          "body": "A lavalier clipped under a jacket sits out of the airflow entirely, and a mic with a foam or fur windscreen breaks the wind before it reaches the capsule. For recurring outdoor interviews, this is the durable fix."
+        }
+      ]
+    },
+    {
+      "id": "why-built-in-reduction-falls-short",
+      "title": "Why CapCut and iMovie usually fall short on wind",
+      "body": "Both CapCut and iMovie ship a noise-reduction control, and on steady hiss or hum it works fine. Wind is a different problem: it is low-frequency and gusty, so it moves around in pitch and level. Standard noise reduction struggles to track it, and much of the rumble survives the pass. Push the settings harder to chase it, and the algorithm starts eating the low end of the voice itself — the result sounds smeared and underwater, which is often worse for an interview than a bit of wind. If you have tried this and your footage still sounds wrong, that is the tool, not you."
+    },
+    {
+      "id": "why-browser-on-computer",
+      "title": "Why finishing in a browser on your computer is the better route",
+      "body": "This site's tool runs the wind-noise cleanup inside your browser on your computer. Nothing is uploaded to a server at any point — the file never leaves your machine — and the processing is purpose-built for wind rather than a general noise reduction, so it targets the low-frequency rumble without smearing the voice. Because there is no round-trip through a cloud service, the original picture and sound quality are kept: what comes out matches what went in, minus the wind. Your client footage stays yours."
+    },
+    {
+      "id": "steps",
+      "title": "Step by step: from iPhone to clean export",
+      "body": "The whole rescue takes a few minutes, and you confirm the result by ear before you export anything.",
+      "items": [
+        {
+          "title": "1. Move the video to your computer",
+          "body": "AirDrop the file from your iPhone to your computer, or plug in a cable and copy it across. Keep the original on the phone untouched until you are happy with the result."
+        },
+        {
+          "title": "2. Open the tool and drop the file in",
+          "body": "Open the tool on our homepage and drop your video file onto it. There is no account to create."
+        },
+        {
+          "title": "3. Confirm speech clarity with the before-and-after listen",
+          "body": "Use the loudness-matched before-and-after comparison to check that the wind is gone and the words are intact. Trust your ears here — if a phrase sounds dulled, you know it before you export."
+        },
+        {
+          "title": "4. Export",
+          "body": "Export the cleaned video: no watermark, and it lands on your computer like any other download. Short interviews are covered free; if your footage runs past the free tier's limits, the plans on the [pricing page](/pricing/) raise them."
+        }
+      ]
+    },
+    {
+      "id": "when-clipping",
+      "title": "When the wind has clipped the audio",
+      "body": "One thing this tool cannot do is repair clipping. If the wind was loud enough to overload the iPhone's microphone input, the waveform itself was cut off at recording time, and the distorted consonants that follow are lost data — no software can reconstruct them, and any tool claiming otherwise is guessing. The honest options are to reshoot the affected takes (a short pickup interview is usually enough) or to apply the prevention habits above on the next shoot so it cannot happen again."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can you fix the audio without touching the picture?",
+      "answer": "Yes. The cleanup works on the audio track only — the video stream passes through untouched, frame for frame, so lip sync and picture quality are exactly as they were."
+    },
+    {
+      "question": "Are iPhone HEVC and MOV files supported?",
+      "answer": "Modern iPhones record either HEVC (in a MOV container) or H.264 (in MP4), depending on your camera settings. The file picker on the homepage is the source of truth: it accepts the formats the tool handles and plainly rejects anything else rather than guessing. If your file is turned away, re-export it from your editing app as MP4 and try again."
+    },
+    {
+      "question": "Does exporting reduce the quality?",
+      "answer": "No. Because the whole job runs locally and nothing passes through a cloud service that re-encodes at its own settings, the exported file keeps the original picture and sound quality, with the wind removed from the audio."
+    }
+  ]
+}
