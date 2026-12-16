@@ -50,8 +50,12 @@
       "id": "direct-answer",
       "title": "How to remove wind noise from video: the direct answer",
       "diagram": "cleanup-flow",
-      "body": "Short answer: pick the video on your device, set the single strength knob, listen to the loudness-matched before and after in the tool above, and export the cleaned MP4. That is the whole wind noise removal job, and it never needs an upload or an account. It works because wind rumble sits in a low band directly under the speech, so a wind noise remover that targets that band alone can reduce wind noise in a video without touching the voice. One automatic knob plus a preview your ears can judge — no equalizer to learn, no settings to guess. If a gust physically clipped the microphone at recording time, honest wind noise removal stops at less rumble, and the tool tells you so rather than pretending.",
+      "body": "Short answer: pick the video on your device, set the single strength knob, listen to the loudness-matched before and after in the tool above, and export the cleaned MP4. That is the whole wind noise removal job, and it never needs an upload or an account.",
       "items": [
+        {
+          "title": "Why one band is enough",
+          "body": "Wind rumble sits in a low band directly under the speech, so a wind noise remover that targets that band alone can reduce wind noise in a video without touching the voice. One automatic knob plus a preview your ears can judge — no equalizer to learn, no settings to guess."
+        },
         {
           "title": "What counts as wind noise",
           "body": "Air moving across a microphone capsule makes low-frequency rumble and distorted bursts that sit directly under speech — which is why removing wind from video footage is its own job, not a general denoiser preset."
@@ -91,11 +95,33 @@
       "body": "Almost every clip people bring here is one of three kinds. The right starting strength differs, but the workflow never does: clean, listen loudness-matched, adjust once, export.",
       "table": {
         "caption": "Where to start, per kind of clip",
-        "columns": ["Clip", "Start at", "Why"],
+        "columns": [
+          "Clip",
+          "Start at",
+          "Why"
+        ],
         "rows": [
-          { "cells": ["Outdoor interview", "Mid strength; step down one level if the voice starts to thin", "A gust across a lapel or handheld mic buries the speaker mid-sentence — reduce the wind while the consonants survive"] },
-          { "cells": ["Street interview", "One step below mid", "Short, sharp gusts as people pass or the mic swings; the bursts are brief, so over-cleaning costs more than it saves"] },
-          { "cells": ["Vlog / walking clip", "Mid strength", "Constant airflow into an on-camera mic: a steady low rumble through the whole take. Check one loud syllable in the compare before exporting the full video"] }
+          {
+            "cells": [
+              "Outdoor interview",
+              "Mid strength; step down one level if the voice starts to thin",
+              "A gust across a lapel or handheld mic buries the speaker mid-sentence — reduce the wind while the consonants survive"
+            ]
+          },
+          {
+            "cells": [
+              "Street interview",
+              "One step below mid",
+              "Short, sharp gusts as people pass or the mic swings; the bursts are brief, so over-cleaning costs more than it saves"
+            ]
+          },
+          {
+            "cells": [
+              "Vlog / walking clip",
+              "Mid strength",
+              "Constant airflow into an on-camera mic: a steady low rumble through the whole take. Check one loud syllable in the compare before exporting the full video"
+            ]
+          }
         ]
       },
       "items": [
@@ -135,17 +161,102 @@
       ]
     },
     {
+      "id": "ai-answer",
+      "title": "Do you need AI to remove wind noise: the direct answer",
+      "body": "No — and the honest answer to \"does removing wind noise need AI\" is the same. Wind rumble is a physical noise with a known shape, so a filter that targets its band does the whole job, deterministically. The tool on this page removes wind noise from video with one strength knob and no model at all, and [the measured before-and-after below](#measured-sample) shows exactly what changes. If you searched for an AI wind noise remover, you almost certainly want automatic cleanup with nothing to learn — which is what you get here."
+    },
+    {
+      "id": "ai-why-filtering",
+      "title": "Why not: wind noise is low-frequency physical noise, filtering is enough",
+      "body": "Wind is moving air striking a microphone capsule. Its energy concentrates in a low band under the speech and has the same character in every clip, so a fixed high-pass at the strength you choose removes it the same way every run. A model would add a black box to a problem physics already solves — and this tool's engine is the filter, not a model.",
+      "table": {
+        "caption": "An AI-labelled wind remover vs the filter this tool runs",
+        "columns": [
+          "",
+          "AI-labelled wind remover",
+          "The filter in this tool"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "What removes the wind",
+              "A model's output — hard to inspect, can differ from run to run",
+              "One second-order Butterworth high-pass, cutoff set by the strength knob"
+            ]
+          },
+          {
+            "cells": [
+              "Same file, same result",
+              "Not guaranteed",
+              "Always — deterministic arithmetic"
+            ]
+          },
+          {
+            "cells": [
+              "Where your file goes",
+              "Usually uploaded to a server",
+              "Stays on your device, in your browser"
+            ]
+          },
+          {
+            "cells": [
+              "What you can verify",
+              "Marketing claims",
+              "The measured table further down the page"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ai-label-workflow",
+      "title": "The AI label changes the workflow, not the wind-noise removal itself",
+      "body": "Searching for AI wind noise removal online mostly buys you a different ritual around the same act: upload the footage, wait in a queue, trust the label. The removal itself does not change — cut the low band, keep the speech band, re-align the loudness. Whatever the label says, judge the result the same way: play the loudness-matched before and after and listen for the words coming back. The label is a workflow; the filter is the work."
+    },
+    {
+      "id": "ai-try-local",
+      "title": "Try it locally right now: use the tool at the top of the page with the sample clip",
+      "body": "Scroll back to the tool at the top of this page and press \"Try a sample clip\". The loop is the whole \"remove wind noise from video AI\" workflow minus the upload the label usually buys you: pick a video, set the one strength knob, listen to the loudness-aligned before and after, and export the watermark-free MP4 — all local in your browser, no account. The numbers behind that listen are in [the measured example below](#measured-sample)."
+    },
+    {
+      "id": "ai-guide",
+      "title": "Full explanation and self-check: see the local cleanup guide page",
+      "body": "For the full mechanism — how the filter is built, why the speech band survives, and a self-check you can run yourself to confirm nothing uploads — read [How local video cleanup works (and where your files go)](/how-local-video-cleanup-works/). It walks through the same engine the tool on this page runs, step by step."
+    },
+    {
       "layout": "offset",
       "id": "local-vs-upload",
       "title": "Cleaning locally vs upload-based wind noise removers",
       "body": "Upload services process your video on their servers; this wind noise remover does the whole job in your browser. The difference shows the moment you press start — and on the kinds of footage an editor cannot upload anywhere.",
       "table": {
         "caption": "Cleaning locally vs an upload service",
-        "columns": ["", "This tool, in your browser", "Upload services"],
+        "columns": [
+          "",
+          "This tool, in your browser",
+          "Upload services"
+        ],
         "rows": [
-          { "cells": ["Your footage", "Client cuts, embargoed interviews, personal video: nothing uploads, so no copy lands on anyone else's server and there is no terms-of-service question about who may process it", "A copy of your footage lands on someone else's server"] },
-          { "cells": ["Time to result", "The clip never travels, so cleaning starts immediately and finishes as fast as your device allows — not your upload speed. No waiting-in-queue page between you and the result", "Waits on your upload, then a queue"] },
-          { "cells": ["Account", "No sign-up and no install, because there is no server side that needs to know who you are", "Usually required"] }
+          {
+            "cells": [
+              "Your footage",
+              "Client cuts, embargoed interviews, personal video: nothing uploads, so no copy lands on anyone else's server and there is no terms-of-service question about who may process it",
+              "A copy of your footage lands on someone else's server"
+            ]
+          },
+          {
+            "cells": [
+              "Time to result",
+              "The clip never travels, so cleaning starts immediately and finishes as fast as your device allows — not your upload speed. No waiting-in-queue page between you and the result",
+              "Waits on your upload, then a queue"
+            ]
+          },
+          {
+            "cells": [
+              "Account",
+              "No sign-up and no install, because there is no server side that needs to know who you are",
+              "Usually required"
+            ]
+          }
         ]
       },
       "items": [
@@ -186,13 +297,47 @@
       "body": "The free tier is a real working tier, not a demo: it does the whole job locally with no account, and using it costs nothing. Paid plans, coming soon, change only the headroom — file length, monthly export minutes, batch size — never the output quality. The current limits are the ones below.",
       "table": {
         "caption": "The current limits at a glance",
-        "columns": ["", "Free", "Paid plans (coming soon)"],
+        "columns": [
+          "",
+          "Free",
+          "Paid plans (coming soon)"
+        ],
         "rows": [
-          { "cells": ["File size per video", "Up to 100 MB", "More headroom"] },
-          { "cells": ["Export minutes per month", "30 minutes", "More minutes"] },
-          { "cells": ["Batch size", "One video at a time", "Larger batches"] },
-          { "cells": ["Account needed", "None", "None"] },
-          { "cells": ["Watermark on export", "None — on every plan", "None"] }
+          {
+            "cells": [
+              "File size per video",
+              "Up to 100 MB",
+              "More headroom"
+            ]
+          },
+          {
+            "cells": [
+              "Export minutes per month",
+              "30 minutes",
+              "More minutes"
+            ]
+          },
+          {
+            "cells": [
+              "Batch size",
+              "One video at a time",
+              "Larger batches"
+            ]
+          },
+          {
+            "cells": [
+              "Account needed",
+              "None",
+              "None"
+            ]
+          },
+          {
+            "cells": [
+              "Watermark on export",
+              "None — on every plan",
+              "None"
+            ]
+          }
         ]
       },
       "items": [
@@ -213,17 +358,40 @@
     {
       "id": "measured-sample",
       "title": "A measured example you can check: before and after on the bundled sample clip",
-      "body": "Every page about how to remove wind noise from video says \"just use a high-pass filter\" and stops there. This section does the opposite: it names the exact filter the tool on this page runs, and the numbers it produced on the bundled sample clip you can load yourself. The sample is a 14-second recording of wind in trees — no speech in it — so the \"speech band\" figure below is the measured energy change in the 300–3400 Hz band where speech lives, not a judgment of a voice track.",
-      "items": [
-        {
-          "title": "What was measured",
-          "body": "Band energy from Hann-windowed spectra averaged over the whole clip, before and after the filter, compared in decibels."
-        },
-        {
-          "title": "What was not measured",
-          "body": "No upload, no cloud pass, no listening model: the numbers come from the same local filter your export uses."
-        }
-      ]
+      "body": "Every page about how to remove wind noise from video says \"just use a high-pass filter\" and stops there. This section does the opposite: it names the exact filter the tool on this page runs, and the numbers it produced on the bundled sample clip you can load yourself.",
+      "table": {
+        "caption": "What the measurement covers",
+        "columns": [
+          "",
+          "Detail"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Sample clip",
+              "14 seconds of wind in trees, bundled with the tool — no speech in it"
+            ]
+          },
+          {
+            "cells": [
+              "\"Speech band\" figure",
+              "Measured energy change in the 300–3400 Hz band where speech lives — not a judgment of a voice track"
+            ]
+          },
+          {
+            "cells": [
+              "Method",
+              "Band energy from Hann-windowed spectra averaged over the whole clip, before and after the filter, compared in decibels"
+            ]
+          },
+          {
+            "cells": [
+              "Where it runs",
+              "No upload, no cloud pass: the same local filter your export uses"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "measured-numbers",
@@ -232,13 +400,53 @@
       "body": "The strength knob sets the cutoff of a second-order Butterworth high-pass (Q 0.707): 80 Hz plus 60 Hz per step, so strength 3 — the default — is a 200 Hz high-pass. On the bundled sample that removes most of the 20–200 Hz wind band while leaving the speech band within a fraction of a decibel of where it was.",
       "table": {
         "caption": "Measured on the bundled 14-second sample clip: change after the filter, before the loudness re-align",
-        "columns": ["Strength knob", "High-pass cutoff", "Wind band (20–200 Hz)", "Speech band (300–3400 Hz)"],
+        "columns": [
+          "Strength knob",
+          "High-pass cutoff",
+          "Wind band (20–200 Hz)",
+          "Speech band (300–3400 Hz)"
+        ],
         "rows": [
-          { "cells": ["Strength 1", "80 Hz", "−1.0 dB (20% of band energy removed)", "−0.0 dB"] },
-          { "cells": ["Strength 2", "140 Hz", "−4.0 dB (60% removed)", "−0.1 dB"] },
-          { "cells": ["Strength 3 (default)", "200 Hz", "−7.7 dB (83% removed)", "−0.3 dB"] },
-          { "cells": ["Strength 4", "260 Hz", "−11.3 dB (93% removed)", "−0.8 dB"] },
-          { "cells": ["Strength 5", "320 Hz", "−14.5 dB (96% removed)", "−1.5 dB"] }
+          {
+            "cells": [
+              "Strength 1",
+              "80 Hz",
+              "−1.0 dB (20% of band energy removed)",
+              "−0.0 dB"
+            ]
+          },
+          {
+            "cells": [
+              "Strength 2",
+              "140 Hz",
+              "−4.0 dB (60% removed)",
+              "−0.1 dB"
+            ]
+          },
+          {
+            "cells": [
+              "Strength 3 (default)",
+              "200 Hz",
+              "−7.7 dB (83% removed)",
+              "−0.3 dB"
+            ]
+          },
+          {
+            "cells": [
+              "Strength 4",
+              "260 Hz",
+              "−11.3 dB (93% removed)",
+              "−0.8 dB"
+            ]
+          },
+          {
+            "cells": [
+              "Strength 5",
+              "320 Hz",
+              "−14.5 dB (96% removed)",
+              "−1.5 dB"
+            ]
+          }
         ]
       },
       "items": [
@@ -255,25 +463,58 @@
     {
       "id": "reproduce",
       "title": "Why you can reproduce these numbers on your own machine",
-      "body": "Because the filter is fixed arithmetic, not a black box. Plenty of pages selling an AI wind noise remover cannot tell you what changed between the before and after, because they route your audio through a model that answers differently every run. To reduce wind noise in video here is one documented high-pass per strength setting — so one measured table stays true, and you can verify it end to end:",
+      "body": "Because the filter is fixed arithmetic, not a black box. Plenty of pages selling an AI wind noise remover cannot tell you what changed between the before and after, because they route your audio through a model that answers differently every run ([why filtering is enough](#ai-why-filtering)). To reduce wind noise in video here is one documented high-pass per strength setting — so one measured table stays true, and you can verify it end to end:",
       "steps": [
         {
           "title": "Load the same sample",
-          "body": "Scroll to the tool on this page and use \"Try a sample clip\" — the bundled 14-second clip of wind in trees. It runs on your device; nothing uploads."
+          "body": "Use \"Try a sample clip\" in the tool on this page — the bundled 14-second clip of wind in trees. Nothing uploads."
         },
         {
           "title": "Set strength 3 and listen",
-          "body": "The knob's default is the 200 Hz high-pass. Play the loudness-matched before and after and hear the rumble floor drop while the band above the cutoff stays put."
+          "body": "Strength 3 is the default row in the table above. Play the loudness-matched before and after: the rumble floor drops while the band above the cutoff stays put."
         },
         {
           "title": "Measure the export",
-          "body": "Export the cleaned MP4, then compare the original and cleaned audio in any free spectrum analyzer (Audacity's Plot Spectrum works). Expect roughly −7.7 dB in the 20–200 Hz band and under half a decibel of change in the 300–3400 Hz band at strength 3."
+          "body": "Export the cleaned MP4, then compare original and cleaned audio in any free spectrum analyzer (Audacity's Plot Spectrum works) against the checklist below."
         },
         {
           "title": "Or measure without the tool",
-          "body": "The cutoff for each strength is printed in the table above, so you can put the same 200 Hz high-pass on the sample clip in any editor and land on the same numbers."
+          "body": "Put the same high-pass on the sample clip in any editor, at the cutoff printed for your strength in the table above — you land on the same numbers."
         }
-      ]
+      ],
+      "table": {
+        "caption": "What each check should show",
+        "columns": [
+          "Check",
+          "What confirms the numbers"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Listen to the compare",
+              "The rumble floor drops; the band above the cutoff sounds unchanged"
+            ]
+          },
+          {
+            "cells": [
+              "Plot Spectrum on the export",
+              "The 20–200 Hz band sits near the strength-3 row of the measured table"
+            ]
+          },
+          {
+            "cells": [
+              "The speech band",
+              "Under half a decibel of change in the 300–3400 Hz band"
+            ]
+          },
+          {
+            "cells": [
+              "Any editor, no tool",
+              "The same cutoff as the table lands on the same numbers"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "distortion",
@@ -301,7 +542,7 @@
     {
       "id": "back-to-tool",
       "title": "Back to the tool: put your own video in and listen again",
-      "body": "The table above is one clip; your footage is the one that matters. Pick a video from your device, set the one strength knob, judge the loudness-aligned before and after with your own ears, and export the cleaned MP4 without a watermark — free, no account, and nothing leaves your browser. Use \"Try a sample clip\" first if you want to hear the difference on the measured example, then load your own take and remove the wind from video for real."
+      "body": "The table above is one clip; your footage is the one that matters. Pick a video from your device, set the one strength knob, judge the loudness-aligned before and after with your own ears, and export the cleaned MP4 without a watermark — free, no account, and nothing leaves your browser. Use \"Try a sample clip\" first if you want to hear the difference on the measured example, then load your own take and remove the wind from video for real. And if you want the full mechanism and a self-check you can run yourself, [How local video cleanup works (and where your files go)](/how-local-video-cleanup-works/) has both — or read [why no AI is needed for this job](#ai-answer) first."
     }
   ],
   "faq": [
@@ -356,7 +597,7 @@
         "url": "https://windnoiseclip.com/",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Any (browser-based)",
-      "dateModified": "2026-12-16",
+        "dateModified": "2026-12-16",
         "description": "Browser-based tool that reduces wind rumble in a locally selected video, plays a loudness-matched before and after, and exports a synchronized watermark-free MP4.",
         "publisher": {
           "@type": "Organization",
