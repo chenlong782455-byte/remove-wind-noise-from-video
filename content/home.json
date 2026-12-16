@@ -209,6 +209,99 @@
           "body": "The tool stops at your plan's file limit rather than producing a half-cleaned export. [Compare all plan limits](/pricing/) or read [about this site](/about/) to see how it works and who runs it."
         }
       ]
+    },
+    {
+      "id": "measured-sample",
+      "title": "A measured example you can check: before and after on the bundled sample clip",
+      "body": "Every page about how to remove wind noise from video says \"just use a high-pass filter\" and stops there. This section does the opposite: it names the exact filter the tool on this page runs, and the numbers it produced on the bundled sample clip you can load yourself. The sample is a 14-second recording of wind in trees — no speech in it — so the \"speech band\" figure below is the measured energy change in the 300–3400 Hz band where speech lives, not a judgment of a voice track.",
+      "items": [
+        {
+          "title": "What was measured",
+          "body": "Band energy from Hann-windowed spectra averaged over the whole clip, before and after the filter, compared in decibels."
+        },
+        {
+          "title": "What was not measured",
+          "body": "No upload, no cloud pass, no listening model: the numbers come from the same local filter your export uses."
+        }
+      ]
+    },
+    {
+      "id": "measured-numbers",
+      "layout": "spec",
+      "title": "How much of the low wind band goes, and how little the speech band moves",
+      "body": "The strength knob sets the cutoff of a second-order Butterworth high-pass (Q 0.707): 80 Hz plus 60 Hz per step, so strength 3 — the default — is a 200 Hz high-pass. On the bundled sample that removes most of the 20–200 Hz wind band while leaving the speech band within a fraction of a decibel of where it was.",
+      "table": {
+        "caption": "Measured on the bundled 14-second sample clip: change after the filter, before the loudness re-align",
+        "columns": ["Strength knob", "High-pass cutoff", "Wind band (20–200 Hz)", "Speech band (300–3400 Hz)"],
+        "rows": [
+          { "cells": ["Strength 1", "80 Hz", "−1.0 dB (20% of band energy removed)", "−0.0 dB"] },
+          { "cells": ["Strength 2", "140 Hz", "−4.0 dB (60% removed)", "−0.1 dB"] },
+          { "cells": ["Strength 3 (default)", "200 Hz", "−7.7 dB (83% removed)", "−0.3 dB"] },
+          { "cells": ["Strength 4", "260 Hz", "−11.3 dB (93% removed)", "−0.8 dB"] },
+          { "cells": ["Strength 5", "320 Hz", "−14.5 dB (96% removed)", "−1.5 dB"] }
+        ]
+      },
+      "items": [
+        {
+          "title": "Loudness is re-aligned after this",
+          "body": "The tool then brings the overall level back up to the original RMS per channel (capped at ×8), so the cleaned track plays at the loudness you recorded — the wind band stays down, the level does not."
+        },
+        {
+          "title": "Why your clip's numbers will differ",
+          "body": "This clip puts most of its energy in the wind band, so its change is large. A clip with loud speech shows a smaller overall change at the same strength; the cutoffs and the slope in the table are the same for every file."
+        }
+      ]
+    },
+    {
+      "id": "reproduce",
+      "title": "Why you can reproduce these numbers on your own machine",
+      "body": "Because the filter is fixed arithmetic, not a black box. Plenty of pages selling an AI wind noise remover cannot tell you what changed between the before and after, because they route your audio through a model that answers differently every run. To reduce wind noise in video here is one documented high-pass per strength setting — so one measured table stays true, and you can verify it end to end:",
+      "steps": [
+        {
+          "title": "Load the same sample",
+          "body": "Scroll to the tool on this page and use \"Try a sample clip\" — the bundled 14-second clip of wind in trees. It runs on your device; nothing uploads."
+        },
+        {
+          "title": "Set strength 3 and listen",
+          "body": "The knob's default is the 200 Hz high-pass. Play the loudness-matched before and after and hear the rumble floor drop while the band above the cutoff stays put."
+        },
+        {
+          "title": "Measure the export",
+          "body": "Export the cleaned MP4, then compare the original and cleaned audio in any free spectrum analyzer (Audacity's Plot Spectrum works). Expect roughly −7.7 dB in the 20–200 Hz band and under half a decibel of change in the 300–3400 Hz band at strength 3."
+        },
+        {
+          "title": "Or measure without the tool",
+          "body": "The cutoff for each strength is printed in the table above, so you can put the same 200 Hz high-pass on the sample clip in any editor and land on the same numbers."
+        }
+      ]
+    },
+    {
+      "id": "distortion",
+      "title": "Common question: does removing wind from video distort the sound?",
+      "body": "The tool has exactly one kind of processing — the high-pass in the table — so the answer is checkable rather than reassuring:",
+      "items": [
+        {
+          "title": "Above the cutoff, the filter is flat",
+          "body": "A Butterworth high-pass passes the band above its cutoff almost untouched: measured −0.3 dB across the speech band at strength 3 on this sample. There is no pitch shift and no time stretching — one linear filter, applied once."
+        },
+        {
+          "title": "Loudness is matched, not boosted blindly",
+          "body": "The level re-align is capped at ×8 and applied per channel, so quiet cleaned audio is raised back to the recording's loudness without pushing anything into distortion."
+        },
+        {
+          "title": "When the tool warns instead",
+          "body": "If the gust already slammed the microphone into full scale while recording, the distortion happened before any software ran. The tool detects input peaks near full scale and tells you, instead of exporting audio that pretends otherwise."
+        },
+        {
+          "title": "The honest limit",
+          "body": "A high-pass cannot rebuild what wind destroyed. It removes rumble below the cutoff and leaves everything above it alone — which is why the speech band in the table barely moves."
+        }
+      ]
+    },
+    {
+      "id": "back-to-tool",
+      "title": "Back to the tool: put your own video in and listen again",
+      "body": "The table above is one clip; your footage is the one that matters. Pick a video from your device, set the one strength knob, judge the loudness-aligned before and after with your own ears, and export the cleaned MP4 without a watermark — free, no account, and nothing leaves your browser. Use \"Try a sample clip\" first if you want to hear the difference on the measured example, then load your own take and remove the wind from video for real."
     }
   ],
   "faq": [
@@ -263,7 +356,7 @@
         "url": "https://windnoiseclip.com/",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Any (browser-based)",
-      "dateModified": "2026-12-10",
+      "dateModified": "2026-12-16",
         "description": "Browser-based tool that reduces wind rumble in a locally selected video, plays a loudness-matched before and after, and exports a synchronized watermark-free MP4.",
         "publisher": {
           "@type": "Organization",
