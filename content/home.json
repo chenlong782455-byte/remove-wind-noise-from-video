@@ -467,19 +467,19 @@
       "steps": [
         {
           "title": "Load the same sample",
-          "body": "Use \"Try a sample clip\" in the tool on this page — the bundled 14-second clip of wind in trees. Nothing uploads."
+          "body": "Use \"Try a sample clip\" — the bundled 14-second wind-in-trees clip. Nothing uploads."
         },
         {
           "title": "Set strength 3 and listen",
-          "body": "Strength 3 is the default row in the table above. Play the loudness-matched before and after: the rumble floor drops while the band above the cutoff stays put."
+          "body": "Strength 3 is the table's default row. In the loudness-matched compare, the rumble floor drops; the band above the cutoff stays."
         },
         {
           "title": "Measure the export",
-          "body": "Export the cleaned MP4, then compare original and cleaned audio in any free spectrum analyzer (Audacity's Plot Spectrum works) against the checklist below."
+          "body": "Export the MP4 and plot both audios in a free analyzer (Audacity's Plot Spectrum) against the checklist below."
         },
         {
           "title": "Or measure without the tool",
-          "body": "Put the same high-pass on the sample clip in any editor, at the cutoff printed for your strength in the table above — you land on the same numbers."
+          "body": "Apply the same high-pass from the table's cutoff column to the sample in any editor — you land on the same numbers."
         }
       ],
       "table": {
@@ -542,7 +542,25 @@
     {
       "id": "back-to-tool",
       "title": "Back to the tool: put your own video in and listen again",
-      "body": "The table above is one clip; your footage is the one that matters. Pick a video from your device, set the one strength knob, judge the loudness-aligned before and after with your own ears, and export the cleaned MP4 without a watermark — free, no account, and nothing leaves your browser. Use \"Try a sample clip\" first if you want to hear the difference on the measured example, then load your own take and remove the wind from video for real. And if you want the full mechanism and a self-check you can run yourself, [How local video cleanup works (and where your files go)](/how-local-video-cleanup-works/) has both — or read [why no AI is needed for this job](#ai-answer) first."
+      "body": "The table above is one clip; your footage is the one that matters.",
+      "items": [
+        {
+          "title": "Pick, set, listen, export",
+          "body": "Pick a video from your device, set the one strength knob, judge the loudness-aligned before and after with your own ears, and export the cleaned MP4 without a watermark."
+        },
+        {
+          "title": "Free, no account, nothing leaves your browser",
+          "body": "No sign-up, no upload — the cleaned file exports straight from your machine."
+        },
+        {
+          "title": "Start on the measured example",
+          "body": "Use \"Try a sample clip\" first to hear the difference, then load your own take and remove the wind from video for real."
+        },
+        {
+          "title": "Want the mechanism?",
+          "body": "[How local video cleanup works (and where your files go)](/how-local-video-cleanup-works/) has the full mechanism and a self-check you can run yourself — or read [why no AI is needed for this job](#ai-answer) first."
+        }
+      ]
     }
   ],
   "faq": [
