@@ -50,7 +50,7 @@
       "id": "direct-answer",
       "title": "How to remove wind noise from video: the direct answer",
       "diagram": "cleanup-flow",
-      "body": "Short answer: pick the video on your device, set the single strength knob, listen to the loudness-matched before and after in the tool above, and export the cleaned MP4. That is the whole wind noise removal job, and it never needs an upload or an account.",
+      "body": "Short answer: pick the video on your device, set the single strength knob, listen to the loudness-matched before and after in the tool above, and export the cleaned MP4. That is the whole wind noise removal job, and it never needs an upload or an account. For the full mechanism and a self-check you can run yourself, see [how local video cleanup works](/how-local-video-cleanup-works/).",
       "items": [
         {
           "title": "Why one band is enough",
