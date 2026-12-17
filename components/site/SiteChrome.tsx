@@ -48,7 +48,6 @@ export function SiteHeader({ config, route, currentPath }: { config: SiteConfig;
               {item.label}
             </a>
           ))}
-          {here !== "/" ? <a className="header-action nav-mobile-action" href="/#wind-tool">{u.chooseVideo}</a> : null}
         </nav>
         {here !== "/" ? <a className="header-action" href="/#wind-tool">{u.chooseVideo}</a> : null}
       </div>
