@@ -35,15 +35,15 @@
       "items": [
         {
           "title": "Clean a clip with your internet off",
-          "body": "Open the page, then disconnect from the network. Select a file and run the cleanup through to export. It still works completely, because everything after the page load happens locally — a tool that needed a server would stop at the first step."
+          "body": "**Disconnect:** open the page, then drop off the network. **Run:** select a file and take the cleanup through to export. **It still works completely:** everything after the page load happens locally — a tool that needed a server would stop at the first step."
         },
         {
           "title": "Watch the network panel",
-          "body": "Open your browser's developer tools, switch to the Network tab, and run a cleanup with it open. You will see the page's own files load at the start and nothing afterward: no requests carrying media content to any server. This is the same check the site runs before every release."
+          "body": "**Open:** your browser's developer tools, on the Network tab. **Run:** a cleanup with the panel open. **Watch:** the page's own files load at the start and nothing afterward — no requests carrying media content to any server. This is the same check the site runs before every release."
         },
         {
           "title": "Inspect the exported MP4",
-          "body": "Play the exported file and check it against the original: the timestamps match, the duration matches, and the lip sync is intact. The export is a complete, ordinary video file produced on your machine — not a preview or a clip trimmed to fit a free allowance."
+          "body": "**Compare:** play the exported file against the original — the timestamps match, the duration matches, and the lip sync is intact. **What you have:** a complete, ordinary video file produced on your machine, not a preview or a clip trimmed to fit a free allowance."
         }
       ]
     },

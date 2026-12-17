@@ -579,6 +579,9 @@ body {
   margin: 0;
   color: var(--muted);
 }
+.section-head p + p {
+  margin-top: 10px;
+}
 .step-list {
   margin: 28px 0 0;
   padding: 0;
@@ -703,7 +706,7 @@ body {
   padding-bottom: 44px;
 }
 .foot-name {
-  margin: 0 0 8px;
+  margin: 0 0 10px;
   color: var(--text);
   font-weight: 600;
 }
@@ -861,7 +864,7 @@ body {
 }
 /* Structured check items: the body split into short scannable lines. */
 .point-list .check-line {
-  margin: 2px 0 0;
+  margin: 10px 0 0;
   font-size: 0.95rem;
   padding-left: 1.1em;
   text-indent: -1.1em;
@@ -872,7 +875,7 @@ body {
   margin-right: 0.45em;
 }
 .point-list li > h3 + .check-line {
-  margin-top: 6px;
+  margin-top: 10px;
 }
 
 .split-feature {

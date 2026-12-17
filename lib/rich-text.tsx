@@ -25,6 +25,17 @@ export function inline(text: string): ReactNode[] {
         </a>
       );
     }
+    // **Bold lead labels** give a long line a scannable anchor; the rest is plain copy.
+    const boldParts = part.split(/(\*\*[^*]+\*\*)/g);
+    if (boldParts.length > 1) {
+      return (
+        <span key={i}>
+          {boldParts.map((b, j) =>
+            /^\*\*[^*]+\*\*$/.test(b) ? <strong key={j}>{b.slice(2, -2)}</strong> : b,
+          )}
+        </span>
+      );
+    }
     return <span key={i}>{part}</span>;
   });
 }
