@@ -163,7 +163,22 @@
     {
       "id": "ai-answer",
       "title": "Do you need AI to remove wind noise: the direct answer",
-      "body": "No — and the honest answer to \"does removing wind noise need AI\" is the same. Wind rumble is a physical noise with a known shape, so a filter that targets its band does the whole job, deterministically. The tool on this page removes wind noise from video with one strength knob and no model at all, and [the measured before-and-after below](#measured-sample) shows exactly what changes. If you searched for an AI wind noise remover, you almost certainly want automatic cleanup with nothing to learn — which is what you get here."
+      "layout": "rows",
+      "body": "No — and the honest answer to \"does removing wind noise need AI\" is the same.",
+      "items": [
+        {
+          "title": "A filter does the whole job",
+          "body": "Wind rumble is a physical noise with a known shape, so a filter that targets its band removes it deterministically. The tool on this page removes wind noise from video with one strength knob and no model at all."
+        },
+        {
+          "title": "Measured, not claimed",
+          "body": "[The measured before-and-after below](#measured-sample) shows exactly what changes."
+        },
+        {
+          "title": "What an \"AI wind noise remover\" search actually wants",
+          "body": "If you searched for an AI wind noise remover, you almost certainly want automatic cleanup with nothing to learn — which is what you get here."
+        }
+      ]
     },
     {
       "id": "ai-why-filtering",
