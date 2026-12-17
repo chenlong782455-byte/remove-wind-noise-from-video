@@ -45,6 +45,21 @@
       }
     },
     {
+      "id": "why-iphone-picks-up-wind",
+      "title": "Why the gust lands as rumble, and where the rumble sits",
+      "body": "A microphone is a pressure sensor, and moving air is pressure that never stops changing. A gust deposits its energy in the low frequencies — measured outdoor gusts put most of it below 300 Hz — while the consonants that make an interview intelligible live above that line. Rumble and speech overlap in time, not in pitch, which is why a filter can help where volume cannot.",
+      "items": [
+        {
+          "title": "The rumble band and the speech band barely touch",
+          "body": "The speech that carries an interview sits from roughly 300 Hz to 3.4 kHz; wind rumble concentrates below 200 Hz. A cutoff just under the speech band therefore removes the blanket without thinning the voice."
+        },
+        {
+          "title": "Why the damage lands on the consonants first",
+          "body": "A gust is a burst, not a steady tone: it slams the capsule for a fraction of a second, and the crisp edges of speech — t, k, s — are what vanish under it."
+        }
+      ]
+    },
+    {
       "id": "prevent-it-next-time",
       "title": "For the next shoot: stop wind before it hits the mic",
       "body": "This page is about footage you have already shot, so treat this as a note for next time. These habits remove most wind problems at the source:",
@@ -143,6 +158,25 @@
         {
           "title": "Check it for yourself",
           "body": "Curious how that cleanup actually works on your audio — and how to check for yourself that nothing is uploaded? [How local video cleanup works (and where your files go)](/how-local-video-cleanup-works/) walks through the mechanism step by step."
+        }
+      ]
+    },
+    {
+      "id": "when-clipping",
+      "title": "When to clip the ruined part instead of cleaning the whole take",
+      "body": "The tool cleans the whole audio track — there is no section picker — so the decision is between cleaning everything and cutting something. Decide it with one playback, in this order:",
+      "items": [
+        {
+          "title": "Clean first, cut after",
+          "body": "Trim before cleaning and you may throw away words the filter would have kept. Run the clip through once, listen to the loudness-matched compare, then judge what still needs cutting."
+        },
+        {
+          "title": "One gust, one answer",
+          "body": "If a single gust hit a single answer, clean the whole clip and trim that answer's worst seconds in your editor afterwards. The picture never changes, so the cut leaves no trace."
+        },
+        {
+          "title": "Rumble under the whole take",
+          "body": "Outdoor interviews rarely offer a clean stretch to cut to. When the rumble runs under every answer, trimming just moves the problem — the filter is the fix, not the scissors."
         }
       ]
     },

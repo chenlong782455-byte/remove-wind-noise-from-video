@@ -53,7 +53,7 @@ function MicMapFigure() {
         </text>
       </svg>
       <figcaption>
-        None of the three has a windscreen, and the bottom-edge mic the Camera app records through is the most exposed opening on the body.
+        Drawn to no scale on purpose: what matters is that all three openings sit flush with the body behind a pinhole, so nothing breaks the airflow before it reaches a capsule.
       </figcaption>
     </figure>
   );

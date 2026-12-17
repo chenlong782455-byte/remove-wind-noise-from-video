@@ -76,7 +76,13 @@ export function IphoneGuidePage() {
                   {s.items.map((item) => (
                     <li key={item.title}>
                       <h3>{item.title}</h3>
-                      <p>{renderRich(item.body)}</p>
+                      {(item.body ?? "")
+                        .split(/(?<=[.!?])\s+/)
+                        .map((line) => line.trim())
+                        .filter(Boolean)
+                        .map((line, i) => (
+                          <p className="check-line" key={i}>{renderRich(line)}</p>
+                        ))}
                     </li>
                   ))}
                 </ul>
@@ -90,7 +96,7 @@ export function IphoneGuidePage() {
             <div className="section-head">
               <h2 id="related-guides-title">Related guide</h2>
             </div>
-            <p>Want to know what the cleanup actually does to your audio — and where your file goes while it runs? The guide <a href="/how-local-video-cleanup-works/">How local video cleanup works (and where your files go)</a> walks through the on-device mechanism and how to verify yourself that nothing uploads.</p>
+            <p>The companion reading for this page: <a href="/how-local-video-cleanup-works/">How local video cleanup works (and where your files go)</a>. It pays off most after your first cleaned clip, when the before-and-after difference is still fresh in your ears.</p>
           </div>
         </section>
         {(c.faq ?? []).length ? (
