@@ -152,7 +152,7 @@
         },
         {
           "title": "Automatic, not artificial",
-          "body": "Search results for an AI wind noise remover usually just want automatic cleanup with no sliders to learn. This tool gives you exactly that, without the AI claim: deterministic processing you can repeat on the same file and get the same result."
+          "body": "There is no model to download and no server to wait for: the engine is fixed arithmetic that runs in your browser, and a real 52-second recording cleans in about two seconds on an ordinary laptop."
         },
         {
           "title": "Limits stay visible",
@@ -486,7 +486,7 @@
         },
         {
           "title": "Set strength 3 and listen",
-          "body": "Strength 3 is the table's default row. In the loudness-matched compare, the rumble floor drops; the band above the cutoff stays."
+          "body": "Strength 3 is the table's default row. Judge the compare at the loudest gust, not from the top of the clip: a gust that still rumbles at strength 3 is the cue to step up one level and listen again."
         },
         {
           "title": "Measure the export",
@@ -605,7 +605,7 @@
     },
     {
       "question": "Is this an AI wind noise remover?",
-      "answer": "No, and it does not pretend to be. It is automatic, single-knob wind noise removal: the engine targets the low-frequency band where wind rumble lives and reduces it by the strength you set. Most searches for an AI wind noise remover really want automatic cleanup with no sliders to learn, which is exactly what this tool does — with the honest difference that it is deterministic processing, not a machine-learning model."
+      "answer": "No, and it does not pretend to be. It is automatic, single-knob wind noise removal: the engine targets the low-frequency band where wind rumble lives and reduces it by the strength you set. The honest difference is that it is deterministic processing, not a machine-learning model — the change is one high-pass filter at the cutoff the strength table lists, so the same file gives the same result on every run."
     },
     {
       "question": "How do I remove wind noise from a video I already shot?",
@@ -701,7 +701,7 @@
             "name": "Is this an AI wind noise remover?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No, and it does not pretend to be. It is automatic, single-knob wind noise removal: the engine targets the low-frequency band where wind rumble lives and reduces it by the strength you set. Most searches for an AI wind noise remover really want automatic cleanup with no sliders to learn, which is exactly what this tool does — with the honest difference that it is deterministic processing, not a machine-learning model."
+              "text": "No, and it does not pretend to be. It is automatic, single-knob wind noise removal: the engine targets the low-frequency band where wind rumble lives and reduces it by the strength you set. The honest difference is that it is deterministic processing, not a machine-learning model — the change is one high-pass filter at the cutoff the strength table lists, so the same file gives the same result on every run."
             }
           },
           {
