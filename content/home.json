@@ -555,6 +555,98 @@
       ]
     },
     {
+      "id": "reduce-vs-remove",
+      "title": "Reduce vs remove: how much wind to take out",
+      "body": "You cannot remove wind from video completely without taking the voice with it: wind rumble and the lowest speech fundamentals overlap, so the honest goal is to reduce wind noise in video until the words carry again. The in-browser wind-noise tool at the top of this page — pick a video, one strength knob, a loudness-matched before-and-after, and a local, watermark-free MP4 export — sets that balance with one cutoff, and the measured table below shows exactly what each setting takes out.",
+      "items": [
+        {
+          "title": "Reduce, not delete",
+          "body": "Wind energy and speech overlap, so a filter that removed every trace of wind would hollow out the voice. Reduce wind noise in video to the level where the words carry clearly, then stop."
+        },
+        {
+          "title": "What each strength takes out",
+          "body": "Each step raises the high-pass cutoff by 60 Hz — 80 Hz at strength 1 up to 320 Hz at strength 5. Start at strength 2–3 and climb only if rumble still masks the words."
+        },
+        {
+          "title": "How to tell you have taken enough",
+          "body": "In the loudness-matched compare, the rumble floor drops and the voice stays put. That is the whole signal: enough wind removed, nothing of the voice gone."
+        },
+        {
+          "title": "When removal is impossible",
+          "body": "A gust that clipped the microphone destroyed information before any software ran, so no filter restores it. The tool detects full-scale input peaks and warns you instead of pretending."
+        }
+      ]
+    },
+    {
+      "id": "dial-by-ear",
+      "title": "Over-filtering makes voices thin: dial by ear",
+      "body": "A cutoff pushed into the voice's own range starts shaving its body: first the warmth goes, then the consonants get dull. Re-aligning the loudness can restore volume but not tone — so dial by ear, one step at a time.",
+      "items": [
+        {
+          "title": "The thin-voice signal",
+          "body": "If the cleaned compare sounds like the speaker is talking through a wall, the cutoff has crossed into speech. Drop one strength level and listen again — 60 Hz is the whole difference between adjacent steps."
+        },
+        {
+          "title": "Voices sit lower than you think",
+          "body": "Most adult speech fundamentals run roughly 85–180 Hz, and the intelligibility you actually need lives in the consonants above them. That is why strength 3's 200 Hz cutoff usually cleans the rumble while the words survive — but every voice is different."
+        },
+        {
+          "title": "Judge on the matched compare",
+          "body": "Because the tool brings the level back up to the recording's loudness after filtering, a thin voice is not hiding behind missing volume — what you hear in the compare is what the filter did."
+        },
+        {
+          "title": "Nothing to undo",
+          "body": "Changing the strength knob re-filters from your original file, so you can step up and down as often as you like before exporting. The compare updates with each change."
+        }
+      ]
+    },
+    {
+      "id": "check-words-survived",
+      "title": "Check the words survived on the matched preview",
+      "body": "A cleaned clip always sounds better if it plays quieter — the noise went down, but so did everything else. The tool's preview plays roughly eight seconds of original and cleaned audio, at the video position you choose, at matched loudness — so the words have to stand on their own. Use it like this:",
+      "steps": [
+        {
+          "title": "Set the position where speech matters",
+          "body": "Move the preview point to a sentence you actually need, not a quiet gap between gusts."
+        },
+        {
+          "title": "Listen to the matched compare",
+          "body": "Original and cleaned at the same loudness. If the only thing that changed is the rumble floor, the words survived."
+        },
+        {
+          "title": "Listen for the consonants",
+          "body": "Check t, s and k sounds in the cleaned pass. A dull consonant means the cutoff reached into speech — step the strength down one level."
+        },
+        {
+          "title": "Then export the full file",
+          "body": "The preview is an eight-second excerpt; the export applies the same filter to your whole video. Make the decision here, then export once."
+        }
+      ]
+    },
+    {
+      "id": "export-reduced-mp4",
+      "title": "Export the reduced MP4 locally",
+      "body": "Once the matched preview convinces you, exporting is the same local job as the filtering. How to reduce wind noise in video ends with an MP4 written straight back to your own device:",
+      "items": [
+        {
+          "title": "Same timeline, sync kept",
+          "body": "The export runs the same filter over the full audio track and re-wraps your original picture, so audio and video stay in sync to the frame."
+        },
+        {
+          "title": "No watermark",
+          "body": "The exported MP4 is exactly what the filter produced — no stamped logo, ready to drop into any editor."
+        },
+        {
+          "title": "Works offline once loaded",
+          "body": "Filtering and export run in your browser on your machine: no account, no upload queue, and nothing waits on a server."
+        },
+        {
+          "title": "Where the file goes",
+          "body": "The download lands in your browser's usual folder as your-name-clean.mp4, next to your original file."
+        }
+      ]
+    },
+    {
       "id": "back-to-tool",
       "title": "Back to the tool: put your own video in and listen again",
       "body": "The table above is one clip; your footage is the one that matters.",
@@ -630,7 +722,7 @@
         "url": "https://windnoiseclip.com/",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Any (browser-based)",
-        "dateModified": "2026-12-16",
+        "dateModified": "2026-12-18",
         "description": "Browser-based tool that reduces wind rumble in a locally selected video, plays a loudness-matched before and after, and exports a synchronized watermark-free MP4.",
         "publisher": {
           "@type": "Organization",
