@@ -257,10 +257,16 @@ async function handleApi(request, url, env) {
   }
   if (request.method === "GET" && path === "/api/auth/me") return json({ user: null });
   if (request.method === "POST" && path === "/api/auth/logout") return json({ ok: true });
-  if (request.method === "GET" && path === "/api/pay/plan") return json(plans());
+  if (request.method === "GET" && path === "/api/pay/status") {
+    const status = json(payStatus(env));
+    status.headers.set("X-Shipsite-Checkout", "inline-v1");
+    return status;
+  }
+  if (request.method === "GET" && path === "/api/pay/plan") return json(plans(env));
   if (request.method === "GET" && path === "/api/pay/checkout") return startCheckout(url, env);
   if (request.method === "POST" && path === "/api/pay/webhook") return handleWebhook(request, env);
-  if (request.method === "GET" && (path === "/api/pay/portal" || path === "/api/pay/return")) {
+  if (request.method === "GET" && path === "/api/pay/return") return handlePayReturn(url, env);
+  if (request.method === "GET" && path === "/api/pay/portal") {
     return Response.redirect(new URL("/pricing/", url.origin).toString(), 302);
   }
   if (path.startsWith("/api/pay/")) return json({ error: "billing_not_connected" }, 503);
@@ -271,37 +277,175 @@ async function handleApi(request, url, env) {
   return json({ error: "not_found" }, 404);
 }
 
-const TIERS = {
-  editor: { product: "editor", name: "Editor", amount: 800, interval: "month", seconds: 1800 },
-  "editor-annual": { product: "editor", name: "Editor", amount: 8000, interval: "year", seconds: 1800 },
-  studio: { product: "studio", name: "Studio", amount: 2900, interval: "month", seconds: 3600 },
-  "studio-annual": { product: "studio", name: "Studio", amount: 29000, interval: "year", seconds: 3600 },
+// --- Payments (Stripe hosted checkout) --------------------------------
+// Approved pricing contract (monetization/1.3, `tiers`): Pro $7/mo,
+// Pro annual $70/yr, Studio $19/mo, Studio annual $190/yr. The intro
+// offer is Pro's first month at $1, first-time customers only: Stripe
+// coupon (amount_off 600 USD, duration once) behind promotion code
+// WINDPRO1 with restrictions.first_time_transaction, applied by the
+// buyer at hosted checkout via allow_promotion_codes — never baked into
+// every session as a discount. Price ids come from environment vars
+// ([env.preview.vars] carries the test-mode ids; production gets live
+// ids when sales open there), so no price id is a literal. Keys are
+// picked by the environment the Worker runs in (SHIPSITE_ENVIRONMENT
+// from wrangler.toml), never by which keys it finds: preview charges
+// with PAYMENT_TEST_SECRET_KEY, production with the live
+// PAYMENT_SECRET_KEY (the test key is never on the production Worker).
+// The pricing page stays closed while the site launches free-first;
+// these routes only answer once this environment's keys AND price ids
+// are bound.
+export const APPROVED_PLANS = {
+  pro: { id: "pro", name: "Pro", amountUsd: 7, interval: "month", priceVar: "STRIPE_PRICE_PRO" },
+  "pro-annual": { id: "pro-annual", name: "Pro", amountUsd: 70, interval: "year", priceVar: "STRIPE_PRICE_PRO_ANNUAL" },
+  studio: { id: "studio", name: "Studio", amountUsd: 19, interval: "month", priceVar: "STRIPE_PRICE_STUDIO" },
+  "studio-annual": { id: "studio-annual", name: "Studio", amountUsd: 190, interval: "year", priceVar: "STRIPE_PRICE_STUDIO_ANNUAL" },
 };
 
-function plans() {
-  // Sign-in is not connected, so nothing is sold yet. The numbers match the
-  // pricing contract so the page and the Worker agree when sales open.
+// Tier limits are the contract's per-tier quotas, unchanged.
+const PLAN_LIMITS = {
+  pro: { max_clip_seconds: 1800, minutes_per_month: 360 },
+  studio: { max_clip_seconds: 3600, minutes_per_month: 1800 },
+};
+
+function payKey(env) {
+  return env.SHIPSITE_ENVIRONMENT === "production" ? env.PAYMENT_SECRET_KEY : env.PAYMENT_TEST_SECRET_KEY;
+}
+
+function payMode(key) {
+  return /^(sk|rk)_live_/.test(key || "") ? "live" : "test";
+}
+
+export function payStatus(env) {
+  const key = payKey(env);
+  const keysBound = Boolean(key);
+  const planList = Object.values(APPROVED_PLANS);
+  const products = planList.map((plan) => env[plan.priceVar]).filter(Boolean);
   return {
-    public_sales: false,
-    paid: false,
-    plan: null,
-    limits: { max_clip_seconds: 60, minutes_per_month: 0 },
-    used: { minutes: 0 },
-    plans: {
-      free: { id: "free", name: "Free", price_usd: 0, interval: "none", limits: { max_clip_seconds: 60, minutes_per_month: 0 } },
-      editor: { id: "editor", name: "Editor", price_usd: 8, interval: "month", limits: { max_clip_seconds: 1800, minutes_per_month: 360 } },
-      "editor-annual": { id: "editor-annual", name: "Editor", price_usd: 80, interval: "year", limits: { max_clip_seconds: 1800, minutes_per_month: 360 } },
-      studio: { id: "studio", name: "Studio", price_usd: 29, interval: "month", limits: { max_clip_seconds: 3600, minutes_per_month: 1800 } },
-      "studio-annual": { id: "studio-annual", name: "Studio", price_usd: 290, interval: "year", limits: { max_clip_seconds: 3600, minutes_per_month: 1800 } },
-    },
+    keysBound,
+    mode: keysBound ? payMode(key) : "setup",
+    project: env.SHIPSITE_PROJECT_ID || null,
+    products,
+    ready: keysBound && products.length === planList.length,
   };
 }
 
-async function startCheckout(url) {
-  // A browser is sent somewhere it can read; a script gets the JSON reason.
-  const wantsPage = (url.searchParams.get("accept") === "html") || false;
-  void wantsPage;
-  return json({ error: "sales_paused", public_sales: false }, 503);
+function plans(env) {
+  const free = { max_clip_seconds: 60, minutes_per_month: 0 };
+  const tiers = { free: { id: "free", name: "Free", price_usd: 0, interval: "none", limits: free } };
+  for (const plan of Object.values(APPROVED_PLANS)) {
+    tiers[plan.id] = { id: plan.id, name: plan.name, price_usd: plan.amountUsd, interval: plan.interval, limits: PLAN_LIMITS[plan.id.replace(/-annual$/, "")] };
+  }
+  return {
+    public_sales: payStatus(env).ready,
+    paid: false,
+    plan: null,
+    limits: free,
+    used: { minutes: 0 },
+    plans: tiers,
+  };
+}
+
+// An opaque order row is persisted before the buyer is redirected, bound
+// to project, tier, approved amount, currency, period and environment
+// mode, keyed by the provider session id (idempotent on duplicate
+// callbacks). No sign-in exists yet, so the buyer column stays unset.
+async function recordOrder(env, session, plan, mode) {
+  if (!env.DB || !session?.id) return;
+  const now = new Date().toISOString();
+  const id = `ord_${crypto.randomUUID().replaceAll("-", "").slice(0, 16)}`;
+  await env.DB.prepare(
+    "INSERT OR IGNORE INTO shipsite_pay_orders (id, session_id, project, tier, amount_usd, currency, interval, mode, buyer, status, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)"
+  ).bind(id, session.id, env.SHIPSITE_PROJECT_ID || "", plan.id, plan.amountUsd, "usd", plan.interval, mode, null, "pending", now, now).run();
+}
+
+async function settleOrder(env, sessionId, status, paymentIntent) {
+  if (!env.DB || !sessionId) return;
+  if (paymentIntent) {
+    await env.DB.prepare("UPDATE shipsite_pay_orders SET status = ?, payment_intent = ?, updated_at = ? WHERE session_id = ? AND status = 'pending'").bind(status, paymentIntent, new Date().toISOString(), sessionId).run();
+  } else {
+    await env.DB.prepare("UPDATE shipsite_pay_orders SET status = ?, updated_at = ? WHERE session_id = ? AND status = 'pending'").bind(status, new Date().toISOString(), sessionId).run();
+  }
+}
+
+export async function startCheckout(url, env, fetchImpl = globalThis.fetch) {
+  const plan = APPROVED_PLANS[(url.searchParams.get("plan") || "").trim()];
+  if (!plan) return json({ error: "unknown_plan", plans: Object.keys(APPROVED_PLANS) }, 400);
+  const intervalParam = url.searchParams.get("interval");
+  if (intervalParam && intervalParam !== plan.interval) {
+    return json({ error: "wrong_interval", plan: plan.id, interval: plan.interval }, 400);
+  }
+  const key = payKey(env);
+  if (!key) return json({ error: "sales_closed", reason: "payment_keys_unbound", public_sales: false }, 503);
+  const priceId = env[plan.priceVar];
+  if (!priceId) return json({ error: "missing_price", reason: plan.priceVar, public_sales: false }, 503);
+  const origin = env.NEXT_PUBLIC_SITE_URL || url.origin;
+  const form = new URLSearchParams();
+  form.set("mode", "subscription");
+  form.set("line_items[0][price]", priceId);
+  form.set("line_items[0][quantity]", "1");
+  form.set("client_reference_id", plan.id);
+  form.set("allow_promotion_codes", "true");
+  form.set("success_url", `${origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`);
+  form.set("cancel_url", `${origin}/pricing/?checkout=cancelled`);
+  form.set("metadata[shipsite_project_id]", env.SHIPSITE_PROJECT_ID || "");
+  form.set("metadata[shipsite_tier_id]", plan.id);
+  form.set("subscription_data[metadata][shipsite_project_id]", env.SHIPSITE_PROJECT_ID || "");
+  form.set("subscription_data[metadata][shipsite_tier_id]", plan.id);
+  let session;
+  try {
+    const response = await fetchImpl("https://api.stripe.com/v1/checkout/sessions", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/x-www-form-urlencoded" },
+      body: form.toString(),
+    });
+    session = await response.json();
+    if (!response.ok || typeof session?.url !== "string" || !session.url.startsWith("https://")) {
+      return json({ error: "checkout_failed", reason: session?.error?.code || `provider_status_${response.status}` }, 503);
+    }
+  } catch {
+    return json({ error: "checkout_failed", reason: "provider_unreachable" }, 503);
+  }
+  await recordOrder(env, session, plan, payMode(key));
+  // A browser follows this to the provider's hosted page; the inline
+  // checkout wrapper turns it into { redirect } for scripts.
+  return new Response(null, { status: 302, headers: { Location: session.url, "Cache-Control": "private, no-store" } });
+}
+
+// On return, the original checkout is retrieved server-side with this
+// environment's own credentials: project, tier, price id, currency,
+// payment status and the settled amount against the approved price
+// (settled + discount == approved, so the first-time coupon shows but no
+// price is manipulated). Unverifiable or mismatched orders stay ungranted.
+async function handlePayReturn(url, env) {
+  const sessionId = (url.searchParams.get("session_id") || "").trim();
+  const key = payKey(env);
+  let verified = false;
+  if (sessionId && key) {
+    try {
+      const endpoint = `https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}?expand[]=line_items.data.price`;
+      const response = await globalThis.fetch(endpoint, { headers: { Authorization: `Bearer ${key}` } });
+      const session = await response.json();
+      const plan = APPROVED_PLANS[session?.metadata?.shipsite_tier_id || ""];
+      const price = session?.line_items?.data?.[0]?.price;
+      const full = plan ? plan.amountUsd * 100 : null;
+      const discount = session?.total_details?.amount_discount;
+      verified = Boolean(
+        plan &&
+        session.metadata.shipsite_project_id === env.SHIPSITE_PROJECT_ID &&
+        price?.id === env[plan.priceVar] &&
+        price?.type === "recurring" &&
+        session.currency === "usd" &&
+        session.payment_status === "paid" &&
+        Number.isInteger(discount) && discount >= 0 && discount < full &&
+        session.amount_total === full - discount
+      );
+      if (verified) await settleOrder(env, sessionId, "paid", session.payment_intent);
+    } catch {
+      verified = false;
+    }
+  }
+  const back = new URL(verified ? "/pricing/?checkout=complete" : "/pricing/?checkout=unverified", url.origin);
+  return Response.redirect(back.toString(), 302);
 }
 
 async function handleWebhook(request, env) {
@@ -314,6 +458,15 @@ async function handleWebhook(request, env) {
   const object = event.data?.object || {};
   const tier = object.metadata?.shipsite_tier_id || "";
   const amount = typeof object.amount_total === "number" ? object.amount_total / 100 : typeof object.amount_paid === "number" ? object.amount_paid / 100 : null;
+  // Settle the original order row: paid on completed checkout (idempotent,
+  // keyed by session id), refunded when the provider refunds it. Pending,
+  // mismatched or unverifiable orders stay ungranted.
+  if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {
+    await settleOrder(env, object.id, object.payment_status === "paid" ? "paid" : "pending", object.payment_intent || null);
+  } else if (event.type === "charge.refunded" && object.payment_intent) {
+    await env.DB?.prepare("UPDATE shipsite_pay_orders SET status = 'refunded', updated_at = ? WHERE payment_intent = ? AND status = 'paid'")
+      .bind(new Date().toISOString(), object.payment_intent).run();
+  }
   return json({ received: true, type: event.type || "unknown", tier, amount_usd: amount });
 }
 
