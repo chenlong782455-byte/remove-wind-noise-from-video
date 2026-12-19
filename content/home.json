@@ -143,7 +143,7 @@
       "layout": "split",
       "id": "one-knob",
       "title": "Why one strength knob is enough",
-      "body": "This tool is honest about what it is: automatic, single-knob cleanup — not an AI model. Wind rumble occupies a known low-frequency band under speech, so the engine's whole job is to reduce that band by the amount the knob sets, then re-align loudness so the before and after tells the truth. Five levels beat forty sliders: fewer settings to guess, and the loudness-matched preview — not a meter — is the judge.",
+      "body": "This tool is honest about what it is: automatic, single-knob cleanup — not an AI model. Wind rumble occupies a known low-frequency band under speech, so the engine's whole job is to reduce that band by the amount the knob sets, then re-align loudness so the before and after tells the truth. The loudness-matched preview — not a meter — is the judge.",
       "diagram": "wind-band",
       "items": [
         {
