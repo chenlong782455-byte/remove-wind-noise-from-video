@@ -100,6 +100,7 @@ export function HomePage() {
         <section className="hero">
           <div className="hero-copy">
             <h1>{home.h1}</h1>
+            {home.heroHint ? <p className="ss-hint">{home.heroHint}</p> : null}
             <p className="lede">{lede(home.heroText)}</p>
           </div>
           <WindTool u={u} />

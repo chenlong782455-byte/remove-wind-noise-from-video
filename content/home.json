@@ -3,6 +3,7 @@
   "description": "Remove wind noise from video online, free to start, right in your browser. A wind noise remover that never uploads your footage: loudness-matched before/after and a watermark-free MP4 export.",
   "h1": "Remove Wind Noise From Video in Your Browser",
   "heroText": "Wind rumble has buried your best sound bites and a re-record is not an option. This tool cleans the audio of a video you pick on your own device, plays the original and cleaned sound back at the same video position for a loudness-matched before and after, and exports the full synchronized video without a watermark. Your footage never leaves your browser, and the free tier needs no account.",
+  "heroHint": "Browser-local wind-noise filtering: pick a file → one strength knob → loudness-matched before/after listen → watermark-free MP4 export, nothing ever uploads.",
   "ctas": [
     {
       "label": "Clean My Video",
@@ -16,6 +17,63 @@
     }
   ],
   "sections": [
+    {
+      "id": "reduce-direct-answer",
+      "title": "Reduce wind noise in video: the direct answer",
+      "body": "Short answer: wind lives below roughly 200 Hz and the voice above it, so reducing wind noise in video means cutting that low band, not treating the whole track. The tool above runs one strength knob that moves that cutoff, plays the cleaned audio back at matched loudness against the original, and exports the video with the wind quieted and the voice untouched. You judge the cut by ear at the same video position — not by trusting a number."
+    },
+    {
+      "id": "reduce-or-remove",
+      "title": "Reduce or remove: the same filter, a lighter cut",
+      "body": "Reduce and remove are the same high-pass at different strengths: a second-order Butterworth whose cutoff rises 60 Hz per strength step. A lighter cut keeps more of the room and the natural edge of the voice; a heavier one trades them for a quieter track. Start low, listen loudness-matched, and step up only while the words still sound like the person who spoke them.",
+      "table": {
+        "caption": "Where to start, by what the clip is for",
+        "columns": ["Goal", "Start at", "What you trade"],
+        "rows": [
+          { "cells": ["Vlog, keep speech natural", "Strength 2 — 140 Hz", "Light gusts go; a little rumble stays"] },
+          { "cells": ["Interview with real gusts", "Strength 4 — 260 Hz", "Wind nearly gone; voice slightly thinner"] },
+          { "cells": ["B-roll or scenery, no speech", "Strength 5 — 320 Hz", "Quietest track; nothing to protect"] }
+        ]
+      }
+    },
+    {
+      "id": "remove-without-rerecording",
+      "title": "Remove wind from video without re-recording",
+      "body": "The take already happened, and a re-record is off the table — that is exactly the case local filtering exists for. Remove wind from video footage after the fact, on your own machine, in three steps:",
+      "steps": [
+        {
+          "title": "Open the clip",
+          "body": "Load the file into [the tool at the top of this page](#wind-tool) — or press “Try a sample clip” first to watch the workflow on bundled footage."
+        },
+        {
+          "title": "Turn one knob",
+          "body": "Set the strength to how hard the wind hit, and judge the loudness-matched before and after instead of guessing an equalizer setting."
+        },
+        {
+          "title": "Export watermark-free",
+          "body": "Download the full MP4 with the cleaned audio re-aligned in sync; nothing uploads at any step."
+        }
+      ]
+    },
+    {
+      "id": "measured-example-cut",
+      "title": "Measured example: what the cut does on the sample clip",
+      "body": "The bundled sample — “Trees in the wind” by דוד שי (CC BY-SA 4.0, Wikimedia Commons), loaded with “Try a sample clip” — is 14 seconds of wind with no speech, so these numbers show what the filter does to the band itself. At the default strength 3, a 200 Hz high-pass takes the 20–200 Hz wind band down 7.7 dB while the 300–3400 Hz speech band moves 0.3 dB; at strength 5 the same filter reaches −14.5 dB and −1.5 dB. The [full per-strength table](#measured-numbers) lists every step, and loudness is re-aligned after the cut.",
+      "table": {
+        "caption": "Measured on the bundled 14-second sample clip, before the loudness re-align",
+        "columns": ["Strength", "High-pass cutoff", "Wind band (20–200 Hz)", "Speech band (300–3400 Hz)"],
+        "rows": [
+          { "cells": ["Strength 1", "80 Hz", "−1.0 dB (20% of band energy removed)", "−0.0 dB"] },
+          { "cells": ["Strength 3 (default)", "200 Hz", "−7.7 dB (83% removed)", "−0.3 dB"] },
+          { "cells": ["Strength 5", "320 Hz", "−14.5 dB (96% removed)", "−1.5 dB"] }
+        ]
+      }
+    },
+    {
+      "id": "judge-it-yourself",
+      "title": "Judge it yourself: before/after on your own clip",
+      "body": "Numbers persuade; ears decide. Load your own take — or start with the sample — in [the tool above](#wind-tool), press play, and switch between the Original and Cleaned buttons at matched loudness. If the words come back clearer and the voice still sounds like the person, adjust the strength once and export the watermark-free MP4. Everything stays in your browser, and the free tier needs no account."
+    },
     {
       "id": "tool",
       "title": "How it works",
@@ -552,7 +610,16 @@
           "title": "The honest limit",
           "body": "A high-pass cannot rebuild what wind destroyed. It removes rumble below the cutoff and leaves everything above it alone — which is why the speech band in the table barely moves."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Where distortion can come from in this tool",
+        "columns": ["Possible source", "Can it happen here?"],
+        "rows": [
+          { "cells": ["The high-pass filter", "No — one linear pass: no pitch shift, no time stretch, flat above the cutoff"] },
+          { "cells": ["The loudness re-align", "No — raised back per channel, capped at ×8"] },
+          { "cells": ["The original recording", "Yes, if the gust clipped the microphone — the tool warns you instead of exporting it silently"] }
+        ]
+      }
     },
     {
       "id": "back-to-tool",
@@ -630,7 +697,7 @@
         "url": "https://windnoiseclip.com/",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Any (browser-based)",
-        "dateModified": "2026-12-16",
+        "dateModified": "2026-12-19",
         "description": "Browser-based tool that reduces wind rumble in a locally selected video, plays a loudness-matched before and after, and exports a synchronized watermark-free MP4.",
         "publisher": {
           "@type": "Organization",
