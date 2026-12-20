@@ -188,7 +188,7 @@
       "items": [
         {
           "title": "1. Move the video to your computer",
-          "body": "AirDrop is the quickest route: select the clip in Photos, share it to your computer, and the original HEVC or H.264 file arrives untouched. A cable works too — plug the iPhone in and copy straight from the device in Finder on a Mac or File Explorer on Windows; the Transfer to Mac or PC setting above decides whether HEVC arrives as-is or pre-converted. Keep the original on the phone untouched until you are happy with the result."
+          "body": "AirDrop is the quickest route: select the clip in Photos, share it to your computer, and the original HEVC or H.264 file arrives untouched. A cable works too — plug the iPhone in and copy straight from the device in Finder on a Mac or File Explorer on Windows; the Transfer to Mac or PC setting above decides whether HEVC arrives as-is or pre-converted. Keep the original on the phone untouched until you are happy with the result. Shot it on a GoPro instead? The [GoPro wind-noise guide](/remove-wind-noise-from-gopro-video/) covers that camera's own recording path."
         },
         {
           "title": "2. Open the tool and drop the file in",

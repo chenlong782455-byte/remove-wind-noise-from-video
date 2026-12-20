@@ -79,6 +79,14 @@ export function HowLocalVideoCleanupWorksPage() {
             </div>
           </section>
         ) : null}
+        <section className="page-section" aria-labelledby="related-guides-title">
+          <div className="wrap about-wrap">
+            <div className="section-head">
+              <h2 id="related-guides-title">Related guides</h2>
+            </div>
+            <p>For a device-specific walkthrough of the same filter, read <a href="/remove-wind-noise-from-video-iphone/">Remove Wind Noise From iPhone Video</a>.</p>
+          </div>
+        </section>
         <section className="closing">
           <div className="wrap">
             <h2>Verify it on your own footage</h2>
