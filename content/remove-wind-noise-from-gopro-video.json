@@ -1,0 +1,65 @@
+{
+  "title": "Remove Wind Noise From GoPro Video – No Upload",
+  "description": "Wind rumble ruining GoPro footage? Cut it in your browser — nothing uploads, loudness-matched before/after preview, watermark-free MP4 export in sync.",
+  "h1": "Remove Wind Noise From GoPro Video",
+  "heroText": "You pulled the card, played the footage back, and the wind is a low thump sitting on every word of the interview. The good news: that rumble is the one kind of noise a filter reliably fixes. This page walks you through rescuing an already-shot GoPro clip in your browser — nothing uploads, you judge the result on a loudness-matched before-and-after listen, and the cleaned MP4 downloads free and watermark-free.",
+  "ctas": [
+    {
+      "label": "Clean up your GoPro clip now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-gopro-catches-wind",
+      "title": "Why your GoPro's audio caught the wind",
+      "body": "A GoPro is built to live out in the weather, and its microphone openings sit exposed on the body exactly where moving air finds them. When a gust passes the camera, the mic picks it up as a low-frequency rumble written straight onto the audio track — and that rumble blankets the speech, so the consonants that make an interview intelligible disappear under it. If that is where you are, the footage is not lost. This page is about fixing the clip you already have, not gearing up for the next shoot."
+    },
+    {
+      "id": "what-removes-it",
+      "title": "What actually removes the rumble from a shot clip",
+      "body": "Wind rumble and speech do not overlap in pitch. The rumble's energy sits below roughly 200 Hz; the voice that carries an interview sits above that line. That separation is the whole fix: cut the low band on the audio track and the rumble drops out while the voice stays intact. It is not a general equalizer exercise or a hit-or-miss AI pass — it is one targeted filter, and it is exactly what the tool on our homepage applies, with a strength knob so you can match the cut to how hard the wind hit."
+    },
+    {
+      "id": "step-by-step",
+      "title": "The fix, step by step",
+      "body": "The whole job runs in your browser against the file on your device. No account, no upload, no wait for a server:",
+      "items": [
+        {
+          "title": "1. Open the tool",
+          "body": "Open the tool on our homepage. It loads in the browser and starts working the moment a file arrives."
+        },
+        {
+          "title": "2. Load the GoPro file straight from the device",
+          "body": "Drop in the clip from your card reader, drive or local folder. The file is read locally — nothing is uploaded or stored at any step of the process."
+        },
+        {
+          "title": "3. Set the strength to match the wind",
+          "body": "Turn the strength knob to how hard the gust hit the mic. Start gentle: wind noise gives way to a light cut, and easing in protects the voice from being thinned along with the rumble."
+        }
+      ]
+    },
+    {
+      "id": "judge-by-ear",
+      "title": "Judge it by ear, not by the knob",
+      "body": "Guessing a filter setting by eye is how voices get dulled. The tool gives you a loudness-matched before-and-after listen: both versions play at the same level, so what you hear is the real difference the filter makes, not just the quieter one winning by default. Listen for the words, not the silence — a light cut often brings the speech clarity back completely, and if the voice starts sounding thin or hollow, you have gone past what the wind took."
+    },
+    {
+      "id": "export",
+      "title": "Export the cleaned clip",
+      "body": "Happy with the listen? Export. The cleaned audio is re-aligned with the video so sync and timestamps hold — the lip movement in the downloaded file matches the sound. The MP4 downloads watermark-free, ready to cut into the project. One honest limit: the filter removes rumble, but it cannot undo damage already done. If a gust was loud enough to clip the microphone, the distortion is baked into the recording and cannot be repaired — the tool will not pretend otherwise."
+    },
+    {
+      "id": "formats-and-privacy",
+      "title": "Formats and privacy",
+      "body": "Common GoPro video files are accepted as-is — drop in what the camera gave you, no conversion step first. Processing and export run entirely in your browser: the zero-upload guarantee is documented in detail on our [how local video cleanup works](/how-local-video-cleanup-works/) page, and it holds for every step from loading to the finished download. Client footage stays on your machine."
+    },
+    {
+      "id": "other-footage",
+      "title": "Shot on something else?",
+      "body": "The same filter works on any clip with wind rumble on the track. If the footage came from a phone instead of the camera, our [iPhone wind-noise guide](/remove-wind-noise-from-video-iphone/) covers that recording path — and the tool is the same one, on the homepage, ready when you are."
+    }
+  ],
+  "faq": []
+}

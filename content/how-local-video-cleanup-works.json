@@ -66,7 +66,7 @@
         },
         {
           "title": "Audio already clipped at recording cannot be repaired",
-          "body": "Where the wind overloaded the mic and cut the tops off the waveform, the lost detail is not in the file for any filter, local or cloud, to bring back. [Our guide to removing wind noise from iPhone video](/remove-wind-noise-from-video-iphone/) covers what to do differently on the next shoot so clipping never happens in the first place."
+          "body": "Where the wind overloaded the mic and cut the tops off the waveform, the lost detail is not in the file for any filter, local or cloud, to bring back. [Our guide to removing wind noise from iPhone video](/remove-wind-noise-from-video-iphone/) covers what to do differently on the next shoot so clipping never happens in the first place. And if the camera was a GoPro, [removing wind noise from a GoPro video](/remove-wind-noise-from-gopro-video/) is the device-specific version of the same fix."
         }
       ]
     },

@@ -262,6 +262,17 @@
       "navLabel": "How It Works",
       "lastModified": "2026-12-15",
       "canonical": "/how-local-video-cleanup-works/"
+    },
+    {
+      "path": "/remove-wind-noise-from-gopro-video/",
+      "contentKey": "remove-wind-noise-from-gopro-video",
+      "role": "guide",
+      "title": "Remove Wind Noise From GoPro Video – No Upload",
+      "description": "Wind rumble ruining GoPro footage? Cut it in your browser — nothing uploads, loudness-matched before/after preview, watermark-free MP4 export in sync.",
+      "index": true,
+      "navLabel": "GoPro wind noise",
+      "lastModified": "2026-12-20",
+      "canonical": "/remove-wind-noise-from-gopro-video/"
     }
   ],
   "nav": [
@@ -272,6 +283,10 @@
     {
       "label": "iPhone Guide",
       "href": "/remove-wind-noise-from-video-iphone/"
+    },
+    {
+      "label": "GoPro wind noise",
+      "href": "/remove-wind-noise-from-gopro-video/"
     },
     {
       "label": "How It Works",
@@ -1036,6 +1051,10 @@
         {
           "label": "iPhone Guide",
           "href": "/remove-wind-noise-from-video-iphone/"
+        },
+        {
+          "label": "GoPro wind noise",
+          "href": "/remove-wind-noise-from-gopro-video/"
         },
         {
           "label": "How It Works",
