@@ -1,6 +1,6 @@
 {
-  "title": "Remove Wind Noise From Video Online — Free Wind Noise Remover, No Upload",
-  "description": "Remove wind noise from video online, free to start, right in your browser. A wind noise remover that never uploads your footage: loudness-matched before/after and a watermark-free MP4 export.",
+  "title": "Remove Wind Noise From Video Online — Free Wind Noise Remover",
+  "description": "Remove wind noise from video in your browser, free to start — no upload, nothing leaves your device. Loudness-matched before/after, watermark-free MP4 export.",
   "h1": "Remove Wind Noise From Video in Your Browser",
   "heroText": "Wind rumble has buried your best sound bites and a re-record is not an option. This tool cleans the audio of a video you pick on your own device, plays the original and cleaned sound back at the same video position for a loudness-matched before and after, and exports the full synchronized video without a watermark. Your footage never leaves your browser, and the free tier needs no account.",
   "heroHint": "Browser-local wind-noise filtering: pick a file → one strength knob → loudness-matched before/after listen → watermark-free MP4 export, nothing ever uploads.",
@@ -28,11 +28,33 @@
       "body": "Reduce and remove are the same high-pass at different strengths: a second-order Butterworth whose cutoff rises 60 Hz per strength step. A lighter cut keeps more of the room and the natural edge of the voice; a heavier one trades them for a quieter track. Start low, listen loudness-matched, and step up only while the words still sound like the person who spoke them.",
       "table": {
         "caption": "Where to start, by what the clip is for",
-        "columns": ["Goal", "Start at", "What you trade"],
+        "columns": [
+          "Goal",
+          "Start at",
+          "What you trade"
+        ],
         "rows": [
-          { "cells": ["Vlog, keep speech natural", "Strength 2 — 140 Hz", "Light gusts go; a little rumble stays"] },
-          { "cells": ["Interview with real gusts", "Strength 4 — 260 Hz", "Wind nearly gone; voice slightly thinner"] },
-          { "cells": ["B-roll or scenery, no speech", "Strength 5 — 320 Hz", "Quietest track; nothing to protect"] }
+          {
+            "cells": [
+              "Vlog, keep speech natural",
+              "Strength 2 — 140 Hz",
+              "Light gusts go; a little rumble stays"
+            ]
+          },
+          {
+            "cells": [
+              "Interview with real gusts",
+              "Strength 4 — 260 Hz",
+              "Wind nearly gone; voice slightly thinner"
+            ]
+          },
+          {
+            "cells": [
+              "B-roll or scenery, no speech",
+              "Strength 5 — 320 Hz",
+              "Quietest track; nothing to protect"
+            ]
+          }
         ]
       }
     },
@@ -61,11 +83,37 @@
       "body": "The bundled sample — “Trees in the wind” by דוד שי (CC BY-SA 4.0, Wikimedia Commons), loaded with “Try a sample clip” — is 14 seconds of wind with no speech, so these numbers show what the filter does to the band itself. At the default strength 3, a 200 Hz high-pass takes the 20–200 Hz wind band down 7.7 dB while the 300–3400 Hz speech band moves 0.3 dB; at strength 5 the same filter reaches −14.5 dB and −1.5 dB. The [full per-strength table](#measured-numbers) lists every step, and loudness is re-aligned after the cut.",
       "table": {
         "caption": "Measured on the bundled 14-second sample clip, before the loudness re-align",
-        "columns": ["Strength", "High-pass cutoff", "Wind band (20–200 Hz)", "Speech band (300–3400 Hz)"],
+        "columns": [
+          "Strength",
+          "High-pass cutoff",
+          "Wind band (20–200 Hz)",
+          "Speech band (300–3400 Hz)"
+        ],
         "rows": [
-          { "cells": ["Strength 1", "80 Hz", "−1.0 dB (20% of band energy removed)", "−0.0 dB"] },
-          { "cells": ["Strength 3 (default)", "200 Hz", "−7.7 dB (83% removed)", "−0.3 dB"] },
-          { "cells": ["Strength 5", "320 Hz", "−14.5 dB (96% removed)", "−1.5 dB"] }
+          {
+            "cells": [
+              "Strength 1",
+              "80 Hz",
+              "−1.0 dB (20% of band energy removed)",
+              "−0.0 dB"
+            ]
+          },
+          {
+            "cells": [
+              "Strength 3 (default)",
+              "200 Hz",
+              "−7.7 dB (83% removed)",
+              "−0.3 dB"
+            ]
+          },
+          {
+            "cells": [
+              "Strength 5",
+              "320 Hz",
+              "−14.5 dB (96% removed)",
+              "−1.5 dB"
+            ]
+          }
         ]
       }
     },
@@ -613,11 +661,29 @@
       ],
       "table": {
         "caption": "Where distortion can come from in this tool",
-        "columns": ["Possible source", "Can it happen here?"],
+        "columns": [
+          "Possible source",
+          "Can it happen here?"
+        ],
         "rows": [
-          { "cells": ["The high-pass filter", "No — one linear pass: no pitch shift, no time stretch, flat above the cutoff"] },
-          { "cells": ["The loudness re-align", "No — raised back per channel, capped at ×8"] },
-          { "cells": ["The original recording", "Yes, if the gust clipped the microphone — the tool warns you instead of exporting it silently"] }
+          {
+            "cells": [
+              "The high-pass filter",
+              "No — one linear pass: no pitch shift, no time stretch, flat above the cutoff"
+            ]
+          },
+          {
+            "cells": [
+              "The loudness re-align",
+              "No — raised back per channel, capped at ×8"
+            ]
+          },
+          {
+            "cells": [
+              "The original recording",
+              "Yes, if the gust clipped the microphone — the tool warns you instead of exporting it silently"
+            ]
+          }
         ]
       }
     },
