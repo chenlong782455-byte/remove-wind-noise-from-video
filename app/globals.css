@@ -149,6 +149,19 @@ body {
   }
 }
 
+/* Account area: at the header's right end on wide screens, in the
+   navigation drawer under them. */
+@media (max-width: 767px) {
+  .header-bar > [data-shipsite-account] {
+    display: none;
+  }
+}
+@media (min-width: 768px) {
+  .nav-group > [data-shipsite-account] {
+    display: none;
+  }
+}
+
 /* ---------- skip link ---------- */
 .skip-link {
   position: absolute;

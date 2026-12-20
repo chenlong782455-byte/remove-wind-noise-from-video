@@ -74,7 +74,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-6573cf10-3b9-remove-wind-noi.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://windnoiseclip.com"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_6573cf10-3b9"
 

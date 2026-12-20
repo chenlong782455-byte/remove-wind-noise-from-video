@@ -250,13 +250,15 @@ function json(body, status = 200) {
 
 async function handleApi(request, url, env) {
   const path = url.pathname;
-  if (request.method === "GET" && path === "/api/auth/config") return json({ sign_in_ready: false });
-  if (path.startsWith("/api/auth/google/")) {
-    if (request.headers.get("accept")?.includes("text/html")) return Response.redirect(new URL("/?sign_in=unavailable", url.origin).toString(), 302);
-    return json({ error: "google_auth_not_configured" }, 409);
-  }
-  if (request.method === "GET" && path === "/api/auth/me") return json({ user: null });
-  if (request.method === "POST" && path === "/api/auth/logout") return json({ ok: true });
+  // Google sign-in (the owner's own client): with GOOGLE_CLIENT_ID /
+  // GOOGLE_CLIENT_SECRET bound these routes sign visitors in with Google
+  // and keep accounts and sessions in D1; without them they keep the old
+  // not-connected answers, so anonymous free use is untouched.
+  if (request.method === "GET" && path === "/api/auth/config") return json({ sign_in_ready: Boolean(googleClient(env)) });
+  if (request.method === "GET" && path === "/api/auth/google/start") return googleStart(request, url, env);
+  if (request.method === "GET" && path === "/api/auth/google/callback") return googleCallback(url, env);
+  if (request.method === "GET" && path === "/api/auth/me") return authMe(request, env);
+  if (request.method === "POST" && path === "/api/auth/logout") return authLogout(request, url, env);
   if (request.method === "GET" && path === "/api/pay/status") {
     const status = json(payStatus(env));
     status.headers.set("X-Shipsite-Checkout", "inline-v1");
@@ -535,4 +537,227 @@ async function resultsStats(env) {
   } catch {
     return json({ error: "unavailable" }, 503);
   }
+}
+
+// --- Google sign-in (the owner's own client) ---------------------------
+// The owner saved GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET in Studio; both
+// sit as secrets on the preview and production Workers. Without them every
+// route keeps the not-connected answer (sign_in_ready false, start back to
+// /?sign_in=unavailable), so nothing changes until the client is bound.
+// With them, /api/auth/google/start sends the browser to Google with scope
+// "openid email profile", a one-use state row and a nonce in D1; the
+// callback exchanges the code server-side with the client secret and the
+// registered redirect_uri, checks the id_token (aud, issuer, expiry, nonce
+// and a verified email, signature verified by Google's tokeninfo
+// endpoint), upserts the visitor in shipsite_users and opens a 30-day
+// session in shipsite_sessions carried by an HttpOnly cookie plus a
+// readable shipsite_session_hint, so /api/auth/me is only asked while a
+// session exists. Free use needs no account; a signed-in visitor is on the
+// free plan until a purchase grants a paid one, so anonymous free use and
+// pricing stay exactly as they are.
+
+function googleClient(env) {
+  const id = String(env.GOOGLE_CLIENT_ID || "").trim();
+  const secret = String(env.GOOGLE_CLIENT_SECRET || "").trim();
+  return id && secret ? { id, secret } : null;
+}
+
+function hex(bytes) {
+  return [...bytes].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+function safeReturnTo(raw) {
+  const value = String(raw || "/");
+  if (!value.startsWith("/") || value.startsWith("//")) return "/";
+  return value.slice(0, 300);
+}
+
+function callbackOrigin(env, url) {
+  // redirect_uri must match exactly what is registered for this client.
+  return String(env.NEXT_PUBLIC_SITE_URL || url.origin).replace(/\/$/, "");
+}
+
+function redirectWithCookies(location, cookies, status = 302) {
+  const headers = new Headers({ Location: location.toString(), "Cache-Control": "private, no-store" });
+  for (const cookie of cookies) headers.append("Set-Cookie", cookie);
+  return new Response(null, { status, headers });
+}
+
+function sessionCookie(sessionId) {
+  return `shipsite_session=${sessionId}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${30 * 86400}`;
+}
+
+const SESSION_HINT_COOKIE = `shipsite_session_hint=1; Path=/; SameSite=Lax; Max-Age=${30 * 86400}`;
+const CLEAR_COOKIES = [
+  "shipsite_session=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0",
+  "shipsite_session_hint=; Path=/; SameSite=Lax; Max-Age=0",
+];
+
+function sessionIdFrom(request) {
+  for (const part of (request.headers.get("cookie") || "").split(";")) {
+    const trimmed = part.trim();
+    if (trimmed.startsWith("shipsite_session=")) return decodeURIComponent(trimmed.slice("shipsite_session=".length));
+  }
+  return null;
+}
+
+async function googleStart(request, url, env) {
+  const client = googleClient(env);
+  const browser = request.headers.get("accept")?.includes("text/html");
+  if (!client) {
+    return browser
+      ? Response.redirect(new URL("/?sign_in=unavailable", url.origin).toString(), 302)
+      : json({ error: "google_auth_not_configured" }, 409);
+  }
+  if (!env.DB) {
+    return browser
+      ? Response.redirect(new URL("/?sign_in=unavailable", url.origin).toString(), 302)
+      : json({ error: "store_unavailable" }, 503);
+  }
+  const state = hex(crypto.getRandomValues(new Uint8Array(24)));
+  const nonce = hex(crypto.getRandomValues(new Uint8Array(16)));
+  await env.DB.batch([
+    env.DB.prepare("DELETE FROM shipsite_oauth_states WHERE created_at < ?").bind(new Date(Date.now() - 15 * 60000).toISOString()),
+    env.DB.prepare("INSERT INTO shipsite_oauth_states (state, nonce, return_to, created_at) VALUES (?, ?, ?, ?)")
+      .bind(state, nonce, safeReturnTo(url.searchParams.get("returnTo")), new Date().toISOString()),
+  ]);
+  const authorize = new URL("https://accounts.google.com/o/oauth2/v2/auth");
+  authorize.searchParams.set("client_id", client.id);
+  authorize.searchParams.set("redirect_uri", `${callbackOrigin(env, url)}/api/auth/google/callback`);
+  authorize.searchParams.set("response_type", "code");
+  authorize.searchParams.set("scope", "openid email profile");
+  authorize.searchParams.set("state", state);
+  authorize.searchParams.set("nonce", nonce);
+  authorize.searchParams.set("prompt", "select_account");
+  return new Response(null, { status: 302, headers: { Location: authorize.toString(), "Cache-Control": "private, no-store" } });
+}
+
+async function googleCallback(url, env) {
+  const client = googleClient(env);
+  if (!client || !env.DB) return Response.redirect(new URL("/?sign_in=unavailable", url.origin).toString(), 302);
+  const error = (url.searchParams.get("error") || "").trim();
+  const code = (url.searchParams.get("code") || "").trim();
+  const state = (url.searchParams.get("state") || "").trim();
+  if (error) return Response.redirect(new URL("/?sign_in=cancelled", url.origin).toString(), 302);
+  if (!code || !state) return Response.redirect(new URL("/?sign_in=invalid", url.origin).toString(), 302);
+  let pendingState = null;
+  try {
+    pendingState = await env.DB.prepare("SELECT nonce, return_to, created_at FROM shipsite_oauth_states WHERE state = ?").bind(state).first();
+    await env.DB.prepare("DELETE FROM shipsite_oauth_states WHERE state = ?").bind(state).run();
+  } catch {
+    pendingState = null;
+  }
+  if (!pendingState) return Response.redirect(new URL("/?sign_in=state", url.origin).toString(), 302);
+  if (Date.now() - Date.parse(pendingState.created_at) > 10 * 60000) {
+    return Response.redirect(new URL("/?sign_in=expired", url.origin).toString(), 302);
+  }
+  let tokens = null;
+  try {
+    const form = new URLSearchParams();
+    form.set("code", code);
+    form.set("client_id", client.id);
+    form.set("client_secret", client.secret);
+    form.set("redirect_uri", `${callbackOrigin(env, url)}/api/auth/google/callback`);
+    form.set("grant_type", "authorization_code");
+    const response = await fetch("https://oauth2.googleapis.com/token", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: form.toString(),
+    });
+    const body = await response.json();
+    if (response.ok && typeof body?.id_token === "string") tokens = body;
+  } catch {
+    tokens = null;
+  }
+  if (!tokens) return Response.redirect(new URL("/?sign_in=token", url.origin).toString(), 302);
+  let claims = null;
+  try {
+    const response = await fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(tokens.id_token)}`);
+    if (response.ok) claims = await response.json();
+  } catch {
+    claims = null;
+  }
+  const valid =
+    claims &&
+    claims.aud === client.id &&
+    (claims.iss === "https://accounts.google.com" || claims.iss === "accounts.google.com") &&
+    Number(claims.exp) > Date.now() / 1000 &&
+    String(claims.nonce || "") === pendingState.nonce &&
+    claims.email_verified !== false &&
+    typeof claims.email === "string" &&
+    claims.email.length > 0;
+  if (!valid) return Response.redirect(new URL("/?sign_in=invalid_token", url.origin).toString(), 302);
+  const now = new Date().toISOString();
+  const clip = (value, max) => (typeof value === "string" && value ? value.slice(0, max) : null);
+  try {
+    let user = await env.DB.prepare("SELECT id, plan FROM shipsite_users WHERE google_sub = ?").bind(String(claims.sub)).first();
+    if (!user) {
+      const id = `usr_${hex(crypto.getRandomValues(new Uint8Array(8)))}`;
+      await env.DB.prepare("INSERT INTO shipsite_users (id, google_sub, email, name, picture, plan, created_at, last_seen_at) VALUES (?, ?, ?, ?, ?, 'free', ?, ?)")
+        .bind(id, String(claims.sub), claims.email, clip(claims.name, 200), clip(claims.picture, 400), now, now)
+        .run();
+      user = { id, plan: "free" };
+    } else {
+      await env.DB.prepare("UPDATE shipsite_users SET email = ?, name = ?, picture = ?, last_seen_at = ? WHERE id = ?")
+        .bind(claims.email, clip(claims.name, 200), clip(claims.picture, 400), now, user.id)
+        .run();
+    }
+    const sessionId = hex(crypto.getRandomValues(new Uint8Array(32)));
+    await env.DB.prepare("INSERT INTO shipsite_sessions (id, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)")
+      .bind(sessionId, user.id, now, new Date(Date.now() + 30 * 86400000).toISOString())
+      .run();
+    const back = new URL(safeReturnTo(pendingState.return_to), url.origin);
+    return redirectWithCookies(back, [sessionCookie(sessionId), SESSION_HINT_COOKIE]);
+  } catch {
+    return Response.redirect(new URL("/?sign_in=store_error", url.origin).toString(), 302);
+  }
+}
+
+async function readSession(request, env) {
+  const sessionId = sessionIdFrom(request);
+  if (!sessionId || !env.DB) return null;
+  try {
+    const row = await env.DB.prepare(
+      "SELECT s.id, s.expires_at, u.email, u.name, u.picture, u.plan FROM shipsite_sessions s JOIN shipsite_users u ON u.id = s.user_id WHERE s.id = ?"
+    ).bind(sessionId).first();
+    if (!row) return null;
+    if (Date.parse(row.expires_at) <= Date.now()) {
+      await env.DB.prepare("DELETE FROM shipsite_sessions WHERE id = ?").bind(sessionId).run();
+      return null;
+    }
+    return row;
+  } catch {
+    return null;
+  }
+}
+
+async function authMe(request, env) {
+  if (!googleClient(env)) return json({ user: null });
+  const session = await readSession(request, env);
+  if (!session) return json({ signedIn: false, user: null }, 401);
+  return json({
+    signedIn: true,
+    user: { email: session.email, name: session.name || null, picture: session.picture || null },
+    plan: session.plan || "free",
+    subscription: session.plan !== "free",
+  });
+}
+
+async function authLogout(request, url, env) {
+  const sessionId = sessionIdFrom(request);
+  if (sessionId && env.DB) {
+    try {
+      await env.DB.prepare("DELETE FROM shipsite_sessions WHERE id = ?").bind(sessionId).run();
+    } catch {
+      // The cookies are cleared either way; an unremoved row dies at expiry.
+    }
+  }
+  // A browser navigation (an Accept for text/html, no fetch marker) goes
+  // back to the home page, so sign-out never leaves a raw JSON page; a
+  // fetch keeps the JSON answer.
+  const browser = request.headers.get("accept")?.includes("text/html") && !request.headers.get("x-requested-with");
+  if (browser) return redirectWithCookies(new URL("/", url.origin), CLEAR_COOKIES, 303);
+  const headers = new Headers({ "content-type": "application/json; charset=utf-8", "cache-control": "no-store" });
+  for (const cookie of CLEAR_COOKIES) headers.append("Set-Cookie", cookie);
+  return new Response(JSON.stringify({ ok: true }), { status: 200, headers });
 }
