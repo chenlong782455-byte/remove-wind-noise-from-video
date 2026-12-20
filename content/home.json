@@ -80,7 +80,7 @@
     {
       "id": "measured-example-cut",
       "title": "Measured example: what the cut does on the sample clip",
-      "body": "The bundled sample is 14 seconds of wind with no speech, so these numbers show what the filter does to the band itself. At the default strength 3, the cut takes the 20–200 Hz wind band down 7.7 dB while the 300–3400 Hz speech band moves 0.3 dB; at strength 5 the same filter reaches −14.5 dB and −1.5 dB. The [full per-strength table](#measured-numbers) lists every step, and loudness is re-aligned after the cut.",
+      "body": "The bundled sample is 14 seconds of wind with no speech, so these numbers show what the filter does to the band itself. At the default strength 3, the cut takes the wind band down 7.7 dB while the 300–3400 Hz speech band moves 0.3 dB; at strength 5 the same filter reaches −14.5 dB and −1.5 dB. The [full per-strength table](#measured-numbers) lists every step, and loudness is re-aligned after the cut.",
       "table": {
         "caption": "Measured on the bundled 14-second sample clip, before the loudness re-align",
         "columns": [
@@ -156,7 +156,7 @@
       "id": "direct-answer",
       "title": "How to remove wind noise from video: the direct answer",
       "diagram": "cleanup-flow",
-      "body": "Short answer: pick the video on your device, set the single strength knob, listen to the loudness-matched before and after in the tool above, and export the cleaned MP4. That is the whole wind noise removal job, and it never needs an upload or an account. For the full mechanism and a self-check you can run yourself, see [how local video cleanup works](/how-local-video-cleanup-works/).",
+      "body": "Short answer: pick the video on your device, set the single strength knob, listen to the loudness-matched before and after in the tool above, and export the cleaned MP4. That is the whole wind noise removal job, and it never needs an upload or an account.",
       "items": [
         {
           "title": "Why one band is enough",
@@ -179,7 +179,7 @@
       "items": [
         {
           "title": "Why wind buries a voice",
-          "body": "Wind hitting a microphone capsule creates low-frequency rumble and distortion that sits directly under speech, which is why an outdoor interview can be ruined even in a light breeze ([Schulze-Brakel's microphone wind-guard guide](https://www.schulze-brakel.com/blog/blog-10/microphone-wind-guard-shielding-your-audio-from-wind-noise-14))."
+          "body": "That rumble sits directly under the voice, which is why an outdoor interview can be ruined even in a light breeze ([Schulze-Brakel's microphone wind-guard guide](https://www.schulze-brakel.com/blog/blog-10/microphone-wind-guard-shielding-your-audio-from-wind-noise-14))."
         },
         {
           "title": "Judge the fix, not the fader",
@@ -289,7 +289,7 @@
     {
       "id": "ai-why-filtering",
       "title": "Why not: wind noise is low-frequency physical noise, filtering is enough",
-      "body": "Wind is moving air striking a microphone capsule. Its energy concentrates in a low band under the speech and has the same character in every clip, so a fixed high-pass at the strength you choose removes it the same way every run. A model would add a black box to a problem physics already solves — and this tool's engine is the filter, not a model.",
+      "body": "Wind's energy concentrates in a low band under the speech and has the same character in every clip, so a fixed high-pass at the strength you choose removes it the same way every run. A model would add a black box to a problem physics already solves — and this tool's engine is the filter, not a model.",
       "table": {
         "caption": "An AI-labelled wind remover vs the filter this tool runs",
         "columns": [
@@ -518,7 +518,7 @@
       "id": "measured-numbers",
       "layout": "spec",
       "title": "How much of the low wind band goes, and how little the speech band moves",
-      "body": "The strength knob sets the cutoff of a second-order Butterworth high-pass (Q 0.707) — one row of the table below per strength level, strength 3 the default. On the bundled sample that removes most of the 20–200 Hz wind band while leaving the speech band within a fraction of a decibel of where it was.",
+      "body": "The strength knob sets the cutoff of a second-order Butterworth high-pass (Q 0.707) — one row of the table below per strength level, strength 3 the default. On the bundled sample that removes most of the wind band while leaving the speech band within a fraction of a decibel of where it was.",
       "table": {
         "caption": "Measured on the bundled 14-second sample clip: change after the filter, before the loudness re-align",
         "columns": [
@@ -702,7 +702,7 @@
         },
         {
           "title": "Want the mechanism?",
-          "body": "[How local video cleanup works (and where your files go)](/how-local-video-cleanup-works/) has the full mechanism and a self-check you can run yourself — or read [why no AI is needed for this job](#ai-answer) first."
+          "body": "Curious why this job needs no AI model at all? See [why no AI is needed](#ai-answer)."
         }
       ]
     }
