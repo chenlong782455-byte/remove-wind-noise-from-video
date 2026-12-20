@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig, Route } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
-import { AccountArea } from "../AccountArea";
 import { SiteEvents } from "./SiteEvents";
 
 /** The site's chrome: one dark bar with the brand mark, its nav links grouped
@@ -49,10 +48,8 @@ export function SiteHeader({ config, route, currentPath }: { config: SiteConfig;
               {item.label}
             </a>
           ))}
-          <AccountArea layout="list" />
         </nav>
         {here !== "/" ? <a className="header-action" href="/#wind-tool">{u.chooseVideo}</a> : null}
-        <AccountArea />
       </div>
     </header>
   );

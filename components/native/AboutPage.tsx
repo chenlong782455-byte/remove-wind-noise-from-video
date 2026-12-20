@@ -26,6 +26,17 @@ export function AboutPage() {
             <div className="wrap about-wrap">
               <h2 id={`${s.id}-title`}>{s.title}</h2>
               <p>{renderRich(s.body)}</p>
+              {"steps" in s && s.steps ? (
+                <ol className="step-list">
+                  {s.steps.map((step) => (
+                    <li key={step.title}>
+                      <h3>{step.title}</h3>
+                      <p>{renderRich(step.body)}</p>
+                    </li>
+                  ))}
+                </ol>
+              ) : null}
+              {"note" in s && s.note ? <p className="ss-hint">{renderRich(s.note)}</p> : null}
               {"items" in s && s.items ? (
                 <ul className="point-list">
                   {s.items.map((item) => (

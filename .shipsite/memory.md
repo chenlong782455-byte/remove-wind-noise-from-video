@@ -22,7 +22,7 @@ _(none yet)_
 - 2026-12-04 · The frozen short-clip acceptance fixture in .shipsite/plan/tool-specs.json must be a real, playable ~2s MP4 (H.264 + AAC). Its frozen bytes were a 12-byte truncated ftyp box (AAAAGGZ0eXBpc29t) with no tracks, so the succ — why: Engineer decoded the fixture and proved corruption; a real 52s recording cleans in ~1.7s and downloads correctly, so the tool works and only the fixture bytes were wrong. (from run_e83d7830-1d3)
 
 ## Open issues
-_(none yet)_
+- 2026-12-20 · QA keeps finding: commerce:free-first-residue:/pricing/ — this site launches free first (sign-in and payments are not connected yet), but /pricing/ still offers a checkout control (data-shipsite-checkout ×2), links into  — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_2f4593d4-51b-infra-qa)
 
 ## Lessons
 - 2026-12-14 · worker.mjs static path: publicHostRedirect (production-only alias→canonical host redirect for static public pages) is applied after custom-route/ASSETS handling and after the /api/ short-circuit; retainedStyle(request, r — why: Maintenance run added these two helpers to the existing static path (commit 4dfc89d, build check passed); synthetic tests covered preview, unrelated hosts, missing assets and CSS recovery, and the transport/preview/security-header behavior stayed green. (from run_1dfee34d-818)
