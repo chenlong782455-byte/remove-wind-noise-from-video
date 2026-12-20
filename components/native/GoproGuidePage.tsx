@@ -4,6 +4,13 @@ import { GuideFigure } from "./GuideFigures";
 import { siteConfig } from "../../lib/site-config";
 import content from "../../content/remove-wind-noise-from-gopro-video.json";
 
+/** The route's recorded lastModified, so the visible marker matches the
+ *  last-updated promise in the site settings. */
+const UPDATED_ISO = siteConfig.routes.find((r) => r.path === "/remove-wind-noise-from-gopro-video/")?.lastModified ?? "";
+const UPDATED = UPDATED_ISO
+  ? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" }).format(new Date(`${UPDATED_ISO}T00:00:00Z`))
+  : "";
+
 type GuideSection = {
   id: string;
   title: string;
@@ -31,6 +38,7 @@ export function GoproGuidePage() {
                 <a key={cta.href + cta.label} className="btn-primary" href={cta.href}>{cta.label}</a>
               ))}
             </div>
+            <p className="small">Last updated: <time dateTime={UPDATED_ISO}>{UPDATED}</time></p>
           </div>
         </section>
         {(content.sections as GuideSection[]).map((s) => (

@@ -91,15 +91,15 @@
       "items": [
         {
           "title": "High Efficiency (HEVC)",
-          "body": "Half the storage per minute of footage, and the default on every recent iPhone. The catch is decoding: older Macs, Windows machines and some editors cannot open HEVC without extra software, and HDR-recorded HEVC can look washed out in editors that ignore the colour profile. If your computer balked at an iPhone file, this setting is why."
+          "body": "Half the storage per minute, and the default on every recent iPhone. The catch is decoding: older Macs, Windows machines and some editors cannot open it without extra software."
         },
         {
           "title": "Most Compatible (H.264)",
-          "body": "Bigger files, but every editor, browser and computer of the last decade opens them without a hiccup. If you shoot outdoor interviews regularly and hand files to an editor or a client, switch to this before the next shoot and skip any conversion step entirely."
+          "body": "Bigger files, but every editor, browser and computer of the last decade opens them. Shoot this when you hand files to an editor or a client."
         },
         {
           "title": "Settings > Photos > Transfer to Mac or PC",
-          "body": "Set to Automatic, iOS quietly transcodes HEVC to H.264 as you copy files over a cable; set to Keep Originals, the HEVC file arrives untouched. AirDrop always sends the original file no matter what this says. Know which you have chosen, so you know what lands on your computer — and so a surprise format change never reads as a tool failure."
+          "body": "Automatic transcodes HEVC to H.264 over a cable; Keep Originals sends the HEVC file untouched. AirDrop always sends the original, whatever this says."
         }
       ]
     },

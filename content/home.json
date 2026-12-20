@@ -65,7 +65,7 @@
       "steps": [
         {
           "title": "Open the clip",
-          "body": "Load the file into [the tool at the top of this page](#wind-tool) — or press “Try a sample clip” first to watch the workflow on bundled footage."
+          "body": "Load the file into [the tool at the top of this page](#wind-tool)."
         },
         {
           "title": "Turn one knob",
@@ -80,7 +80,7 @@
     {
       "id": "measured-example-cut",
       "title": "Measured example: what the cut does on the sample clip",
-      "body": "The bundled sample — “Trees in the wind” by דוד שי (CC BY-SA 4.0, Wikimedia Commons), loaded with “Try a sample clip” — is 14 seconds of wind with no speech, so these numbers show what the filter does to the band itself. At the default strength 3, a 200 Hz high-pass takes the 20–200 Hz wind band down 7.7 dB while the 300–3400 Hz speech band moves 0.3 dB; at strength 5 the same filter reaches −14.5 dB and −1.5 dB. The [full per-strength table](#measured-numbers) lists every step, and loudness is re-aligned after the cut.",
+      "body": "The bundled sample is 14 seconds of wind with no speech, so these numbers show what the filter does to the band itself. At the default strength 3, the cut takes the 20–200 Hz wind band down 7.7 dB while the 300–3400 Hz speech band moves 0.3 dB; at strength 5 the same filter reaches −14.5 dB and −1.5 dB. The [full per-strength table](#measured-numbers) lists every step, and loudness is re-aligned after the cut.",
       "table": {
         "caption": "Measured on the bundled 14-second sample clip, before the loudness re-align",
         "columns": [
@@ -337,7 +337,7 @@
     {
       "id": "ai-try-local",
       "title": "Try it locally right now: use the tool at the top of the page with the sample clip",
-      "body": "Scroll back to the tool at the top of this page and press \"Try a sample clip\". The loop is the whole \"remove wind noise from video AI\" workflow minus the upload the label usually buys you: pick a video, set the one strength knob, listen to the loudness-aligned before and after, and export the watermark-free MP4 — all local in your browser, no account. The numbers behind that listen are in [the measured example below](#measured-sample)."
+      "body": "The loop is the whole \"remove wind noise from video AI\" workflow minus the upload the label usually buys you: pick a video, set the one strength knob, listen to the loudness-aligned before and after, and export the watermark-free MP4 — all local in your browser, no account. The numbers behind that listen are in [the measured example below](#measured-sample)."
     },
     {
       "id": "ai-guide",
@@ -518,7 +518,7 @@
       "id": "measured-numbers",
       "layout": "spec",
       "title": "How much of the low wind band goes, and how little the speech band moves",
-      "body": "The strength knob sets the cutoff of a second-order Butterworth high-pass (Q 0.707): 80 Hz plus 60 Hz per step, so strength 3 — the default — is a 200 Hz high-pass. On the bundled sample that removes most of the 20–200 Hz wind band while leaving the speech band within a fraction of a decibel of where it was.",
+      "body": "The strength knob sets the cutoff of a second-order Butterworth high-pass (Q 0.707) — one row of the table below per strength level, strength 3 the default. On the bundled sample that removes most of the 20–200 Hz wind band while leaving the speech band within a fraction of a decibel of where it was.",
       "table": {
         "caption": "Measured on the bundled 14-second sample clip: change after the filter, before the loudness re-align",
         "columns": [
@@ -588,11 +588,11 @@
       "steps": [
         {
           "title": "Load the same sample",
-          "body": "Use \"Try a sample clip\" — the bundled 14-second wind-in-trees clip. Nothing uploads."
+          "body": "It is the same clip the measured tables above were taken on — nothing uploads."
         },
         {
           "title": "Set strength 3 and listen",
-          "body": "Strength 3 is the table's default row. Judge the compare at the loudest gust, not from the top of the clip: a gust that still rumbles at strength 3 is the cue to step up one level and listen again."
+          "body": "Judge the compare at the loudest gust; a rumble that survives strength 3 is the cue to step up a level."
         },
         {
           "title": "Measure the export",
@@ -600,7 +600,7 @@
         },
         {
           "title": "Or measure without the tool",
-          "body": "Apply the same high-pass from the table's cutoff column to the sample in any editor — you land on the same numbers."
+          "body": "Apply the table's cutoff as a high-pass in any editor — you land on the same numbers."
         }
       ],
       "table": {
@@ -699,10 +699,6 @@
         {
           "title": "Free, no account, nothing leaves your browser",
           "body": "No sign-up, no upload — the cleaned file exports straight from your machine."
-        },
-        {
-          "title": "Start on the measured example",
-          "body": "Use \"Try a sample clip\" first to hear the difference, then load your own take and remove the wind from video for real."
         },
         {
           "title": "Want the mechanism?",

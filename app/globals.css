@@ -29,6 +29,14 @@ body {
   background: var(--background);
   color: var(--text);
 }
+/* Reading rhythm: break headings between phrases, let paragraphs and list
+   items keep their last lines from shrinking to a stub. */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+p, li {
+  text-wrap: pretty;
+}
 .wrap {
   max-width: var(--wrap);
   margin: 0 auto;
@@ -209,6 +217,10 @@ body {
   color: var(--muted);
   font-size: 1.05rem;
   max-width: 62ch;
+}
+.hero .ss-hint {
+  max-width: 880px;
+  margin-bottom: 12px;
 }
 
 /* ---------- the tool bench ---------- */
@@ -582,7 +594,7 @@ body {
   padding: var(--space-section) 24px 0;
 }
 .section-head {
-  max-width: 54ch;
+  max-width: 46rem;
 }
 .section-head h2 {
   margin: 0 0 12px;
@@ -670,7 +682,7 @@ body {
 /* ---------- faq ---------- */
 .faq-list {
   margin-top: 24px;
-  max-width: 56ch;
+  max-width: 46rem;
 }
 .faq-list details {
   padding: 14px 0;
