@@ -197,6 +197,10 @@ p, li {
     display: inline;
   }
 }
+.contact-aside {
+  /* Reading measure shared with .section-head/.faq-list (62ch ≈ 80 avg chars/line) */
+  max-width: 62ch;
+}
 .contact-card .btn-primary {
   width: 100%;
 }
@@ -219,8 +223,9 @@ p, li {
   max-width: 62ch;
 }
 .hero .ss-hint {
-  /* reading measure: keep the hint line inside ~45-90 characters */
-  max-width: 68ch;
+  /* reading measure: keep the hint line inside ~45-90 characters
+     (68ch of the "0" glyph measured ~91 average characters) */
+  max-width: 64ch;
   margin-bottom: 12px;
 }
 
@@ -595,9 +600,10 @@ p, li {
   padding: var(--space-section) 24px 0;
 }
 .section-head {
-  /* Reading measure: ~72 characters of body text per line, so the eye keeps
-     the next line's start (max 46rem before it reached ~95 chars). */
-  max-width: 72ch;
+  /* Reading measure: the eye keeps the next line's start. 72ch of the "0"
+     glyph held ~96 average characters in this face, so the cap is set by
+     measured characters (~80 at 62ch), inside the 45-90 target. */
+  max-width: 62ch;
 }
 .section-head h2 {
   margin: 0 0 12px;
@@ -685,7 +691,8 @@ p, li {
 /* ---------- faq ---------- */
 .faq-list {
   margin-top: 24px;
-  max-width: 46rem;
+  /* Reading measure shared with .section-head/.about-wrap (62ch ≈ 80 avg chars/line) */
+  max-width: 62ch;
 }
 .faq-list details {
   padding: 14px 0;
