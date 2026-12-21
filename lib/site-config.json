@@ -273,6 +273,17 @@
       "navLabel": "GoPro wind noise",
       "lastModified": "2026-12-20",
       "canonical": "/remove-wind-noise-from-gopro-video/"
+    },
+    {
+      "path": "/remove-wind-noise-from-drone-video/",
+      "contentKey": "remove-wind-noise-from-drone-video",
+      "role": "guide",
+      "title": "Remove Wind Noise From Drone Video – No Upload",
+      "description": "Clean wind and propeller rumble from drone footage in your browser — nothing uploads, a step-by-step with the sample clip and honest limits for gusts.",
+      "index": true,
+      "navLabel": "Drone video",
+      "lastModified": "2026-12-21",
+      "canonical": "/remove-wind-noise-from-drone-video/"
     }
   ],
   "nav": [
@@ -287,6 +298,10 @@
     {
       "label": "GoPro wind noise",
       "href": "/remove-wind-noise-from-gopro-video/"
+    },
+    {
+      "label": "Drone video",
+      "href": "/remove-wind-noise-from-drone-video/"
     },
     {
       "label": "How It Works",
@@ -1055,6 +1070,10 @@
         {
           "label": "GoPro wind noise",
           "href": "/remove-wind-noise-from-gopro-video/"
+        },
+        {
+          "label": "Drone video",
+          "href": "/remove-wind-noise-from-drone-video/"
         },
         {
           "label": "How It Works",

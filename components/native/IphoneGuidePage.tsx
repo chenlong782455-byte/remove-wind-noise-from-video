@@ -96,7 +96,7 @@ export function IphoneGuidePage() {
             <div className="section-head">
               <h2 id="related-guides-title">Related guide</h2>
             </div>
-            <p>The companion reading for this page: <a href="/how-local-video-cleanup-works/">How local video cleanup works (and where your files go)</a>. It pays off most after your first cleaned clip, when the before-and-after difference is still fresh in your ears.</p>
+            <p>The companion reading for this page: <a href="/how-local-video-cleanup-works/">How local video cleanup works (and where your files go)</a>. It pays off most after your first cleaned clip, when the before-and-after difference is still fresh in your ears. And if the noise came off a drone — a constant propeller rumble running under the wind — the <a href="/remove-wind-noise-from-drone-video/">drone wind-noise guide</a> covers that variant step by step.</p>
           </div>
         </section>
         {(c.faq ?? []).length ? (
