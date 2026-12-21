@@ -88,7 +88,7 @@ export function HowLocalVideoCleanupWorksPage() {
           </div>
         </section>
         <section className="closing">
-          <div className="wrap">
+          <div className="wrap about-wrap">
             <h2>Verify it on your own footage</h2>
             <p>Load one real clip into the free tool, listen to the loudness-matched before-and-after, and export a no-watermark MP4 — nothing uploads at any point, so the result you hear is the one your file produced.</p>
             <a className="btn-primary" href="/">Open the wind cleaner</a>
