@@ -219,7 +219,8 @@ p, li {
   max-width: 62ch;
 }
 .hero .ss-hint {
-  max-width: 880px;
+  /* reading measure: keep the hint line inside ~45-90 characters */
+  max-width: 68ch;
   margin-bottom: 12px;
 }
 
@@ -594,7 +595,9 @@ p, li {
   padding: var(--space-section) 24px 0;
 }
 .section-head {
-  max-width: 46rem;
+  /* Reading measure: ~72 characters of body text per line, so the eye keeps
+     the next line's start (max 46rem before it reached ~95 chars). */
+  max-width: 72ch;
 }
 .section-head h2 {
   margin: 0 0 12px;
