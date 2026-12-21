@@ -8,6 +8,7 @@ import { HomePage } from "./HomePage";
 import { AboutPage } from "./AboutPage";
 import { IphoneGuidePage } from "./IphoneGuidePage";
 import { GoproGuidePage } from "./GoproGuidePage";
+import { DroneGuidePage } from "./DroneGuidePage";
 import { HowLocalVideoCleanupWorksPage } from "./HowLocalVideoCleanupWorksPage";
 import { ContactPage } from "./ContactPage";
 import { CookiesPage } from "./CookiesPage";
@@ -35,6 +36,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/privacy/": PrivacyPage,
   "/remove-wind-noise-from-video-iphone/": IphoneGuidePage,
   "/remove-wind-noise-from-gopro-video/": GoproGuidePage,
+  "/remove-wind-noise-from-drone-video/": DroneGuidePage,
   "/how-local-video-cleanup-works/": HowLocalVideoCleanupWorksPage,
   "/refund/": RefundPage,
   "/terms/": TermsPage,

@@ -1,0 +1,87 @@
+{
+  "title": "Remove Wind Noise From Drone Video – No Upload",
+  "description": "Clean wind and propeller rumble from drone footage in your browser — nothing uploads, a step-by-step with the sample clip and honest limits for gusts.",
+  "h1": "Remove Wind Noise From Drone Video",
+  "heroText": "Drone footage almost always carries two noises at once: a propeller rumble running under the whole clip, and wind gusting over it whenever the drone turns into the air. Both live at the bottom of the frequency range, which is exactly what a targeted cut removes. This page walks you through cleaning a drone clip in your browser — nothing uploads, you judge the result by ear on a loudness-matched comparison, and you take back a cleaned MP4 with the audio still locked to the picture.",
+  "ctas": [
+    {
+      "label": "Clean your drone clip now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-drone-audio-is-different",
+      "title": "Why drone audio is a different problem",
+      "body": "A ground-shot interview has wind and nothing else; a drone has wind plus the machine itself. The propellers produce a constant low rumble layered under the wind, so the noise floor never drops to zero between gusts. The useful part is that both noises sit in the same place: wind and propeller rumble concentrate below roughly 200 Hz, while the speech and ambient detail you want to keep sit above it. Because the two bands barely overlap, a high-pass style cut — the strength control in the tool — can remove the whole rumble blanket without treating the rest of the track. That is also why a generic noise reducer often disappoints on drone audio: it tries to model the noise everywhere, when the noise lives in one band and never leaves.",
+      "items": [
+        {
+          "title": "The cut recovers speech clarity, not the whole track",
+          "body": "The strength setting controls how aggressively the low band is removed. Set it to how hard the wind was hitting — a light breeze needs a gentle cut, a proper gust needs a firm one — and the voice above the cut comes through clean."
+        }
+      ]
+    },
+    {
+      "id": "step-by-step",
+      "title": "Step by step: clean the clip",
+      "body": "The tool lives at the top of the homepage, and the whole pass takes about as long as the clip itself. Start with the bundled 14-second sample clip before you load your own footage: it lets you hear precisely what the cut does — the rumble dropping out, the voice staying put — with no stakes. Then load your drone file, set the strength to match how hard the wind was hitting, and switch between the before and after. The comparison is loudness-matched, so the cleaned version is not simply louder and fooling your ear; what you hear disappearing is genuinely the noise. If speech still sounds buried, raise the strength and listen again rather than settling for the first setting.",
+      "items": [
+        {
+          "title": "1. Open the tool",
+          "body": "Open the wind noise remover at the top of the homepage in your browser. Nothing to install."
+        },
+        {
+          "title": "2. Load the file",
+          "body": "Load the drone clip from your computer — the sample clip works too if you want to rehearse first."
+        },
+        {
+          "title": "3. Set the strength",
+          "body": "Match the strength to the wind: gentle for a breeze, firm for a gust. Listen as you adjust."
+        },
+        {
+          "title": "4. Judge the before/after",
+          "body": "Use the loudness-matched comparison to confirm the rumble is gone and the speech survives."
+        }
+      ]
+    },
+    {
+      "id": "export-and-verify",
+      "title": "Export the cleaned MP4 and check it",
+      "body": "When the comparison sounds right, export the cleaned MP4. Do not stop at the export button — play the exported file back before you hand it on. Confirm three things as it plays: the audio is actually cleaned, the picture and sound stay in sync on any lip movement, and the timestamps line up. Propeller sound cues are a handy sync check unique to drone footage, since the rotor wash on the cleaned track should still line up frame-for-frame with the visuals of the props. If your editor or client is the next pair of ears, this thirty-second check is what lets you say the file is verified rather than just exported."
+    },
+    {
+      "id": "nothing-uploaded",
+      "title": "Nothing uploads — and you can watch that yourself",
+      "body": "Every step on this page runs locally in the browser on your device: the cleanup, the comparison listening and the export. The footage never leaves your machine, which matters twice over for drone work — client material stays private, and there is no upload wait sized to a multi-gigabyte clip. You can verify the claim rather than trust it: open your browser's network panel while the tool processes and export a clip, and you will see no media upload requests. The same local design is why the tool is stated to keep working offline; check that on the current build before you rely on the word.",
+      "items": [
+        {
+          "title": "What local processing changes for you",
+          "body": "No account, no upload progress bar, no copy of the footage on someone else's server — and the free export comes back watermark-free."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What this fix can and cannot do",
+      "body": "Honest limits save you from a worse outcome later. Constant propeller rumble is precisely what a high-pass cut handles well, so the steady drone wash that sits under every clip cleans up reliably. Two things sit beyond it. A gust that momentarily buries the speech may only be reduced, not erased — the cut removes the wind band, but if the gust overwhelmed the voice at the microphone, part of that loss is in the recording. And audio that was clipped when the mic overloaded cannot be repaired; there is no information left to recover. When speech is genuinely lost under the wind, the better fix is not a stronger filter but re-recording, or backing up with a separate audio track next time the drone goes up.",
+      "items": [
+        {
+          "title": "A quick test before you commit",
+          "body": "If a cleaned phrase is still understandable even where the gust peaks, the cut has done its job. If words vanish entirely in the gust, no filter setting will bring them back — plan around those moments in the edit."
+        }
+      ]
+    },
+    {
+      "id": "move-to-iphone",
+      "title": "Moving the result to an iPhone",
+      "body": "If the cleaned clip's destination is your phone — for posting, a client preview, or a handoff on the spot — keep the heavy work on your computer. Export the cleaned MP4 there, then AirDrop it to the iPhone; the file arrives with its cleaned audio intact and ready to post. This is the same computer-exports, phone-receives workflow described step by step in our iPhone guide, which also covers what to do when the footage was shot on the phone itself."
+    },
+    {
+      "id": "neighbouring-guides",
+      "title": "The same cut for other cameras",
+      "body": "Drone footage is one variant of one problem. If your kit also puts you on the ground with an action camera, the [GoPro guide](/remove-wind-noise-from-gopro-video/) covers wind noise in helmet and handlebar footage, where the mic sits inside a case that catches air differently. And if some of the material comes from a phone rather than the drone, the [iPhone guide](/remove-wind-noise-from-video-iphone/) walks through mic placement, Voice Isolation, and the same cleanup on phone-shot clips."
+    }
+  ],
+  "faq": []
+}

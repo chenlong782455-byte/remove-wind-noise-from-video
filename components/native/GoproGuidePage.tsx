@@ -103,7 +103,8 @@ export function GoproGuidePage() {
             <p>
               Reading that pairs with this page:{" "}
               <a href="/how-local-video-cleanup-works/">How local video cleanup works (and where your files go)</a> — the zero-upload guarantee behind every step here — and the{" "}
-              <a href="/remove-wind-noise-from-video-iphone/">iPhone wind-noise guide</a> if the clip came from a phone instead of the camera.
+              <a href="/remove-wind-noise-from-video-iphone/">iPhone wind-noise guide</a> if the clip came from a phone instead of the camera, or the{" "}
+              <a href="/remove-wind-noise-from-drone-video/">drone wind-noise guide</a> if it came off a drone — the constant propeller rumble under the wind is its own job.
             </p>
           </div>
         </section>
