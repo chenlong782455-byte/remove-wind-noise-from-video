@@ -616,6 +616,55 @@ p, li {
 .section-head p + p {
   margin-top: 10px;
 }
+/* A prose section whose aside (key numbers, a figure) shares its row, so the
+   page never leaves the right half empty; geometry mirrors the layout kit's
+   .ss-body[data-aside] (prose keeps its 62ch measure, aside 20rem). */
+.section-split {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 32px;
+}
+.section-split > .section-head {
+  flex-basis: 0;
+  flex-grow: 999;
+  min-width: min(55%, 100%);
+}
+.section-split > .section-aside {
+  flex-basis: 20rem;
+  flex-grow: 1;
+}
+@media (max-width: 899px) {
+  .section-split > .section-head,
+  .section-split > .section-aside {
+    flex-basis: 100%;
+  }
+}
+.section-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-top: 2px solid var(--accent);
+  padding-top: 14px;
+}
+.section-aside h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.section-aside dl {
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+.section-aside dt {
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+.section-aside dd {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
 .step-list {
   margin: 28px 0 0;
   padding: 0;
