@@ -848,6 +848,8 @@ p, li {
 .flow-diagram { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .flow-step { border: 1px solid var(--edge); border-radius: var(--radius); background: var(--surface); padding: 8px 12px; font-size: 0.95rem; }
 .flow-arrow { color: var(--muted); }
+.ai-flow-rows { display: grid; gap: 18px; margin-top: 4px; }
+.ai-flow-label { display: block; font-weight: 600; font-size: 0.85rem; color: var(--muted); margin-bottom: 8px; }
 
 /* SVG parts of the guide figures (mic map, band cut) */
 .mic-body { fill: var(--surface); stroke: var(--edge); stroke-width: 2; }
