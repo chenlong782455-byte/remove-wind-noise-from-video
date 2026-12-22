@@ -148,10 +148,38 @@ export function HomePage() {
                 </div>
                 <div className="split-figure">{diagram}</div>
               </div>
+            ) : section.id === "reduce-direct-answer" ? (
+              <div className="section-split">
+                <div className="section-head">
+                  <h2>{section.title}</h2>
+                  {home.heroText ? <p className="lede">{home.heroText}</p> : null}
+                  {section.body ? <p>{richText(section.body)}</p> : null}
+                </div>
+                <aside className="section-aside ss-flow" aria-label="Key numbers for the cut">
+                  <h3>The cut in numbers</h3>
+                  <dl>
+                    <div>
+                      <dt>≈200 Hz</dt>
+                      <dd>Where wind lives; the voice sits above it</dd>
+                    </div>
+                    <div>
+                      <dt>+60 Hz / step</dt>
+                      <dd>How far each strength step moves the cutoff</dd>
+                    </div>
+                    <div>
+                      <dt>−8.2 dB</dt>
+                      <dd>Wind band at the default strength 3 on the sample clip; speech band −0.3 dB</dd>
+                    </div>
+                    <div>
+                      <dt>0 files</dt>
+                      <dd>Uploaded — the whole cut runs in your browser</dd>
+                    </div>
+                  </dl>
+                </aside>
+              </div>
             ) : (
               <div className="section-head">
                 <h2>{section.title}</h2>
-                {section.id === "reduce-direct-answer" && home.heroText ? <p className="lede">{home.heroText}</p> : null}
                 {section.body ? <p>{richText(section.body)}</p> : null}
               </div>
             )}
