@@ -99,10 +99,10 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
   }
 
   const pendingReport = useRef<Record<string, string | number> | null>(null);
-  function reportNext(next: string) {
+  function reportNext(next: string, keep = false) {
     if (!pendingReport.current) return;
     const props = { ...pendingReport.current, next };
-    pendingReport.current = null;
+    if (!keep) pendingReport.current = null;
     navigator.sendBeacon('/api/_site/events', new Blob([JSON.stringify({ name: 'tool_job', path: '/', props })], {type:'application/json'}));
   }
   function track(name: string) {
@@ -448,7 +448,7 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
             </div>
             <p className="done" role="status">{preview ? u.previewReady : u.doneNote}</p>
             <div className="result-actions">
-              <a className="btn-primary export" data-tool-primary data-shipsite-export href={out} download={file ? file.name.replace(/\.[^.]+$/, '') + '-clean.mp4' : 'clean.mp4'} onClick={() => { reportNext('download'); track('download'); track('export'); }}>{u.exportVideo}</a>
+              <a className="btn-primary export" data-tool-primary data-shipsite-export href={out} download={file ? file.name.replace(/\.[^.]+$/, '') + '-clean.mp4' : 'clean.mp4'} onClick={() => { reportNext('download', true); track('download'); track('export'); }}>{u.exportVideo}</a>
               <button type="button" className="text-btn" onClick={() => void hearAgain()}>{u.hearAgain}</button>
             </div>
             <p className="small">{u.windMayRemain}</p>

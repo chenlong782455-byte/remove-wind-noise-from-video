@@ -92,18 +92,6 @@ export function DroneGuidePage() {
             </div>
           </section>
         ))}
-        <section className="page-section" aria-labelledby="drone-related-guides-title">
-          <div className="wrap about-wrap">
-            <div className="section-head">
-              <h2 id="drone-related-guides-title">Related guides</h2>
-            </div>
-            <p>
-              Reading that pairs with this page:{" "}
-              <a href="/remove-wind-noise-from-gopro-video/">the GoPro wind-noise guide</a> if the rumble came from an action camera instead of the aircraft, and the{" "}
-              <a href="/remove-wind-noise-from-video-iphone/">iPhone wind-noise guide</a> for phone-shot clips — both use the same local engine as the steps above.
-            </p>
-          </div>
-        </section>
         {faq.length ? (
           <section className="page-section" aria-labelledby="drone-guide-faq-title">
             <div className="wrap about-wrap">
@@ -124,7 +112,7 @@ export function DroneGuidePage() {
         <section className="closing">
           <div className="wrap">
             <h2>Clean the wind out now</h2>
-            <p>Load your drone clip into the free tool, judge it on the loudness-matched before-and-after, and export a watermark-free MP4 — nothing uploads at any point.</p>
+            <p>Load your drone clip into the tool on the home page and judge the cut on your own footage — the settings guidance above is written for exactly that moment.</p>
             <a className="btn-primary" href="/">Open the wind cleaner</a>
           </div>
         </section>
