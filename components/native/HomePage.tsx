@@ -13,11 +13,6 @@ const UPDATED = UPDATED_ISO
   ? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" }).format(new Date(`${UPDATED_ISO}T00:00:00Z`))
   : "";
 
-function lede(text: string): string {
-  const first = text.split(/(?<=\.)\s/)[0];
-  return first.length > 24 ? first : text;
-}
-
 /** Render the copy's markdown links ([text](url)) as real anchors, the rest as text. */
 function richText(text: string): ReactNode[] {
   const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
@@ -88,6 +83,42 @@ function CleanupFlowDiagram() {
   );
 }
 
+/** Two-lane sketch for the AI-label section: where the work runs on this page
+ *  versus a typical cloud remover — the same low-band cut, a different place. */
+function AiLabelFlowDiagram() {
+  return (
+    <figure className="flow-figure">
+      <div className="ai-flow-rows">
+        <div className="ai-flow-row">
+          <span className="ai-flow-label">This page — in your browser</span>
+          <div className="flow-diagram">
+            <span className="flow-step">Pick a video</span>
+            <span className="flow-arrow" aria-hidden="true">→</span>
+            <span className="flow-step">One strength knob (high-pass)</span>
+            <span className="flow-arrow" aria-hidden="true">→</span>
+            <span className="flow-step">Loudness-matched listen</span>
+            <span className="flow-arrow" aria-hidden="true">→</span>
+            <span className="flow-step">Export MP4, nothing uploaded</span>
+          </div>
+        </div>
+        <div className="ai-flow-row">
+          <span className="ai-flow-label">Typical cloud “AI” remover</span>
+          <div className="flow-diagram">
+            <span className="flow-step">Upload the full video</span>
+            <span className="flow-arrow" aria-hidden="true">→</span>
+            <span className="flow-step">Queue on a server</span>
+            <span className="flow-arrow" aria-hidden="true">→</span>
+            <span className="flow-step">The same low-band cut</span>
+            <span className="flow-arrow" aria-hidden="true">→</span>
+            <span className="flow-step">Download — often watermarked</span>
+          </div>
+        </div>
+      </div>
+      <figcaption>Both do the same low-band cut; the difference is where the work runs and what leaves your device.</figcaption>
+    </figure>
+  );
+}
+
 export function HomePage() {
   const config = siteConfig;
   const u = uiStringsFor(config.language);
@@ -101,13 +132,12 @@ export function HomePage() {
           <div className="hero-copy">
             <h1>{home.h1}</h1>
             {home.heroHint ? <p className="ss-hint">{home.heroHint}</p> : null}
-            <p className="lede">{lede(home.heroText)}</p>
           </div>
           <WindTool u={u} />
         </section>
         {sections.map((section) => {
           const layout = section.layout;
-          const diagram = section.diagram === "wind-band" ? <WindBandDiagram /> : section.diagram === "export-flow" ? <ExportFlowDiagram /> : section.diagram === "cleanup-flow" ? <CleanupFlowDiagram /> : null;
+          const diagram = section.diagram === "wind-band" ? <WindBandDiagram /> : section.diagram === "export-flow" ? <ExportFlowDiagram /> : section.diagram === "cleanup-flow" ? <CleanupFlowDiagram /> : section.diagram === "ai-label-flow" ? <AiLabelFlowDiagram /> : null;
           return (
           <section key={section.id} id={section.id} className="page-section">
             {layout === "split" && diagram ? (
@@ -121,7 +151,8 @@ export function HomePage() {
             ) : (
               <div className="section-head">
                 <h2>{section.title}</h2>
-                <p>{richText(section.body)}</p>
+                {section.id === "reduce-direct-answer" && home.heroText ? <p className="lede">{home.heroText}</p> : null}
+                {section.body ? <p>{richText(section.body)}</p> : null}
               </div>
             )}
             {section.steps ? (

@@ -80,7 +80,7 @@
     {
       "id": "measured-example-cut",
       "title": "Measured example: what the cut does on the sample clip",
-      "body": "The bundled sample is 14 seconds of wind with no speech, so these numbers show what the filter does to the band itself. At the default strength 3, the cut takes the wind band down 7.7 dB while the 300–3400 Hz speech band moves 0.3 dB; at strength 5 the same filter reaches −14.5 dB and −1.5 dB. The [full per-strength table](#measured-numbers) lists every step, and loudness is re-aligned after the cut.",
+      "body": "The bundled sample is 14 seconds of wind with no speech, so these numbers show what the filter does to the band itself. At the default strength 3, the cut takes the wind band down 8.2 dB while the 300–3400 Hz speech band moves 0.3 dB; at strength 5 the same filter reaches −15.2 dB and −1.5 dB. The [full per-strength table](#measured-numbers) lists every step, and loudness is re-aligned after the cut.",
       "table": {
         "caption": "Measured on the bundled 14-second sample clip, before the loudness re-align",
         "columns": [
@@ -94,7 +94,7 @@
             "cells": [
               "Strength 1",
               "80 Hz",
-              "−1.0 dB (20% of band energy removed)",
+              "−1.1 dB (22% of band energy removed)",
               "−0.0 dB"
             ]
           },
@@ -102,7 +102,7 @@
             "cells": [
               "Strength 3 (default)",
               "200 Hz",
-              "−7.7 dB (83% removed)",
+              "−8.2 dB (85% removed)",
               "−0.3 dB"
             ]
           },
@@ -110,7 +110,7 @@
             "cells": [
               "Strength 5",
               "320 Hz",
-              "−14.5 dB (96% removed)",
+              "−15.2 dB (97% removed)",
               "−1.5 dB"
             ]
           }
@@ -120,7 +120,21 @@
     {
       "id": "judge-it-yourself",
       "title": "Judge it yourself: before/after on your own clip",
-      "body": "Numbers persuade; ears decide. Load your own take — or start with the sample — in [the tool above](#wind-tool), press play, and switch between the Original and Cleaned buttons at matched loudness. If the words come back clearer and the voice still sounds like the person, adjust the strength once and export the watermark-free MP4. Everything stays in your browser, and the free tier needs no account."
+      "body": "Numbers persuade; ears decide. Load your own take — or start with the sample — in [the tool above](#wind-tool) and judge the cut by ear, not by trusting a number.",
+      "steps": [
+        {
+          "title": "Load and play",
+          "body": "Put your own clip — or the sample — into [the tool above](#wind-tool) and press play."
+        },
+        {
+          "title": "Switch at matched loudness",
+          "body": "Toggle between the Original and Cleaned buttons at the same video position, at matched loudness. If the words come back clearer and the voice still sounds like the person, the cut is right."
+        },
+        {
+          "title": "Set the strength once, export",
+          "body": "Adjust the strength knob once if you need to, then export the watermark-free MP4. Everything stays in your browser, and the free tier needs no account."
+        }
+      ]
     },
     {
       "id": "tool",
@@ -171,6 +185,55 @@
           "body": "When the words are still audible under the rumble, cleaning recovers them; the loudness-matched preview is where you judge it. When a gust flattened the recording into clipping, nothing restores what was never captured — the tool says so instead of selling false hope."
         }
       ]
+    },
+    {
+      "id": "measured-evidence",
+      "title": "Measured evidence: each strength's cutoff frequency and its measured reduction, in Hz and dB",
+      "body": "The claim above is checkable, not a slogan. The filter is a second-order Butterworth high-pass whose cutoff the strength knob sets — 80 Hz at strength 1, rising to 320 Hz at strength 5 — and its real effect on the bundled sample was measured, per strength, before the loudness re-align. Wind band is 20–200 Hz, speech band 300–3400 Hz; the [full method and per-row detail](#measured-numbers) sit further down this page.",
+      "table": {
+        "caption": "Measured on the bundled sample clip: the cutoff each strength sets and the band change it produced",
+        "columns": ["Strength", "Cutoff", "Wind band 20–200 Hz", "Speech band 300–3400 Hz"],
+        "rows": [
+          { "cells": ["1", "80 Hz", "−1.1 dB (22% of band energy removed)", "−0.0 dB"] },
+          { "cells": ["2", "140 Hz", "−4.3 dB (63% removed)", "−0.1 dB"] },
+          { "cells": ["3 (default)", "200 Hz", "−8.2 dB (85% removed)", "−0.3 dB"] },
+          { "cells": ["4", "260 Hz", "−11.9 dB (94% removed)", "−0.8 dB"] },
+          { "cells": ["5", "320 Hz", "−15.2 dB (97% removed)", "−1.5 dB"] }
+        ]
+      }
+    },
+    {
+      "id": "measured-conditions",
+      "title": "Measurement conditions: the sample clip's specs and the wind that day — the numbers are reproducible",
+      "body": "One named clip, one stated method. The subject is the bundled [14-second “Trees in the wind” sample](#measured-sample) (48 kHz stereo WebM, gusts moving through trees, no speech), analysed with Hann-windowed spectra averaged over the whole take, comparing after/before band energy in dB. Nothing in the filter is random, so any machine lands on these rows: [load the same sample in the tool](#wind-tool), set the strength, and check your export's spectrum — the [reproduce checklist](#reproduce) walks it step by step."
+    },
+    {
+      "id": "listen-judgment",
+      "title": "Three steps to judge it by ear: same position, matched loudness, listen for consonants, not the noise floor",
+      "items": [
+        {
+          "title": "Same position",
+          "body": "Play the before and the after from the same point in the take, so you compare the cut and not two different gusts."
+        },
+        {
+          "title": "Matched loudness",
+          "body": "Keep the levels aligned — the tool re-aligns loudness before the compare — because “better” that is really just louder is the fader talking, not the fix."
+        },
+        {
+          "title": "Listen for consonants",
+          "body": "Judge the words — the t, k and s sounds coming back — not how quiet the floor between sentences sounds; that low floor is where the wind band lives."
+        }
+      ]
+    },
+    {
+      "id": "evidence-limits",
+      "title": "Failure cases: clipping and broadband noise",
+      "body": "Two inputs this filter cannot rescue are covered once, where they belong — [a gust that clipped the microphone while recording](#distortion), and [noise spread across every band](#ai-why-filtering), which a single low-band cut leaves mostly untouched."
+    },
+    {
+      "id": "device-pages",
+      "title": "By device: action cameras and drones, each with its own page",
+      "body": "The strength you start at depends on where the microphone sits. On [action cameras](/remove-wind-noise-from-gopro-video/) the mic lives inside a waterproof case, so case rumble joins the wind; on [drones](/remove-wind-noise-from-drone-video/) propeller wash rides over the whole take. Each page picks up from this evidence with the settings and starting strength for that device."
     },
     {
       "id": "listen-and-compare",
@@ -331,6 +394,8 @@
     },
     {
       "id": "ai-label-workflow",
+      "layout": "split",
+      "diagram": "ai-label-flow",
       "title": "The AI label changes the workflow, not the wind-noise removal itself",
       "body": "Searching for AI wind noise removal online mostly buys you a different ritual around the same act: upload the footage, wait in a queue, trust the label. The removal itself does not change — cut the low band, keep the speech band, re-align the loudness. Whatever the label says, judge the result the same way: play the loudness-matched before and after and listen for the words coming back. The label is a workflow; the filter is the work."
     },
@@ -532,7 +597,7 @@
             "cells": [
               "Strength 1",
               "80 Hz",
-              "−1.0 dB (20% of band energy removed)",
+              "−1.1 dB (22% of band energy removed)",
               "−0.0 dB"
             ]
           },
@@ -540,7 +605,7 @@
             "cells": [
               "Strength 2",
               "140 Hz",
-              "−4.0 dB (60% removed)",
+              "−4.3 dB (63% removed)",
               "−0.1 dB"
             ]
           },
@@ -548,7 +613,7 @@
             "cells": [
               "Strength 3 (default)",
               "200 Hz",
-              "−7.7 dB (83% removed)",
+              "−8.2 dB (85% removed)",
               "−0.3 dB"
             ]
           },
@@ -556,7 +621,7 @@
             "cells": [
               "Strength 4",
               "260 Hz",
-              "−11.3 dB (93% removed)",
+              "−11.9 dB (94% removed)",
               "−0.8 dB"
             ]
           },
@@ -564,7 +629,7 @@
             "cells": [
               "Strength 5",
               "320 Hz",
-              "−14.5 dB (96% removed)",
+              "−15.2 dB (97% removed)",
               "−1.5 dB"
             ]
           }
