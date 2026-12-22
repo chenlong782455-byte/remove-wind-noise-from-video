@@ -20,6 +20,24 @@ type GuideSection = {
 
 type FaqItem = { question: string; answer: string };
 
+/** The frozen jump targets this guide is deep-linked by (post-launch re-check:
+ *  its sections had no rendered anchors — only the headings carried ids). Each
+ *  section takes the anchor its role is linked by; the sections the seven names
+ *  do not cover keep their own content id, so every section is linkable.
+ *  "move-to-iphone" shares the delivery section, which is the step that walks
+ *  the footage from the card onto the device you edit on. */
+const SECTION_ANCHORS: Record<string, string> = {
+  "two-noise-sources": "why-drone-audio-is-different",
+  "straight-from-card": "nothing-uploaded",
+  "strength-two-passes": "step-by-step",
+  "sync-check": "export-and-verify",
+  "honest-limits": "limits",
+  "other-cameras": "neighbouring-guides",
+};
+const EXTRA_SECTION_ANCHORS: Record<string, string[]> = {
+  "straight-from-card": ["move-to-iphone"],
+};
+
 export function DroneGuidePage() {
   const c = content as typeof content & { h1?: string; heroText?: string; ctas?: { label: string; href: string; primary?: boolean }[]; faq?: FaqItem[] };
   const faq = (c.faq ?? []) as FaqItem[];
@@ -40,8 +58,11 @@ export function DroneGuidePage() {
           </div>
         </section>
         {(content.sections as GuideSection[]).map((s) => (
-          <section className="page-section" key={s.id} aria-labelledby={`${s.id}-title`}>
+          <section className="page-section" key={s.id} id={SECTION_ANCHORS[s.id] ?? s.id} aria-labelledby={`${s.id}-title`}>
             <div className="wrap about-wrap">
+              {(EXTRA_SECTION_ANCHORS[s.id] ?? []).map((a) => (
+                <span key={a} id={a} />
+              ))}
               <h2 id={`${s.id}-title`}>{s.title}</h2>
               <p>{renderRich(s.body)}</p>
               {s.table ? (
