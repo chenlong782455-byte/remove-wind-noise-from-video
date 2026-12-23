@@ -101,7 +101,7 @@
     {
       "id": "other-cameras",
       "title": "Other devices? The home page or the action-camera page",
-      "body": "Drone footage is one variant of one problem, and the same local tool answers all of them. The tool on the [home page](/) is the same high-pass cut with the one strength knob, ready for any clip with wind rumble on the track. If the rumble came from an action camera instead of the aircraft, the [GoPro guide](/remove-wind-noise-from-gopro-video/) covers wind noise in helmet and handlebar footage, where the mic sits inside a case that catches air differently."
+      "body": "Drone footage is one variant of one problem, and the same local tool answers all of them. The tool on the [home page](/) is the same high-pass cut with the one strength knob, ready for any clip with wind rumble on the track. If the rumble came from an action camera instead of the aircraft, the [GoPro guide](/remove-wind-noise-from-gopro-video/) covers wind noise in helmet and handlebar footage, where the mic sits inside a case that catches air differently. If the windy file is travel-vlog narration rather than propeller rumble, the [travel vlog page](/remove-wind-noise-from-vlog-video/) opens the cleaner with the travel strength preset already checked."
     }
   ],
   "faq": []

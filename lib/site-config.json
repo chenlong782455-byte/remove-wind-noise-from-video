@@ -284,6 +284,17 @@
       "navLabel": "Drone video",
       "lastModified": "2026-12-21",
       "canonical": "/remove-wind-noise-from-drone-video/"
+    },
+    {
+      "path": "/remove-wind-noise-from-vlog-video/",
+      "contentKey": "remove-wind-noise-from-vlog-video",
+      "role": "landing_variant",
+      "title": "Remove Wind Noise From Vlog Video – Travel Preset",
+      "description": "Fix windy vlog audio in your browser with a pre-checked travel preset, loudness-matched before/after listening, and a watermark-free MP4 export — no upload, no re-shoot.",
+      "index": true,
+      "navLabel": "Travel Vlog",
+      "lastModified": "2026-12-23",
+      "canonical": "/remove-wind-noise-from-vlog-video/"
     }
   ],
   "nav": [
@@ -302,6 +313,10 @@
     {
       "label": "Drone video",
       "href": "/remove-wind-noise-from-drone-video/"
+    },
+    {
+      "label": "Travel Vlog",
+      "href": "/remove-wind-noise-from-vlog-video/"
     },
     {
       "label": "How It Works",
@@ -1076,11 +1091,15 @@
           "href": "/remove-wind-noise-from-drone-video/"
         },
         {
-          "label": "How It Works",
-          "href": "/how-local-video-cleanup-works/"
-        },
-        {
-          "label": "About",
+          "label": "Travel Vlog",
+      "href": "/remove-wind-noise-from-vlog-video/"
+     },
+      {
+        "label": "How It Works",
+        "href": "/how-local-video-cleanup-works/"
+     },
+      {
+        "label": "About",
           "href": "/about/"
         },
         {
