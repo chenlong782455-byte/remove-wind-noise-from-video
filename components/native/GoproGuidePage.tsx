@@ -1,5 +1,5 @@
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
-import { renderRich } from "../../lib/rich-text";
+import { richParagraphs, renderRich } from "../../lib/rich-text";
 import { GuideFigure } from "./GuideFigures";
 import { siteConfig } from "../../lib/site-config";
 import content from "../../content/remove-wind-noise-from-gopro-video.json";
@@ -45,7 +45,7 @@ export function GoproGuidePage() {
           <section className="page-section" key={s.id} aria-labelledby={`${s.id}-title`}>
             <div className="wrap about-wrap">
               <h2 id={`${s.id}-title`}>{s.title}</h2>
-              <p>{renderRich(s.body)}</p>
+              {richParagraphs(s.body)}
               {s.table ? (
                 <figure className="cmp-figure">
                   <div className="cmp-scroll ss-scroll">
@@ -100,12 +100,20 @@ export function GoproGuidePage() {
             <div className="section-head">
               <h2 id="related-guides-title">Related guides</h2>
             </div>
-            <p>
-              Reading that pairs with this page:{" "}
-              <a href="/how-local-video-cleanup-works/">How local video cleanup works (and where your files go)</a> — the zero-upload guarantee behind every step here — and the{" "}
-              <a href="/remove-wind-noise-from-video-iphone/">iPhone wind-noise guide</a> if the clip came from a phone instead of the camera, or the{" "}
-              <a href="/remove-wind-noise-from-drone-video/">drone wind-noise guide</a> if it came off a drone — the constant propeller rumble under the wind is its own job.
-            </p>
+            <ul className="point-list">
+              <li>
+                <strong>How local video cleanup works (and where your files go)</strong> — the zero-upload guarantee behind every step here: <a href="/how-local-video-cleanup-works/">the mechanism, stage by stage</a>.
+              </li>
+              <li>
+                <strong>Clip from a phone instead of the camera?</strong> The <a href="/remove-wind-noise-from-video-iphone/">iPhone wind-noise guide</a> covers that recording path.
+              </li>
+              <li>
+                <strong>Constant propeller rumble under the wind?</strong> That is its own job — the <a href="/remove-wind-noise-from-drone-video/">drone wind-noise guide</a>.
+              </li>
+              <li>
+                <strong>Wind over road narration?</strong> The <a href="/remove-wind-noise-from-vlog-video/">travel vlog page</a> opens the cleaner with the travel strength preset already checked.
+              </li>
+            </ul>
           </div>
         </section>
         {faq.length ? (

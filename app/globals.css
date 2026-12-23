@@ -225,7 +225,7 @@ p, li {
 .hero .ss-hint {
   /* reading measure: keep the hint line inside ~45-90 characters
      (68ch of the "0" glyph measured ~91 average characters) */
-  max-width: 64ch;
+  max-width: 62ch;
   margin-bottom: 12px;
 }
 
@@ -672,7 +672,7 @@ p, li {
   display: grid;
   gap: 20px;
   counter-reset: step;
-  max-width: 46rem;
+  max-width: 62ch;
 }
 .step-list li {
   counter-increment: step;
@@ -734,7 +734,8 @@ p, li {
 
 /* ---------- about ---------- */
 .about-wrap {
-  max-width: 60ch;
+  /* One reading measure across prose, guides and lists (shared with .section-head/.faq-list) */
+  max-width: 62ch;
 }
 
 /* ---------- faq ---------- */
@@ -837,14 +838,14 @@ p, li {
   font-size: clamp(1.7rem, 3.4vw, 2.3rem);
 }
 .prose-head {
-  max-width: 56ch;
+  max-width: 62ch;
 }
 .prose-lede {
   margin-top: 8px;
 }
 .prose-body {
   margin-top: 28px;
-  max-width: 54ch;
+  max-width: 62ch;
 }
 .prose-body h2 {
   margin: 36px 0 10px;
@@ -915,12 +916,27 @@ p, li {
 
 /* Notes that sit under the tool card */
 .tool-notes { margin-top: 10px; }
+.contact-grid {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 28px;
+  align-items: start;
+}
+@media (max-width: 899px) {
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.contact-card { min-width: 0; }
+.contact-aside { min-width: 0; }
+
 .tool-notes .privacy { margin: 8px 0 0; }
 
 /* ---- alternating section layouts: not every section is a card grid ---- */
 .point-rows {
   margin-top: 28px;
-  max-width: 46rem;
+  max-width: 62ch;
 }
 .point-row {
   padding: 18px 0;
@@ -994,7 +1010,7 @@ p, li {
 
 .offset-list {
   margin-top: 28px;
-  max-width: 46rem;
+  max-width: 62ch;
 }
 .offset-note {
   margin: 0 0 14px;
@@ -1015,7 +1031,7 @@ p, li {
 
 .spec-list {
   margin-top: 28px;
-  max-width: 52rem;
+  max-width: 62ch;
 }
 .spec-row {
   display: grid;

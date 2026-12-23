@@ -394,6 +394,11 @@ async function handleApi(request, url, env) {
   if (request.method === "POST" && path === "/api/_site/contact") return storeContact(request, url, env);
   if (request.method === "POST" && path === "/api/_site/events") return storeEvent(request, env);
   if (request.method === "GET" && path === "/api/_site/stats") return resultsStats(env);
+  // Health probes (backend-manifest): plain 200 with the Worker's own state,
+  // no D1 dependency, so they answer even before the first migration lands.
+  if (request.method === "GET" && (path === "/api/health" || path === "/api/_site/health")) {
+    return json({ ok: true, service: "wind-noise-clip", time: new Date().toISOString() });
+  }
   return json({ error: "not_found" }, 404);
 }
 
@@ -621,7 +626,11 @@ async function storeEvent(request, env) {
   if (request.headers.get('origin') && request.headers.get('origin') !== new URL(request.url).origin) return json({error:'invalid_origin'},403);
   const event = await request.json().catch(() => null);
   const path = typeof event?.path === 'string' ? (event.path.endsWith('/') ? event.path : event.path + '/') : '';
-  if (!event || !['page_view','visit','tool_job','tool_start','task_start','task_complete','task_error','download','export','result','used_tool','checkout_open'].includes(event.name) || !['/','/pricing/','/about/','/privacy/','/terms/','/cookies/','/refund/','/contact/'].includes(path)) return json({error:'invalid_event'},400);
+  // Any internal page path is a valid event path (every page fires page_view);
+  // a fixed allowlist went stale each time a page was added and 400'd the
+  // beacon (tool-smoke: invalid_event on the guide pages).
+  const isPagePath = (path === '/' || /^\/[a-z0-9][a-z0-9-]*\/$/.test(path)) && !path.startsWith('/api/');
+  if (!event || !['page_view','visit','tool_job','tool_start','task_start','task_complete','task_error','download','export','result','used_tool','checkout_open'].includes(event.name) || !isPagePath) return json({error:'invalid_event'},400);
   if (!env.DB) return json({ error: "unavailable" }, 503);
   event.path = path;
   const props = {};

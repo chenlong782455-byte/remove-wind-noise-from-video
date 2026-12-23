@@ -32,7 +32,7 @@ function codeOf(err: unknown): WindErrorCode {
   return 'failed';
 }
 
-export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) {
+export function WindTool({ u, plan = 'free', initialStrength = 3 }: { u: UiStrings; plan?: PlanId; initialStrength?: number }) {
   const picker = useRef<HTMLInputElement>(null);
   const choose = useRef<HTMLButtonElement>(null);
   const player = useRef<HTMLVideoElement>(null);
@@ -49,7 +49,9 @@ export function WindTool({ u, plan = 'free' }: { u: UiStrings; plan?: PlanId }) 
   const [strengthError, setStrengthError] = useState(false);
   const [playError, setPlayError] = useState(false);
   const [over, setOver] = useState(false);
-  const [strength, setStrength] = useState(3);
+  // A landing variant opens with its scene preset already checked (travel: 4);
+  // the homepage keeps the speech-safe default of 3.
+  const [strength, setStrength] = useState(initialStrength);
   const [playing, setPlaying] = useState(false);
   const [position, setPosition] = useState(0);
   const [clipped, setClipped] = useState(false);

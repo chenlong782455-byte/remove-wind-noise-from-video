@@ -133,7 +133,7 @@ export function DroneGuidePage() {
         <section className="closing">
           <div className="wrap">
             <h2>Clean the wind out now</h2>
-            <p>Load your drone clip into the tool on the home page and judge the cut on your own footage — the settings guidance above is written for exactly that moment.</p>
+            <p>Load your drone clip into the tool on the home page and judge the cut on your own footage — the settings guidance above is written for exactly that moment. If the windy file is travel-vlog narration rather than propeller rumble, the <a href="/remove-wind-noise-from-vlog-video/">travel vlog page</a> opens the cleaner with the travel strength already checked.</p>
             <a className="btn-primary" href="/">Open the wind cleaner</a>
           </div>
         </section>

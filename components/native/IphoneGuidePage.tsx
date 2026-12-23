@@ -1,5 +1,5 @@
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
-import { renderRich } from "../../lib/rich-text";
+import { richParagraphs, renderRich } from "../../lib/rich-text";
 import { GuideFigure } from "./GuideFigures";
 import { siteConfig } from "../../lib/site-config";
 import content from "../../content/remove-wind-noise-from-video-iphone.json";
@@ -41,7 +41,7 @@ export function IphoneGuidePage() {
           <section className="page-section" key={s.id} aria-labelledby={`${s.id}-title`}>
             <div className="wrap about-wrap">
               <h2 id={`${s.id}-title`}>{s.title}</h2>
-              <p>{renderRich(s.body)}</p>
+              {richParagraphs(s.body)}
               {s.table ? (
                 <figure className="cmp-figure">
                   <div className="cmp-scroll ss-scroll">
@@ -96,7 +96,7 @@ export function IphoneGuidePage() {
             <div className="section-head">
               <h2 id="related-guides-title">Related guide</h2>
             </div>
-            <p>The companion reading for this page: <a href="/how-local-video-cleanup-works/">How local video cleanup works (and where your files go)</a>. It pays off most after your first cleaned clip, when the before-and-after difference is still fresh in your ears. And if the noise came off a drone — a constant propeller rumble running under the wind — the <a href="/remove-wind-noise-from-drone-video/">drone wind-noise guide</a> covers that variant step by step.</p>
+            <p>The companion reading for this page: <a href="/how-local-video-cleanup-works/">How local video cleanup works (and where your files go)</a>. It pays off most after your first cleaned clip, when the before-and-after difference is still fresh in your ears. And if the noise came off a drone — a constant propeller rumble running under the wind — the <a href="/remove-wind-noise-from-drone-video/">drone wind-noise guide</a> covers that variant step by step. And if the windy file is travel-vlog narration you already shot, the <a href="/remove-wind-noise-from-vlog-video/">travel vlog page</a> opens the same cleaner with the travel strength preset already checked.</p>
           </div>
         </section>
         {(c.faq ?? []).length ? (

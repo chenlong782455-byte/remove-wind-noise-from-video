@@ -1,0 +1,98 @@
+{
+  "title": "Remove Wind Noise From Vlog Video – Travel Preset",
+  "description": "Fix windy vlog audio in your browser with a pre-checked travel preset, loudness-matched before/after listening, and a watermark-free MP4 export — no upload, no re-shoot.",
+  "h1": "Remove Wind Noise From Your Travel Vlog — Already Shot, No Re-shoot",
+  "heroText": "The cleaner below is already set for travel vlog wind — drop your file in and listen to the difference.",
+  "ctas": [
+    {
+      "label": "Clean the wind now",
+      "href": "/remove-wind-noise-from-vlog-video/#tool",
+      "primary": true
+    },
+    {
+      "label": "See the full tool",
+      "href": "/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Your windy vlog, cleaned here",
+      "body": "This is the same free browser tool as on our homepage, opened with the travel strength already checked for you. The file never leaves your device: every step below runs locally."
+    },
+    {
+      "id": "why-travel-footage-eats-wind",
+      "title": "Why travel vlogs eat wind worst of any footage",
+      "body": "Travel video is almost entirely outdoor footage, and a run-and-gun vlog setup rarely carries a windscreen — the mic openings sit bare in whatever the day is doing. You are also constantly moving between shots: out of a doorway into an open square, from a sheltered trail onto a ridge, from inside a taxi to the curb. Each change of place is a change of wind, and a gust lands as a low rumble sitting below roughly 200 Hz — directly under the narration you need back. That combination of exposure, movement and no protection is why vlog audio suffers more than almost any other material you shoot."
+    },
+    {
+      "id": "the-take-already-happened",
+      "title": "This page fixes the file, not your gear",
+      "body": "The take happened. Your narration is in the file with the wind sitting on top of it, and no windscreen or microphone advice will change that recording — so you will find none here, and no talk of re-recording. The fix for already-shot footage is local filtering of the audio track that is already in the file: the wind lives in a band the voice barely touches, so a filter can pull the rumble out from under the narration without a re-shoot."
+    },
+    {
+      "id": "three-steps",
+      "title": "Three steps, travel preset already checked",
+      "body": "Nothing to configure before you start: the preset for travel vlog wind arrives pre-selected, so the work is listen, adjust, export.",
+      "items": [
+        {
+          "title": "Open the tool above",
+          "body": "The cleaner at the top of this page opens with the travel strength preset already checked on arrival. Drop in your vlog file and it loads straight into local processing — nothing is uploaded."
+        },
+        {
+          "title": "Adjust the one strength knob",
+          "body": "If the wind hit harder than the preset assumes, nudge the single strength control and listen again. One knob is the whole interface — no filters, graphs or settings to learn."
+        },
+        {
+          "title": "Export the cleaned clip",
+          "body": "Happy with the playback? Export the MP4 — what you get and how it stays in sync is described in the export section just below."
+        }
+      ]
+    },
+    {
+      "id": "before-after-listening",
+      "title": "Judge it with loudness-matched before/after listening",
+      "body": "Trust your ears, not a meter. Play the video to the same position, then toggle between Original and Cleaned: the two are loudness-matched, so the cleaned take does not sound better just because it is louder. With loudness taken out of the equation, ask the question that decides delivery — do the narration words come back clear? Then check the two things a heavy hand can break: the voice still sounds natural, with no syllables swallowed at the start or end of words. If a word sounds clipped, ease the strength down and listen to that spot again."
+    },
+    {
+      "id": "travel-scenes",
+      "title": "Three travel scenes, three ways to finish by ear",
+      "body": "Different locations put different wind on the track, and the right strength differs with them. Each scene ends the same way: your ears decide, never a number.",
+      "items": [
+        {
+          "title": "Beach — steady, broad wind, heavier cut",
+          "body": "Open coastline gives you wind that does not stop: broad, steady and layered over everything. Settle on a heavier cut and hold it, then listen for the voice staying natural — steady wind lets you be more aggressive without swallowing words."
+        },
+        {
+          "title": "Mountain — gusts, listen per gust and nudge",
+          "body": "Altitude brings gusts: quiet stretches punctuated by hard hits. Play through the gusty sections one by one, nudge the strength until the worst gust lies flat, and re-check a quiet stretch so the voice has not gone thin between hits."
+        },
+        {
+          "title": "Street — intermittent wind, lighter cut",
+          "body": "City wind arrives in bursts from passing gaps between buildings and traffic, so a heavy cut would strip the street ambience that makes the scene read as a street. Use a lighter cut to remove wind from the travel video while the city around the narration survives."
+        }
+      ]
+    },
+    {
+      "id": "export",
+      "title": "What you export",
+      "body": "You get a watermark-free MP4 of the full clip, with the audio kept in sync — lip movement and narration line up exactly as shot. Everything happens in the browser on your own device: no account, no upload, and the file with your trip on it never leaves your hands."
+    },
+    {
+      "id": "other-cameras",
+      "title": "Wind from other cameras on the same trip",
+      "body": "If the windy footage came from more than the camera in your hand, the same local cleanup covers those files too. For footage shot on a phone, [our iPhone guide](/remove-wind-noise-from-video-iphone/) walks through where the phone's mics sit and why wind finds them; for action footage, [the GoPro page](/remove-wind-noise-from-gopro-video/) covers the small boxed mic that catches every ridge gust; and for aerial shots, [the drone page](/remove-wind-noise-from-drone-video/) deals with wind that arrives from the propellers themselves. Whichever camera hit the gust, fixing windy vlog audio works the same way: local filtering, free, with the file staying on your device."
+    },
+    {
+      "id": "clean-it-now",
+      "title": "Clean the wind from your vlog now",
+      "body": "Whether you are here to remove wind noise from vacation video or rescue a single gusty street segment, the fix is the same three moves: drop the file in, listen loudness-matched, export. The cleaner with the travel preset is at the top of this page — clean the wind now and hear the narration come back."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does cleaning change the picture?",
+      "answer": "No. Only the audio track is filtered — the video stream passes through untouched, so the picture you export is the picture you shot."
+    }
+  ]
+}
