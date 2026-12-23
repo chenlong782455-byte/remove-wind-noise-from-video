@@ -124,15 +124,15 @@
       "steps": [
         {
           "title": "Load and play",
-          "body": "Put your own clip — or the sample — into [the tool above](#wind-tool) and press play."
+          "body": "Your own clip — or the sample — into [the tool above](#wind-tool); press play."
         },
         {
           "title": "Switch at matched loudness",
-          "body": "Toggle between the Original and Cleaned buttons at the same video position, at matched loudness. If the words come back clearer and the voice still sounds like the person, the cut is right."
+          "body": "Toggle Original ↔ Cleaned at the same video position. Clearer words, same voice → the cut is right."
         },
         {
-          "title": "Set the strength once, export",
-          "body": "Adjust the strength knob once if you need to, then export the watermark-free MP4. Everything stays in your browser, and the free tier needs no account."
+          "title": "Set strength once, export",
+          "body": "One adjustment if needed, then the watermark-free MP4. Free, no account, nothing uploaded."
         }
       ]
     },
@@ -192,20 +192,105 @@
       "body": "The claim above is checkable, not a slogan. The filter is a second-order Butterworth high-pass whose cutoff the strength knob sets — 80 Hz at strength 1, rising to 320 Hz at strength 5 — and its real effect on the bundled sample was measured, per strength, before the loudness re-align. Wind band is 20–200 Hz, speech band 300–3400 Hz; the [full method and per-row detail](#measured-numbers) sit further down this page.",
       "table": {
         "caption": "Measured on the bundled sample clip: the cutoff each strength sets and the band change it produced",
-        "columns": ["Strength", "Cutoff", "Wind band 20–200 Hz", "Speech band 300–3400 Hz"],
+        "columns": [
+          "Strength",
+          "Cutoff",
+          "Wind band 20–200 Hz",
+          "Speech band 300–3400 Hz"
+        ],
         "rows": [
-          { "cells": ["1", "80 Hz", "−1.1 dB (22% of band energy removed)", "−0.0 dB"] },
-          { "cells": ["2", "140 Hz", "−4.3 dB (63% removed)", "−0.1 dB"] },
-          { "cells": ["3 (default)", "200 Hz", "−8.2 dB (85% removed)", "−0.3 dB"] },
-          { "cells": ["4", "260 Hz", "−11.9 dB (94% removed)", "−0.8 dB"] },
-          { "cells": ["5", "320 Hz", "−15.2 dB (97% removed)", "−1.5 dB"] }
+          {
+            "cells": [
+              "1",
+              "80 Hz",
+              "−1.1 dB (22% of band energy removed)",
+              "−0.0 dB"
+            ]
+          },
+          {
+            "cells": [
+              "2",
+              "140 Hz",
+              "−4.3 dB (63% removed)",
+              "−0.1 dB"
+            ]
+          },
+          {
+            "cells": [
+              "3 (default)",
+              "200 Hz",
+              "−8.2 dB (85% removed)",
+              "−0.3 dB"
+            ]
+          },
+          {
+            "cells": [
+              "4",
+              "260 Hz",
+              "−11.9 dB (94% removed)",
+              "−0.8 dB"
+            ]
+          },
+          {
+            "cells": [
+              "5",
+              "320 Hz",
+              "−15.2 dB (97% removed)",
+              "−1.5 dB"
+            ]
+          }
         ]
       }
     },
     {
       "id": "measured-conditions",
       "title": "Measurement conditions: the sample clip's specs and the wind that day — the numbers are reproducible",
-      "body": "One named clip, one stated method. The subject is the bundled [14-second “Trees in the wind” sample](#measured-sample) (48 kHz stereo WebM, gusts moving through trees, no speech), analysed with Hann-windowed spectra averaged over the whole take, comparing after/before band energy in dB. Nothing in the filter is random, so any machine lands on these rows: [load the same sample in the tool](#wind-tool), set the strength, and check your export's spectrum — the [reproduce checklist](#reproduce) walks it step by step."
+      "body": "One named clip, one stated method — the full spec is in the table, so the numbers are reproducible. Nothing in the filter is random: any machine lands on these rows. [Load the same sample in the tool](#wind-tool), set the strength, and check your export's spectrum — the [reproduce checklist](#reproduce) walks it step by step.",
+      "table": {
+        "caption": "The sample clip and the measurement method, in one place",
+        "columns": [
+          "What",
+          "Value"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Clip",
+              "The bundled 14-second “Trees in the wind” sample"
+            ]
+          },
+          {
+            "cells": [
+              "Format",
+              "48 kHz stereo WebM"
+            ]
+          },
+          {
+            "cells": [
+              "Content",
+              "Gusts moving through trees, no speech"
+            ]
+          },
+          {
+            "cells": [
+              "Method",
+              "Hann-windowed spectra, averaged over the whole take"
+            ]
+          },
+          {
+            "cells": [
+              "Comparison",
+              "After/before band energy, in dB"
+            ]
+          },
+          {
+            "cells": [
+              "Reproducibility",
+              "Deterministic — no random seed anywhere in the filter"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "listen-judgment",
@@ -233,7 +318,31 @@
     {
       "id": "device-pages",
       "title": "By device: action cameras and drones, each with its own page",
-      "body": "The strength you start at depends on where the microphone sits. On [action cameras](/remove-wind-noise-from-gopro-video/) the mic lives inside a waterproof case, so case rumble joins the wind; on [drones](/remove-wind-noise-from-drone-video/) propeller wash rides over the whole take. Each page picks up from this evidence with the settings and starting strength for that device."
+      "body": "The strength you start at depends on where the microphone sits. On [action cameras](/remove-wind-noise-from-gopro-video/) the mic lives inside a waterproof case; on [drones](/remove-wind-noise-from-drone-video/) propeller wash rides over the whole take. Each page picks up from this evidence with the settings and starting strength for that device.",
+      "table": {
+        "caption": "Where the microphone sits, by device",
+        "columns": [
+          "Device",
+          "Where the microphone sits",
+          "What joins the wind"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Action cameras",
+              "Inside the waterproof case",
+              "Case rumble, beside the wind"
+            ]
+          },
+          {
+            "cells": [
+              "Drones",
+              "Open to the prop wash",
+              "Propeller wash over the whole take"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "listen-and-compare",
@@ -402,7 +511,7 @@
     {
       "id": "ai-try-local",
       "title": "Try it locally right now: use the tool at the top of the page with the sample clip",
-      "body": "The loop is the whole \"remove wind noise from video AI\" workflow minus the upload the label usually buys you: pick a video, set the one strength knob, listen to the loudness-aligned before and after, and export the watermark-free MP4 — all local in your browser, no account. The numbers behind that listen are in [the measured example below](#measured-sample)."
+      "body": "You can hear that loop without any upload: [open the tool at the top of the page](#wind-tool) with the bundled sample or your own take — the browser-local loop described at the top, minus the server. The numbers behind the listen are in [the measured example below](#measured-sample)."
     },
     {
       "id": "ai-guide",
@@ -755,11 +864,11 @@
     {
       "id": "back-to-tool",
       "title": "Back to the tool: put your own video in and listen again",
-      "body": "The table above is one clip; your footage is the one that matters.",
+      "body": "The rows above are one sample; your footage is the one that matters.",
       "items": [
         {
-          "title": "Pick, set, listen, export",
-          "body": "Pick a video from your device, set the one strength knob, judge the loudness-aligned before and after with your own ears, and export the cleaned MP4 without a watermark."
+          "title": "Your take is the real test",
+          "body": "Load it into [the tool at the top](#wind-tool) and let your ears decide — the strengths in the device pages are starting points, not verdicts."
         },
         {
           "title": "Free, no account, nothing leaves your browser",

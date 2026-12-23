@@ -394,6 +394,11 @@ async function handleApi(request, url, env) {
   if (request.method === "POST" && path === "/api/_site/contact") return storeContact(request, url, env);
   if (request.method === "POST" && path === "/api/_site/events") return storeEvent(request, env);
   if (request.method === "GET" && path === "/api/_site/stats") return resultsStats(env);
+  // Health probes (backend-manifest): plain 200 with the Worker's own state,
+  // no D1 dependency, so they answer even before the first migration lands.
+  if (request.method === "GET" && (path === "/api/health" || path === "/api/_site/health")) {
+    return json({ ok: true, service: "wind-noise-clip", time: new Date().toISOString() });
+  }
   return json({ error: "not_found" }, 404);
 }
 

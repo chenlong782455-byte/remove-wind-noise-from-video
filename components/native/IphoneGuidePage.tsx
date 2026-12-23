@@ -1,5 +1,5 @@
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
-import { renderRich } from "../../lib/rich-text";
+import { richParagraphs, renderRich } from "../../lib/rich-text";
 import { GuideFigure } from "./GuideFigures";
 import { siteConfig } from "../../lib/site-config";
 import content from "../../content/remove-wind-noise-from-video-iphone.json";
@@ -41,7 +41,7 @@ export function IphoneGuidePage() {
           <section className="page-section" key={s.id} aria-labelledby={`${s.id}-title`}>
             <div className="wrap about-wrap">
               <h2 id={`${s.id}-title`}>{s.title}</h2>
-              <p>{renderRich(s.body)}</p>
+              {richParagraphs(s.body)}
               {s.table ? (
                 <figure className="cmp-figure">
                   <div className="cmp-scroll ss-scroll">

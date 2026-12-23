@@ -1,5 +1,5 @@
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
-import { renderRich } from "../../lib/rich-text";
+import { richParagraphs, renderRich } from "../../lib/rich-text";
 import { GuideFigure } from "./GuideFigures";
 import { siteConfig } from "../../lib/site-config";
 import content from "../../content/how-local-video-cleanup-works.json";
@@ -17,6 +17,7 @@ type GuideSection = {
   body: string;
   items?: { title: string; body?: string }[];
   figure?: string;
+  table?: { caption?: string; columns: string[]; rows: { cells: string[] }[] };
 };
 
 export function HowLocalVideoCleanupWorksPage() {
@@ -40,7 +41,36 @@ export function HowLocalVideoCleanupWorksPage() {
           <section className="page-section" key={s.id} aria-labelledby={`${s.id}-title`}>
             <div className="wrap about-wrap">
               <h2 id={`${s.id}-title`}>{s.title}</h2>
-              <p>{renderRich(s.body)}</p>
+              {richParagraphs(s.body)}
+              {s.table ? (
+                <figure className="cmp-figure">
+                  <div className="cmp-scroll ss-scroll">
+                    <table className="cmp-table">
+                      {s.table.caption ? <caption>{s.table.caption}</caption> : null}
+                      <thead>
+                        <tr>
+                          {s.table.columns.map((col) => (
+                            <th key={col} scope="col">{col}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {s.table.rows.map((row) => (
+                          <tr key={row.cells[0]}>
+                            {row.cells.map((cell, i) =>
+                              i === 0 ? (
+                                <th key={cell} scope="row">{cell}</th>
+                              ) : (
+                                <td key={cell}>{cell}</td>
+                              ),
+                            )}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </figure>
+              ) : null}
               {s.items ? (
                 <ul className="point-list">
                   {s.items.map((item) => (
