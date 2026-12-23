@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { UiStrings } from '../../lib/ui-strings';
 import {
   FREE_SECONDS,
+  auditionBuffer,
   inspectClip,
   previewClean,
   processClip,
@@ -23,6 +24,8 @@ function fileFacts(file: File, duration: number): string {
   const size = mb >= 10 ? `${Math.round(mb)} MB` : `${mb.toFixed(1)} MB`;
   return `${clock(duration)} · ${size}`;
 }
+
+const AUDITION_SECONDS = 30;
 
 function codeOf(err: unknown): WindErrorCode {
   if (err && typeof err === 'object' && 'code' in err) {
@@ -58,8 +61,22 @@ export function WindTool({ u, plan = 'free', initialStrength = 3 }: { u: UiStrin
   const resume = useRef<{ time: number; play: boolean } | null>(null);
   const startedFor = useRef<File | null>(null);
   const usedFor = useRef<File | null>(null);
+  // Audition playback: one AudioContext, one live source, a small cache of
+  // decoded windows (mode, window start, strength). Web Audio carries the
+  // sound so playback never depends on the media element's codec support
+  // (browsers without H.264/AAC: Playwright's bundled Chromium, some Linux
+  // builds), and the muted <video> stays the picture.
+  const audition = useRef<{ ctx: AudioContext | null; source: AudioBufferSourceNode | null; token: number; video: boolean }>({ ctx: null, source: null, token: 0, video: false });
+  const auditionCache = useRef(new Map<string, AudioBuffer>());
+  const tickRef = useRef<number | null>(null);
 
-  useEffect(() => () => { job.current?.abort(); }, []);
+  useEffect(() => () => {
+    job.current?.abort();
+    const a = audition.current;
+    a.token += 1;
+    if (a.source) { try { a.source.stop(); } catch { /* already stopped */ } }
+    if (a.ctx) void a.ctx.close().catch(() => undefined);
+  }, []);
   useEffect(() => () => { if (src) URL.revokeObjectURL(src); }, [src]);
   useEffect(() => () => { if (out) URL.revokeObjectURL(out); }, [out]);
 
@@ -120,6 +137,7 @@ export function WindTool({ u, plan = 'free', initialStrength = 3 }: { u: UiStrin
 
   async function take(next: File) {
     reportNext('another');
+    stopAudition();
     const c = newJob();
     resume.current = null;
     setFile(next);
@@ -169,6 +187,7 @@ export function WindTool({ u, plan = 'free', initialStrength = 3 }: { u: UiStrin
     }
     const c = newJob();
     reportNext('retry');
+    stopAudition();
     const started = performance.now();
     const finishReport = (outcome: string, reason?: string) => {
       const extension = file.name.split('.').pop()?.toLowerCase();
@@ -217,6 +236,7 @@ export function WindTool({ u, plan = 'free', initialStrength = 3 }: { u: UiStrin
       return;
     }
     const c = newJob();
+    stopAudition();
     setStage('process');
     setError(null);
     try {
@@ -236,13 +256,116 @@ export function WindTool({ u, plan = 'free', initialStrength = 3 }: { u: UiStrin
     const v = player.current;
     if (next === mode || !v) return;
     resume.current = { time: Math.min(v.currentTime, duration), play: !v.paused };
+    stopAudition();
     setPlayError(false);
     setMode(next);
   }
 
-  function play(v: HTMLVideoElement) {
+  /* The sound always plays through Web Audio (an AudioBufferSourceNode of
+     the decoded track), so the result is audible even in browsers whose
+     media element cannot decode the export's H.264/AAC. The muted <video>
+     stays the picture; when it cannot start, the audio clock drives the
+     playhead. A play that starts neither sound nor picture shows the
+     retry error; the file, edits and last result stay as they were. */
+  function stopAudition() {
+    const a = audition.current;
+    a.token += 1;
+    a.video = false;
+    if (tickRef.current !== null) { clearInterval(tickRef.current); tickRef.current = null; }
+    if (a.source) {
+      try { a.source.stop(); } catch { /* already stopped */ }
+      try { a.source.disconnect(); } catch { /* not connected */ }
+      a.source = null;
+    }
+  }
+
+  function tickAudition(token: number, startedAt: number, fromPos: number) {
+    if (tickRef.current !== null) clearInterval(tickRef.current);
+    tickRef.current = window.setInterval(() => {
+      const a = audition.current;
+      if (token !== a.token) { if (tickRef.current !== null) clearInterval(tickRef.current); tickRef.current = null; return; }
+      const v = player.current;
+      if (v && !v.paused) return; // the video element keeps its own clock
+      const at = Math.min(duration, fromPos + (a.ctx ? a.ctx.currentTime - startedAt : 0));
+      setPosition(at);
+    }, 200);
+  }
+
+  function finishPlayback(at: number) {
+    stopAudition();
+    player.current?.pause();
+    setPosition(Math.min(duration || at, at));
+    setPlaying(false);
+  }
+
+  async function startAudition(from: number): Promise<boolean> {
+    const f = file;
+    if (!f || duration <= 0) return false;
+    const cleaned = mode === 'cleaned';
+    const win = Math.max(0, Math.min(Math.floor(from / AUDITION_SECONDS) * AUDITION_SECONDS, Math.max(0, duration - AUDITION_SECONDS)));
+    const key = `${cleaned ? 'cleaned' : 'original'}:${win}:${cleaned ? strength : 0}:${f.name}:${f.size}`;
+    let buffer = auditionCache.current.get(key);
+    if (!buffer) {
+      const c = newJob();
+      try {
+        const res = await auditionBuffer(f, strength, cleaned, win, AUDITION_SECONDS, c.signal);
+        if (c.signal.aborted) return false;
+        buffer = res.buffer;
+        auditionCache.current.set(key, buffer);
+        while (auditionCache.current.size > 8) {
+          const oldest = auditionCache.current.keys().next().value;
+          if (oldest === undefined) break;
+          auditionCache.current.delete(oldest);
+        }
+      } catch {
+        return false;
+      }
+    }
+    const a = audition.current;
+    if (!a.ctx) a.ctx = new AudioContext();
+    try { await a.ctx.resume(); } catch { /* resume is best-effort */ }
+    const token = ++a.token;
+    if (tickRef.current !== null) { clearInterval(tickRef.current); tickRef.current = null; }
+    const source = a.ctx.createBufferSource();
+    source.buffer = buffer;
+    source.connect(a.ctx.destination);
+    const startedAt = a.ctx.currentTime;
+    const offset = Math.min(Math.max(0, from - win), Math.max(0, buffer.duration - 0.02));
+    source.onended = () => {
+      if (token !== a.token) return;
+      a.source = null;
+      const elapsed = a.ctx ? a.ctx.currentTime - startedAt : 0;
+      const at = win + offset + elapsed;
+      if (at < duration - 0.25) {
+        // The window ended before the clip did: chain the next one.
+        const v = player.current;
+        if (v && v.paused && !a.video) v.currentTime = Math.min(at, duration);
+        void startAudition(at);
+        return;
+      }
+      finishPlayback(at);
+    };
+    try { source.start(0, offset); } catch { return false; }
+    a.source = source;
+    tickAudition(token, startedAt, win + offset);
+    return true;
+  }
+
+  async function play(v: HTMLVideoElement) {
     if (duration > 0 && v.currentTime >= duration - 0.04) v.currentTime = 0;
-    void v.play().catch((e: DOMException) => { if (e.name !== 'AbortError') setPlayError(true); });
+    const from = v.currentTime;
+    stopAudition();
+    v.muted = true; // the sound is the Web Audio audition below
+    let videoStarted = true;
+    const videoPlay = v.play().catch((e: DOMException) => {
+      if (e.name === 'AbortError') return;
+      videoStarted = false;
+    });
+    const audioOk = await startAudition(from);
+    await videoPlay;
+    audition.current.video = videoStarted;
+    if (audioOk || videoStarted) setPlaying(true);
+    else setPlayError(true);
   }
 
   const state = busy ? 'working' : error || strengthError ? 'error' : out ? 'success' : 'idle';
@@ -307,7 +430,7 @@ export function WindTool({ u, plan = 'free', initialStrength = 3 }: { u: UiStrin
         <label className="strength">
           <span className="strength-name">{u.strength}</span>
           <span className="strength-steppers">
-            <button type="button" aria-label={`Decrease ${u.strength}`} className="step" onClick={() => { setStrength((v) => Math.max(1, Math.min(5, Math.round(v) - 1))); setOut(''); }}>−</button>
+            <button type="button" aria-label={`Decrease ${u.strength}`} className="step" onClick={() => { setStrength((v) => Math.max(1, Math.min(5, Math.round(v) - 1))); stopAudition(); setOut(''); }}>−</button>
             <input
               type="number"
               data-tool-input="strength"
@@ -315,9 +438,9 @@ export function WindTool({ u, plan = 'free', initialStrength = 3 }: { u: UiStrin
               max={5}
               step={1}
               value={Number.isFinite(strength) ? strength : ''}
-              onChange={(e) => { const v = Number(e.target.value); setStrength(Number.isNaN(v) ? v : v); player.current?.pause(); setOut(''); setStrengthError(Number.isFinite(v) && (v < 1 || v > 5)); }}
+              onChange={(e) => { const v = Number(e.target.value); setStrength(Number.isNaN(v) ? v : v); player.current?.pause(); stopAudition(); setOut(''); setStrengthError(Number.isFinite(v) && (v < 1 || v > 5)); }}
             />
-            <button type="button" aria-label={`Increase ${u.strength}`} className="step" onClick={() => { setStrength((v) => Math.max(1, Math.min(5, Math.round(v) + 1))); setOut(''); }}>+</button>
+            <button type="button" aria-label={`Increase ${u.strength}`} className="step" onClick={() => { setStrength((v) => Math.max(1, Math.min(5, Math.round(v) + 1))); stopAudition(); setOut(''); }}>+</button>
           </span>
           <output className="strength-word">{Number.isFinite(strength) && strength >= 1 && strength <= 5 ? `${Math.round(strength)} — ${strengthWord}` : strengthWord}</output>
         </label>
@@ -419,10 +542,10 @@ export function WindTool({ u, plan = 'free', initialStrength = 3 }: { u: UiStrin
               }}
               onPlay={() => { reportNext('play'); setPlaying(true); }}
               onPause={() => setPlaying(false)}
-              onEnded={() => setPlaying(false)}
+              onEnded={() => { stopAudition(); setPlaying(false); }}
             />
             <div className="playrow">
-              <button type="button" className="play" aria-label={playing ? u.pause : u.play} aria-pressed={playing} onClick={() => { const v = player.current; if (!v) return; if (v.paused) play(v); else v.pause(); }}>
+              <button type="button" className="play" aria-label={playing ? u.pause : u.play} aria-pressed={playing} onClick={() => { const v = player.current; if (!v) return; if (v.paused) void play(v); else { v.pause(); stopAudition(); setPlaying(false); } }}>
                 {playing
                   ? <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
                   : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>}
@@ -443,7 +566,7 @@ export function WindTool({ u, plan = 'free', initialStrength = 3 }: { u: UiStrin
                   max={Math.max(duration, 0.1)}
                   step="0.1"
                   value={Math.min(position, duration || 0)}
-                  onChange={(e) => { const v = player.current; if (v) v.currentTime = Number(e.target.value); setPosition(Number(e.target.value)); }}
+                  onChange={(e) => { const v = player.current; stopAudition(); if (v) { v.pause(); v.currentTime = Number(e.target.value); } setPosition(Number(e.target.value)); }}
                 />
                 <output className="clock">{clock(position)}</output>
               </label>

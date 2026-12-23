@@ -105,6 +105,9 @@ export function PricingPage() {
                   <p>{renderRich(s.body)}</p>
                   <p className="small">Last updated: <time dateTime={UPDATED_ISO}>{UPDATED}</time></p>
                 </div>
+                <p className="plan-cta">
+                  <a className="btn-primary" href="/api/pay/portal" data-shipsite-billing-portal>Manage or cancel your plan</a>
+                </p>
                 <div className="faq-list">
                   {(c.faq ?? []).map((f) => (
                     <details key={f.question}>

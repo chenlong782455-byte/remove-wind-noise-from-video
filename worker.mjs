@@ -383,12 +383,10 @@ async function handleApi(request, url, env) {
     return status;
   }
   if (request.method === "GET" && path === "/api/pay/plan") return json(plans(env));
-  if (request.method === "GET" && path === "/api/pay/checkout") return startCheckout(url, env);
+  if (request.method === "GET" && path === "/api/pay/checkout") return startCheckout(request, url, env);
   if (request.method === "POST" && path === "/api/pay/webhook") return handleWebhook(request, env);
-  if (request.method === "GET" && path === "/api/pay/return") return handlePayReturn(url, env);
-  if (request.method === "GET" && path === "/api/pay/portal") {
-    return Response.redirect(new URL("/pricing/", url.origin).toString(), 302);
-  }
+  if (request.method === "GET" && path === "/api/pay/return") return handlePayReturn(request, url, env);
+  if (request.method === "GET" && path === "/api/pay/portal") return payPortal(request, url, env);
   if (path.startsWith("/api/pay/")) return json({ error: "billing_not_connected" }, 503);
   if (path.startsWith("/api/export/")) return json({ error: "billing_not_connected", allowed: false }, 503);
   if (request.method === "POST" && path === "/api/_site/contact") return storeContact(request, url, env);
@@ -456,6 +454,10 @@ export function payStatus(env) {
   };
 }
 
+// The entry offer's published end (the approved pricing contract): the
+// plan answer names it so the page, checkout and this route share one end.
+const PRO_INTRO_OFFER_END = "2026-12-31T23:59:59.000Z";
+
 function plans(env) {
   const free = { max_clip_seconds: 60, minutes_per_month: 0 };
   const tiers = { free: { id: "free", name: "Free", price_usd: 0, interval: "none", limits: free } };
@@ -469,6 +471,7 @@ function plans(env) {
     limits: free,
     used: { minutes: 0 },
     plans: tiers,
+    offers: [{ plan: "pro", ends_at: PRO_INTRO_OFFER_END, active: Date.now() < Date.parse(PRO_INTRO_OFFER_END) }],
   };
 }
 
@@ -476,35 +479,49 @@ function plans(env) {
 // to project, tier, approved amount, currency, period and environment
 // mode, keyed by the provider session id (idempotent on duplicate
 // callbacks). No sign-in exists yet, so the buyer column stays unset.
-async function recordOrder(env, session, plan, mode) {
+async function recordOrder(env, session, plan, mode, buyer = null) {
   if (!env.DB || !session?.id) return;
   const now = new Date().toISOString();
   const id = `ord_${crypto.randomUUID().replaceAll("-", "").slice(0, 16)}`;
   await env.DB.prepare(
     "INSERT OR IGNORE INTO shipsite_pay_orders (id, session_id, project, tier, amount_usd, currency, interval, mode, buyer, status, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)"
-  ).bind(id, session.id, env.SHIPSITE_PROJECT_ID || "", plan.id, plan.amountUsd, "usd", plan.interval, mode, null, "pending", now, now).run();
+  ).bind(id, session.id, env.SHIPSITE_PROJECT_ID || "", plan.id, plan.amountUsd, "usd", plan.interval, mode, buyer, "pending", now, now).run();
 }
 
-async function settleOrder(env, sessionId, status, paymentIntent) {
+async function settleOrder(env, sessionId, status, paymentIntent, customer = null) {
   if (!env.DB || !sessionId) return;
+  const now = new Date().toISOString();
   if (paymentIntent) {
-    await env.DB.prepare("UPDATE shipsite_pay_orders SET status = ?, payment_intent = ?, updated_at = ? WHERE session_id = ? AND status = 'pending'").bind(status, paymentIntent, new Date().toISOString(), sessionId).run();
+    await env.DB.prepare("UPDATE shipsite_pay_orders SET status = ?, payment_intent = ?, stripe_customer = COALESCE(?, stripe_customer), updated_at = ? WHERE session_id = ? AND status = 'pending'").bind(status, paymentIntent, customer, now, sessionId).run();
   } else {
-    await env.DB.prepare("UPDATE shipsite_pay_orders SET status = ?, updated_at = ? WHERE session_id = ? AND status = 'pending'").bind(status, new Date().toISOString(), sessionId).run();
+    await env.DB.prepare("UPDATE shipsite_pay_orders SET status = ?, stripe_customer = COALESCE(?, stripe_customer), updated_at = ? WHERE session_id = ? AND status = 'pending'").bind(status, customer, now, sessionId).run();
   }
 }
 
-export async function startCheckout(url, env, fetchImpl = globalThis.fetch) {
+// A visitor who opens checkout by clicking (a browser navigation) must
+// never land on a raw JSON error: send them back to pricing, which shows
+// the state in plain words. The page's own fetch calls keep the JSON.
+function checkoutAnswer(request, url, payload, status) {
+  const browser = request.headers.get("accept")?.includes("text/html") && !request.headers.get("x-requested-with");
+  if (browser) return Response.redirect(new URL("/pricing/?checkout=unavailable", url.origin).toString(), 302);
+  return json(payload, status);
+}
+
+export async function startCheckout(request, url, env, fetchImpl = globalThis.fetch) {
   const plan = APPROVED_PLANS[(url.searchParams.get("plan") || "").trim()];
-  if (!plan) return json({ error: "unknown_plan", plans: Object.keys(APPROVED_PLANS) }, 400);
+  if (!plan) return checkoutAnswer(request, url, { error: "unknown_plan", plans: Object.keys(APPROVED_PLANS) }, 400);
   const intervalParam = url.searchParams.get("interval");
   if (intervalParam && intervalParam !== plan.interval) {
-    return json({ error: "wrong_interval", plan: plan.id, interval: plan.interval }, 400);
+    return checkoutAnswer(request, url, { error: "wrong_interval", plan: plan.id, interval: plan.interval }, 400);
   }
   const key = payKey(env);
-  if (!key) return json({ error: "sales_closed", reason: "payment_keys_unbound", public_sales: false }, 503);
+  if (!key) return checkoutAnswer(request, url, { error: "sales_closed", reason: "payment_keys_unbound", public_sales: false }, 503);
   const priceId = env[plan.priceVar];
-  if (!priceId) return json({ error: "missing_price", reason: plan.priceVar, public_sales: false }, 503);
+  if (!priceId) return checkoutAnswer(request, url, { error: "missing_price", reason: plan.priceVar, public_sales: false }, 503);
+  // A signed-in buyer gets their email on the checkout (so the provider
+  // account and the billing portal resolve to them) and the order row
+  // records them as its buyer.
+  const user = await readSession(request, env);
   const origin = env.NEXT_PUBLIC_SITE_URL || url.origin;
   const form = new URLSearchParams();
   form.set("mode", "subscription");
@@ -538,6 +555,7 @@ export async function startCheckout(url, env, fetchImpl = globalThis.fetch) {
   form.set("metadata[shipsite_tier_id]", plan.id);
   form.set("subscription_data[metadata][shipsite_project_id]", env.SHIPSITE_PROJECT_ID || "");
   form.set("subscription_data[metadata][shipsite_tier_id]", plan.id);
+  if (user) form.set("customer_email", user.email);
   let session;
   try {
     const response = await fetchImpl("https://api.stripe.com/v1/checkout/sessions", {
@@ -547,12 +565,12 @@ export async function startCheckout(url, env, fetchImpl = globalThis.fetch) {
     });
     session = await response.json();
     if (!response.ok || typeof session?.url !== "string" || !session.url.startsWith("https://")) {
-      return json({ error: "checkout_failed", reason: session?.error?.code || `provider_status_${response.status}` }, 503);
+      return checkoutAnswer(request, url, { error: "checkout_failed", reason: session?.error?.code || `provider_status_${response.status}` }, 503);
     }
   } catch {
-    return json({ error: "checkout_failed", reason: "provider_unreachable" }, 503);
+    return checkoutAnswer(request, url, { error: "checkout_failed", reason: "provider_unreachable" }, 503);
   }
-  await recordOrder(env, session, plan, payMode(key));
+  await recordOrder(env, session, plan, payMode(key), user?.email ?? null);
   // A browser follows this to the provider's hosted page; the inline
   // checkout wrapper turns it into { redirect } for scripts.
   return new Response(null, { status: 302, headers: { Location: session.url, "Cache-Control": "private, no-store" } });
@@ -563,7 +581,7 @@ export async function startCheckout(url, env, fetchImpl = globalThis.fetch) {
 // payment status and the settled amount against the approved price
 // (settled + discount == approved, so the first-time coupon shows but no
 // price is manipulated). Unverifiable or mismatched orders stay ungranted.
-async function handlePayReturn(url, env) {
+async function handlePayReturn(request, url, env) {
   const sessionId = (url.searchParams.get("session_id") || "").trim();
   const key = payKey(env);
   let verified = false;
@@ -586,13 +604,57 @@ async function handlePayReturn(url, env) {
         Number.isInteger(discount) && discount >= 0 && discount < full &&
         session.amount_total === full - discount
       );
-      if (verified) await settleOrder(env, sessionId, "paid", session.payment_intent);
+      if (verified) {
+        await settleOrder(env, sessionId, "paid", session.payment_intent, session.customer);
+        // The returning browser carries the buyer's session cookie (same
+        // device that started checkout), so the order is bound to them.
+        const user = await readSession(request, env);
+        if (user) {
+          await env.DB.prepare("UPDATE shipsite_pay_orders SET buyer = ? WHERE session_id = ? AND buyer IS NULL").bind(user.email, sessionId).run();
+        }
+      }
     } catch {
       verified = false;
     }
   }
   const back = new URL(verified ? "/pricing/?checkout=complete" : "/pricing/?checkout=unverified", url.origin);
   return Response.redirect(back.toString(), 302);
+}
+
+// GET /api/pay/portal — the billing portal: manage or cancel a paid plan.
+// A signed-in buyer with a settled Stripe checkout goes straight to the
+// provider's own portal session; anyone else gets the visitor-link answer:
+// a browser navigation is redirected to the pricing page, which says in
+// plain words what to do next, and a fetch keeps JSON.
+async function payPortal(request, url, env) {
+  const browser = request.headers.get("accept")?.includes("text/html") && !request.headers.get("x-requested-with");
+  const pricing = new URL("/pricing/?portal=billing", url.origin);
+  let portalUrl = null;
+  const key = payKey(env);
+  const user = await readSession(request, env);
+  if (user && env.DB && key) {
+    try {
+      const row = await env.DB.prepare("SELECT stripe_customer FROM shipsite_pay_orders WHERE buyer = ? AND status = 'paid' AND stripe_customer IS NOT NULL ORDER BY updated_at DESC LIMIT 1").bind(user.email).first();
+      const customer = row?.stripe_customer;
+      if (customer) {
+        const form = new URLSearchParams();
+        form.set("customer", customer);
+        form.set("return_url", new URL("/pricing/?portal=returned", url.origin).toString());
+        const response = await globalThis.fetch("https://api.stripe.com/v1/billing_portal/sessions", {
+          method: "POST",
+          headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/x-www-form-urlencoded" },
+          body: form.toString(),
+        });
+        const created = await response.json().catch(() => null);
+        if (response.ok && typeof created?.url === "string" && created.url.startsWith("https://")) portalUrl = created.url;
+      }
+    } catch {
+      // fall through to the in-site answer
+    }
+  }
+  if (portalUrl) return new Response(null, { status: 302, headers: { Location: portalUrl, "Cache-Control": "private, no-store" } });
+  if (browser) return Response.redirect(pricing.toString(), 302);
+  return json({ error: "portal_unavailable", sign_in_ready: Boolean(googleClient(env)) }, 409);
 }
 
 async function handleWebhook(request, env) {
@@ -609,7 +671,7 @@ async function handleWebhook(request, env) {
   // keyed by session id), refunded when the provider refunds it. Pending,
   // mismatched or unverifiable orders stay ungranted.
   if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {
-    await settleOrder(env, object.id, object.payment_status === "paid" ? "paid" : "pending", object.payment_intent || null);
+    await settleOrder(env, object.id, object.payment_status === "paid" ? "paid" : "pending", object.payment_intent || null, object.customer || null);
   } else if (event.type === "charge.refunded" && object.payment_intent) {
     await env.DB?.prepare("UPDATE shipsite_pay_orders SET status = 'refunded', updated_at = ? WHERE payment_intent = ? AND status = 'paid'")
       .bind(new Date().toISOString(), object.payment_intent).run();

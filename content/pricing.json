@@ -104,7 +104,7 @@
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "Everything about paying, cancelling and getting money back. The full terms live on the [refund and cancellation page](/refund/). Shot the footage on an iPhone? The [iPhone wind-noise guide](/remove-wind-noise-from-video-iphone/) walks through the phone-app steps and hands you back to the free browser tool."
+      "body": "Everything about paying, cancelling and getting money back. Shot the footage on an iPhone? The [iPhone wind-noise guide](/remove-wind-noise-from-video-iphone/) walks through the phone-app steps and hands you back to the free browser tool."
     }
   ],
   "faq": [
@@ -114,7 +114,7 @@
     },
     {
       "question": "Can I cancel a paid plan?",
-      "answer": "You can cancel any time through your account: the plan keeps working until the end of the period you have paid for, and you are not charged again after that."
+      "answer": "You can cancel any time from the billing portal: the “Manage or cancel your plan” button on this page opens it (sign in with Google first). Cancelling keeps your plan until the end of the period you have paid for, and you are not charged again after that."
     },
     {
       "question": "How do refunds work?",
@@ -201,7 +201,7 @@
             "name": "Can I cancel a paid plan?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "You can cancel any time through your account: the plan keeps working until the end of the period you have paid for, and you are not charged again after that."
+              "text": "You can cancel any time from the billing portal: the “Manage or cancel your plan” button on the pricing page opens it (sign in with Google first). Cancelling keeps your plan until the end of the period you have paid for, and you are not charged again after that."
             }
           },
           {

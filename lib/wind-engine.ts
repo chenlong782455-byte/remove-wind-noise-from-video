@@ -225,8 +225,10 @@ export async function inspectClip(file: File | null, plan: PlanId = "free"): Pro
   };
 }
 
-/** A short cleaned excerpt for the same-position comparison, never an upload. */
-export async function previewClean(file: File, strength: number, startSeconds: number, seconds = 8, signal?: AbortSignal): Promise<{ url: string; clipped: boolean }> {
+/** Cleaned (or raw) audio for one stretch of the clip, decoded on device.
+ *  The audition player feeds the returned buffer straight into Web Audio,
+ *  so it never depends on the media element's codec support. */
+export async function auditionBuffer(file: File, strength: number, cleaned: boolean, startSeconds: number, seconds: number, signal?: AbortSignal): Promise<{ buffer: AudioBuffer; clipped: boolean }> {
   const opened = await openInput(file);
   try {
     const audio = await opened.input.getPrimaryAudioTrack();
@@ -240,9 +242,9 @@ export async function previewClean(file: File, strength: number, startSeconds: n
     for await (const sample of sink.samples(start, end)) {
       if (signal?.aborted) { sample.close(); throw new DOMException("aborted", "AbortError"); }
       const raw = sample.toAudioBuffer();
-      const { cleaned, clipped: hit } = applyHighpass(raw, strength);
-      if (hit) clipped = true;
-      parts.push(cleaned);
+      const shaped = cleaned ? applyHighpass(raw, strength) : { cleaned: raw, clipped: false };
+      if (shaped.clipped) clipped = true;
+      parts.push(shaped.cleaned);
       sample.close();
     }
     const total = parts.reduce((n, p) => n + p.length, 0);
@@ -253,12 +255,18 @@ export async function previewClean(file: File, strength: number, startSeconds: n
       for (let c = 0; c < merged.numberOfChannels; c++) merged.getChannelData(c).set(part.getChannelData(Math.min(c, part.numberOfChannels - 1)), offset);
       offset += part.length;
     }
-    const wav = audioBufferToWav(merged);
     await ctx.close();
-    return { url: URL.createObjectURL(new Blob([wav], { type: "audio/wav" })), clipped };
+    return { buffer: merged, clipped };
   } finally {
     opened.input.dispose();
   }
+}
+
+/** A short cleaned excerpt for the same-position comparison, never an upload. */
+export async function previewClean(file: File, strength: number, startSeconds: number, seconds = 8, signal?: AbortSignal): Promise<{ url: string; clipped: boolean }> {
+  const { buffer, clipped } = await auditionBuffer(file, strength, true, startSeconds, seconds, signal);
+  const wav = audioBufferToWav(buffer);
+  return { url: URL.createObjectURL(new Blob([wav], { type: "audio/wav" })), clipped };
 }
 
 function audioBufferToWav(buffer: AudioBuffer): ArrayBuffer {
