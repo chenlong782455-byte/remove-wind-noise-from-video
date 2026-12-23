@@ -248,8 +248,126 @@ function json(body, status = 200) {
   });
 }
 
+// --- Free-tier quota (backend-manifest.json, servedFor GET /api/quota and POST /api/quota/export) ---
+
+const FREE_MAX_FILE_SECONDS = 180;
+const FREE_MAX_FILE_MB = 100;
+const FREE_MAX_BATCH_FILES = 1;
+const FREE_MONTHLY_MINUTES = 30;
+const FREE_PERIOD_RESET_AT = "2027-01-01T00:00:00Z";
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+// The UTC first instant of the month the request lands in; the allowance is a
+// simple monthly sum over quota_exports.created_at.
+function monthStartIso(now = new Date()) {
+  return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1)).toISOString();
+}
+
+async function quotaStatus(env) {
+  let exportMinutesRemaining = FREE_MONTHLY_MINUTES;
+  if (env.DB) {
+    try {
+      const row = await env.DB.prepare(
+        "SELECT COALESCE(SUM(exported_seconds), 0) AS used FROM quota_exports WHERE created_at >= ?"
+      )
+        .bind(monthStartIso())
+        .first();
+      exportMinutesRemaining = Math.max(0, Math.round((FREE_MONTHLY_MINUTES - (row?.used ?? 0) / 60) * 100) / 100);
+    } catch {
+      // probeSafe: the health probe must stay 200 with the free-tier limits.
+      exportMinutesRemaining = FREE_MONTHLY_MINUTES;
+    }
+  }
+  return json({
+    tier: "free",
+    signedIn: false,
+    maxFileSeconds: FREE_MAX_FILE_SECONDS,
+    maxFileMb: FREE_MAX_FILE_MB,
+    maxBatchFiles: FREE_MAX_BATCH_FILES,
+    exportMinutesRemaining,
+    periodResetAt: FREE_PERIOD_RESET_AT,
+  });
+}
+
+async function quotaExport(request, env) {
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ error: "invalid_request" }, 400);
+  }
+  const exportId = typeof body?.exportId === "string" ? body.exportId.trim().toLowerCase() : "";
+  if (!UUID_RE.test(exportId)) return json({ error: "invalid_request" }, 400);
+  const exportedSeconds = Number(body?.exportedSeconds);
+  const fileSeconds = Number(body?.fileSeconds);
+  const fileMb = Number(body?.fileMb);
+  if (![exportedSeconds, fileSeconds, fileMb].every((n) => Number.isFinite(n) && n >= 0)) {
+    return json({ error: "invalid_request" }, 400);
+  }
+  if (!env.DB) return json({ error: "quota_unavailable" }, 500);
+  const monthStart = monthStartIso();
+  try {
+    const existing = await env.DB.prepare("SELECT exported_seconds, file_seconds, file_mb, accepted FROM quota_exports WHERE id = ?")
+      .bind(exportId)
+      .first();
+    // Idempotent: a retried exportId replays the first stored verdict, and the
+    // remaining minutes it reported (everything stored except this row).
+    if (existing) {
+      const accepted = existing.accepted === 1;
+      if (!accepted && (existing.file_seconds > FREE_MAX_FILE_SECONDS || existing.file_mb > FREE_MAX_FILE_MB)) {
+        return json({ error: "file_over_limit" }, 409);
+      }
+      if (!accepted) return json({ error: "quota_exhausted" }, 429);
+      const row = await env.DB.prepare(
+        "SELECT COALESCE(SUM(exported_seconds), 0) AS used FROM quota_exports WHERE created_at >= ?"
+      )
+        .bind(monthStart)
+        .first();
+      // Replay returns what the first call returned: the stored export itself
+      // counts toward the sum, so this reproduces its remaining minutes.
+      const remaining = Math.max(0, Math.round((FREE_MONTHLY_MINUTES - (row?.used ?? 0) / 60) * 100) / 100);
+      return json({ accepted: true, exportMinutesRemaining: remaining });
+    }
+    if (fileSeconds > FREE_MAX_FILE_SECONDS || fileMb > FREE_MAX_FILE_MB) {
+      await env.DB.prepare(
+        "INSERT INTO quota_exports (id, exported_seconds, file_seconds, file_mb, accepted, created_at) VALUES (?, ?, ?, ?, 0, ?)"
+      )
+        .bind(exportId, exportedSeconds, fileSeconds, fileMb, new Date().toISOString())
+        .run();
+      return json({ error: "file_over_limit" }, 409);
+    }
+    const used = await env.DB.prepare("SELECT COALESCE(SUM(exported_seconds), 0) AS used FROM quota_exports WHERE created_at >= ?")
+      .bind(monthStart)
+      .first();
+    if ((used?.used ?? 0) / 60 >= FREE_MONTHLY_MINUTES) {
+      await env.DB.prepare(
+        "INSERT INTO quota_exports (id, exported_seconds, file_seconds, file_mb, accepted, created_at) VALUES (?, ?, ?, ?, 0, ?)"
+      )
+        .bind(exportId, exportedSeconds, fileSeconds, fileMb, new Date().toISOString())
+        .run();
+      return json({ error: "quota_exhausted" }, 429);
+    }
+    await env.DB.prepare(
+      "INSERT INTO quota_exports (id, exported_seconds, file_seconds, file_mb, accepted, created_at) VALUES (?, ?, ?, ?, 1, ?)"
+    )
+      .bind(exportId, exportedSeconds, fileSeconds, fileMb, new Date().toISOString())
+      .run();
+    const remaining = Math.max(
+      0,
+      Math.round((FREE_MONTHLY_MINUTES - ((used?.used ?? 0) + exportedSeconds) / 60) * 100) / 100
+    );
+    return json({ accepted: true, exportMinutesRemaining: remaining });
+  } catch {
+    return json({ error: "quota_unavailable" }, 500);
+  }
+}
+
 async function handleApi(request, url, env) {
   const path = url.pathname;
+  // Free-tier quota (backend-manifest.json). GET is a probeSafe health probe:
+  // it answers 200 with the free-tier limits even when D1 is unreachable.
+  if (request.method === "GET" && path === "/api/quota") return quotaStatus(env);
+  if (request.method === "POST" && path === "/api/quota/export") return quotaExport(request, env);
   // Google sign-in (the owner's own client): with GOOGLE_CLIENT_ID /
   // GOOGLE_CLIENT_SECRET bound these routes sign visitors in with Google
   // and keep accounts and sessions in D1; without them they keep the old

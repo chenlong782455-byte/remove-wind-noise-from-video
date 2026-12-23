@@ -1,0 +1,245 @@
+{
+  "contract": "shipsite.backend-manifest.v1",
+  "backendMode": "WORKER_REQUIRED",
+  "implementationStatus": "READY",
+  "authMethods": [
+    "google"
+  ],
+  "apiRoutes": [
+    {
+      "method": "GET",
+      "path": "/api/quota",
+      "purpose": "回答当前调用者（匿名按 Cookie/设备标识，登录按账号）在其档位下的剩余额度：单文件时长/大小上限、当月剩余导出分钟、批量上限。免费档无需登录即可读。",
+      "authRequired": false,
+      "probeSafe": true,
+      "metered": false,
+      "idempotent": true,
+      "rateLimit": "60/min/visitor",
+      "requestSchema": {},
+      "responseSchema": {
+        "tier": "string",
+        "signedIn": "boolean",
+        "maxFileSeconds": "integer",
+        "maxFileMb": "integer",
+        "maxBatchFiles": "integer",
+        "exportMinutesRemaining": "number",
+        "periodResetAt": "string"
+      },
+      "errors": {
+        "500": "quota_unavailable (DB error)"
+      },
+      "samples": [
+        {
+          "request": {
+            "params": {},
+            "query": {},
+            "body": {}
+          },
+          "response": {
+            "tier": "free",
+            "signedIn": false,
+            "maxFileSeconds": 180,
+            "maxFileMb": 100,
+            "maxBatchFiles": 1,
+            "exportMinutesRemaining": 30,
+            "periodResetAt": "2027-01-01T00:00:00Z"
+          }
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/quota/export",
+      "purpose": "导出成功后登记本次导出分钟数并执行当月额度；额度不足时拒绝（前端先读 GET /api/quota 展示限额卡）。不调用任何供应商。",
+      "authRequired": false,
+      "probeSafe": false,
+      "metered": false,
+      "idempotent": true,
+      "idempotency": "client 生成的 export_id 唯一约束，重复提交返回第一次的结果",
+      "rateLimit": "20/hour/visitor，另受 Worker 全局滥用限制",
+      "requestSchema": {
+        "exportId": "string (uuid)",
+        "exportedSeconds": "number",
+        "fileSeconds": "number",
+        "fileMb": "number"
+      },
+      "responseSchema": {
+        "accepted": "boolean",
+        "exportMinutesRemaining": "number"
+      },
+      "errors": {
+        "400": "invalid_request",
+        "409": "file_over_limit (file_seconds/file_mb 超出档位上限)",
+        "429": "quota_exhausted (当月导出分钟用尽)",
+        "500": "quota_unavailable"
+      },
+      "samples": [
+        {
+          "request": {
+            "params": {},
+            "query": {},
+            "body": {
+              "exportId": "3f9d1c62-0b5a-4c7e-9a11-5d2f0e8b7a43",
+              "exportedSeconds": 95,
+              "fileSeconds": 95,
+              "fileMb": 84
+            }
+          },
+          "response": {
+            "accepted": true,
+            "exportMinutesRemaining": 28.42
+          }
+        },
+        {
+          "request": {
+            "params": {},
+            "query": {},
+            "body": {
+              "exportId": "7a11e0d4-22c9-4f3b-8b60-1e9c4a5d6f77",
+              "exportedSeconds": 1200,
+              "fileSeconds": 1200,
+              "fileMb": 96
+            }
+          },
+          "response": {
+            "accepted": false,
+            "exportMinutesRemaining": 0
+          }
+        }
+      ]
+    }
+  ],
+  "dataStores": [
+    {
+      "name": "DB",
+      "type": "d1",
+      "tables": [
+        {
+          "name": "sessions",
+          "columns": {
+            "id": "text pk",
+            "googleSub": "text",
+            "email": "text",
+            "createdAt": "text",
+            "expiresAt": "text"
+          },
+          "servedFor": "GET /api/auth/*, POST /api/auth/logout, GET /api/pay/portal, GET /api/quota",
+          "retention": "过期后 30 天删除"
+        },
+        {
+          "name": "orders",
+          "columns": {
+            "id": "text pk",
+            "sessionGoogleSub": "text",
+            "stripeCheckoutId": "text",
+            "tier": "text",
+            "billingPeriod": "text",
+            "status": "text",
+            "createdAt": "text"
+          },
+          "servedFor": "GET /api/pay/checkout, GET /api/pay/return, POST /api/pay/webhook, GET /api/pay/plan, GET /api/pay/portal",
+          "retention": "保留（退款/税务需要）"
+        },
+        {
+          "name": "quota_counters",
+          "columns": {
+            "subjectKey": "text pk (anon:<cookie-id> 或 google_sub)",
+            "periodStart": "text",
+            "exportMinutesUsed": "number",
+            "updatedAt": "text"
+          },
+          "servedFor": "GET /api/quota, POST /api/quota/export",
+          "retention": "当期 + 上一期，之后删除",
+          "indexes": [
+            "PRIMARY KEY (subject_key)"
+          ]
+        },
+        {
+          "name": "shipsite_contact_messages",
+          "columns": "平台既有结构，保持原样",
+          "servedFor": "POST /api/_site/contact, 站长 Studio 收件箱",
+          "retention": "站长随时可删"
+        }
+      ],
+      "ownership": "站长自己的 Cloudflare D1，仅站点 Worker 与站长访问；媒体字节永不入存"
+    }
+  ],
+  "migrations": [
+    {
+      "id": "0001_init",
+      "appliesTo": "DB",
+      "creates": [
+        "sessions",
+        "orders",
+        "quota_counters"
+      ],
+      "notes": "shipsite_contact_messages 由平台既有迁移负责；幂等可重复执行"
+    }
+  ],
+  "secretNames": [
+    "GOOGLE_CLIENT_ID",
+    "GOOGLE_CLIENT_SECRET",
+    "PAYMENT_SECRET_KEY",
+    "PAYMENT_TEST_SECRET_KEY"
+  ],
+  "newServices": [],
+  "externalHosts": [
+    "accounts.google.com",
+    "oauth2.googleapis.com",
+    "api.stripe.com"
+  ],
+  "acceptanceTests": [
+    {
+      "id": "be-quota-anon",
+      "given": "未登录访客首次调用",
+      "when": "GET /api/quota",
+      "then": "200 返回 free 档完整额度（180s/100MB/30 分钟）"
+    },
+    {
+      "id": "be-quota-record",
+      "given": "免费访客导出 95 秒短片",
+      "when": "POST /api/quota/export 带 export_id",
+      "then": "200 accepted=true 且剩余分钟减少；同 export_id 重放返回相同结果（幂等）"
+    },
+    {
+      "id": "be-quota-exhausted",
+      "given": "当月已导出满 30 分钟",
+      "when": "POST /api/quota/export",
+      "then": "429 {\"error\":\"quota_exhausted\"}，页面显示限额卡与升级入口"
+    },
+    {
+      "id": "be-auth-degrade",
+      "given": "GOOGLE_CLIENT_ID 未加入",
+      "when": "GET /api/auth/config",
+      "then": "200 {\"sign_in_ready\": false}；start 对浏览器 302、对脚本 409 google_auth_not_configured"
+    },
+    {
+      "id": "be-pay-degrade",
+      "given": "PAYMENT_SECRET_KEY 未加入",
+      "when": "GET /api/pay/checkout",
+      "then": "503 {\"error\":\"stripe_not_connected\"}，免费工具不受影响"
+    },
+    {
+      "id": "be-signin-before-checkout",
+      "given": "未登录访客点击升级",
+      "when": "GET /api/pay/checkout",
+      "then": "先经 Google 登录（auth_methods [\"google\"]）再进入 Stripe 托管结账，订单归属其账号"
+    },
+    {
+      "id": "be-no-upload",
+      "given": "完整工具流程（载入→试听→导出）",
+      "when": "检查全部网络请求",
+      "then": "无任何携带视频/音频字节的请求"
+    },
+    {
+      "id": "be-tier-limits",
+      "given": "已购 Pro 的登录买家",
+      "when": "GET /api/pay/plan 与 GET /api/quota",
+      "then": "回答 Pro 档限额（600s/500MB/300 分钟/批量 5）"
+    }
+  ],
+  "deferredAcceptanceItems": [
+    "生产域名 windnoiseclip.com 与邮箱 hello@windnoiseclip.com 在上线时购入，非构建前提"
+  ],
+  "blockers": []
+}
