@@ -888,9 +888,9 @@
       "Reduce wind rumble in a locally selected video with adjustable strength, play loudness-matched original and cleaned audio at the same video position, and export the full synchronized watermark-free video within plan limits."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1092,14 +1092,14 @@
         },
         {
           "label": "Travel Vlog",
-      "href": "/remove-wind-noise-from-vlog-video/"
-     },
-      {
-        "label": "How It Works",
-        "href": "/how-local-video-cleanup-works/"
-     },
-      {
-        "label": "About",
+          "href": "/remove-wind-noise-from-vlog-video/"
+        },
+        {
+          "label": "How It Works",
+          "href": "/how-local-video-cleanup-works/"
+        },
+        {
+          "label": "About",
           "href": "/about/"
         },
         {
@@ -1132,12 +1132,6 @@
   ],
   "footerNote": "An independent site run by its owner, not affiliated with any camera or software maker. Processing happens in your browser; your footage never uploads. Free exports cover the first 3 minutes of a file up to 100 MB and 30 minutes a month.",
   "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "accounts_missing",
-    "deferred": [
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-19DY13J02E",
     "clarity": "zpmkjg8ikr",

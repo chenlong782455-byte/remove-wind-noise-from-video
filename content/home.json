@@ -589,13 +589,13 @@
       "layout": "spec",
       "id": "limits",
       "title": "Free and paid limits, stated plainly",
-      "body": "The free tier is a real working tier, not a demo: it does the whole job locally with no account, and using it costs nothing. Paid plans, coming soon, change only the headroom — file length, monthly export minutes, batch size — never the output quality. The current limits are the ones below.",
+      "body": "The free tier is a real working tier, not a demo: it does the whole job locally with no account, and using it costs nothing. Paid plans change only the headroom — file length, monthly export minutes, batch size — never the output quality. The current limits are the ones below.",
       "table": {
         "caption": "The current limits at a glance",
         "columns": [
           "",
           "Free",
-          "Paid plans (coming soon)"
+          "Paid plans"
         ],
         "rows": [
           {
@@ -642,7 +642,7 @@
         },
         {
           "title": "Paid plans",
-          "body": "Coming soon: the same engine and the same watermark-free MP4 with more headroom — longer files and more export minutes. Plans are not open for purchase right now; the free tier already carries the whole job."
+          "body": "The same engine and the same watermark-free MP4 with more headroom — longer files and more export minutes. [Compare plans](/pricing/); the free tier already carries the whole job."
         },
         {
           "title": "When a file is too long",

@@ -407,9 +407,11 @@ async function handleApi(request, url, env) {
 // Pro annual $70/yr, Studio $19/mo, Studio annual $190/yr. The intro
 // offer is Pro's first month at $1, first-time customers only: Stripe
 // coupon (amount_off 600 USD, duration once) behind promotion code
-// WINDPRO1 with restrictions.first_time_transaction, applied by the
-// buyer at hosted checkout via allow_promotion_codes — never baked into
-// every session as a discount. Price ids come from environment vars
+// WINDPRO1 with restrictions.first_time_transaction. Pro sessions
+// apply it automatically so the hosted checkout charges exactly the
+// $1 first month the page states; every other tier (and a failed code
+// lookup) keeps allow_promotion_codes so the buyer can still enter a
+// code. Price ids come from environment vars
 // ([env.preview.vars] carries the test-mode ids; production gets live
 // ids when sales open there), so no price id is a literal. Keys are
 // picked by the environment the Worker runs in (SHIPSITE_ENVIRONMENT
@@ -509,7 +511,27 @@ export async function startCheckout(url, env, fetchImpl = globalThis.fetch) {
   form.set("line_items[0][price]", priceId);
   form.set("line_items[0][quantity]", "1");
   form.set("client_reference_id", plan.id);
-  form.set("allow_promotion_codes", "true");
+  // Pro's $1 first month is applied automatically (entry-offer-first:
+  // the page states $1 for the first month, so checkout must charge it
+  // without the buyer hunting for a code). The promo lookup uses this
+  // environment's own key, so test mode gets the test promo and live
+  // mode the live one; any lookup failure falls back to
+  // allow_promotion_codes so checkout never blocks.
+  let promoApplied = false;
+  if (plan.id === "pro") {
+    try {
+      const promoRes = await fetchImpl(`https://api.stripe.com/v1/promotion_codes?code=WINDPRO1&active=true&limit=1`, { headers: { Authorization: `Bearer ${key}` } });
+      const promo = await promoRes.json().catch(() => null);
+      const code = promo?.data?.[0];
+      if (promoRes.ok && code?.id && code?.coupon?.valid !== false) {
+        form.set("discounts[0][promotion_code]", code.id);
+        promoApplied = true;
+      }
+    } catch {
+      // fall through to allow_promotion_codes
+    }
+  }
+  if (!promoApplied) form.set("allow_promotion_codes", "true");
   form.set("success_url", `${origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`);
   form.set("cancel_url", `${origin}/pricing/?checkout=cancelled`);
   form.set("metadata[shipsite_project_id]", env.SHIPSITE_PROJECT_ID || "");

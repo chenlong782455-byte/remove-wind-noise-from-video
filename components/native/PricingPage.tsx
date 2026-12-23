@@ -67,14 +67,22 @@ export function PricingPage() {
                   <p>{s.body}</p>
                 </div>
                 <div className="plan-grid">
-                  {s.items!.map((item) => (
-                    <article className="plan-card" key={item.title}>
-                      <h3>{item.title}</h3>
-                      <p>{renderRich(item.body)}</p>
-                    </article>
-                  ))}
+                  {s.items!.map((item) => {
+                    const plan = item as { title: string; body: string; tier?: string; cta?: string };
+                    return (
+                      <article className="plan-card" key={item.title}>
+                        <h3>{item.title}</h3>
+                        <p>{renderRich(item.body)}</p>
+                        {plan.tier && plan.cta ? (
+                          <p className="plan-cta">
+                            <a className="btn-primary" href={`/api/pay/checkout?plan=${plan.tier}`} data-shipsite-checkout data-product={plan.tier}>{plan.cta}</a>
+                          </p>
+                        ) : null}
+                      </article>
+                    );
+                  })}
                 </div>
-                <p className="small">{renderRich("Plans are not open for purchase right now. The free tool needs no account and does the whole job; see the [home page](/).")}</p>
+                <p className="small">{renderRich("Cancel at any time from your account: no further charge is made after the period you have paid for. Within 14 days of a charge, if you have not used the paid allowance that charge covers, ask for a full refund through the [contact page](/contact/); the [refund and cancellation page](/refund/) has the full terms.")}</p>
               </section>
             );
           }

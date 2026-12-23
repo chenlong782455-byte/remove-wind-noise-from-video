@@ -169,6 +169,13 @@ p, li {
     display: none;
   }
 }
+.header-bar > [data-shipsite-account] {
+  margin-left: auto;
+  flex: none;
+}
+.header-bar > .header-action + [data-shipsite-account] {
+  margin-left: 0;
+}
 
 /* ---------- skip link ---------- */
 .skip-link {
