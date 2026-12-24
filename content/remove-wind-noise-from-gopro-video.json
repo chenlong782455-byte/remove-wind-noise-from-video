@@ -19,7 +19,7 @@
     {
       "id": "what-removes-it",
       "title": "What actually removes the rumble from a shot clip",
-      "body": "Wind rumble and speech do not overlap in pitch. The rumble's energy sits below roughly 200 Hz; the voice that carries an interview sits above that line. That separation is the whole fix: cut the low band on the audio track and the rumble drops out while the voice stays intact. It is not a general equalizer exercise or a hit-or-miss AI pass — it is one targeted filter, and it is exactly what the tool on our homepage applies, with a strength knob so you can match the cut to how hard the wind hit."
+      "body": "Wind rumble and speech do not overlap in pitch. The rumble's energy sits below roughly 200 Hz; the voice that carries an interview sits above that line. That separation is the whole fix: cut the low band on the audio track and the rumble drops out while the voice stays intact. It is not a general equalizer exercise or a hit-or-miss AI pass — it is one targeted filter, and it is exactly what the [remove wind noise from video](/) tool on our homepage applies, with a strength knob so you can match the cut to how hard the wind hit."
     },
     {
       "id": "step-by-step",

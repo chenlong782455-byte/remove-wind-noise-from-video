@@ -15,7 +15,7 @@
       "id": "what-local-cleanup-is",
       "title": "What local cleanup actually is",
       "figure": "three-steps-flow",
-      "body": "When you select a video in the tool on our homepage, three things happen inside your browser and nothing else. First, the audio track is decoded into raw samples your browser can process — a job browsers ship a dedicated audio engine for, the [Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API). Second, a filter built for wind removes the rumble from those samples. Third, the cleaned audio is re-encoded and wrapped back together with the original video into an export file. There is no server in the loop at any of these steps — the processing code was downloaded with the page, and from then on your browser does all the work on your machine, at your machine's pace."
+      "body": "When you select a video in the [remove wind noise from video](/) tool on our homepage, three things happen inside your browser and nothing else. First, the audio track is decoded into raw samples your browser can process — a job browsers ship a dedicated audio engine for, the [Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API). Second, a filter built for wind removes the rumble from those samples. Third, the cleaned audio is re-encoded and wrapped back together with the original video into an export file. There is no server in the loop at any of these steps — the processing code was downloaded with the page, and from then on your browser does all the work on your machine, at your machine's pace."
     },
     {
       "id": "where-wind-rumble-is-cut",
