@@ -47,7 +47,7 @@
     {
       "id": "yaw-turn-comparison",
       "title": "Do the loudness-matched before/after on the yaw-turn passages",
-      "body": "The whole clip sounds calm next to its worst seconds, so judge the cut where the gusts peak: the passages where the aircraft yaws or climbs into the air. The before-and-after listen is loudness-matched — both versions play at the same level, so the cleaned clip is not simply louder and fooling your ear; what you hear disappearing is genuinely the noise. Start with the bundled 14-second sample clip if you want to rehearse with no stakes, then load your own footage and listen through the turns. If the rumble drops out under the wash and the speech survives the gust peaks, the setting is right; if speech still sounds buried, raise the strength and listen again rather than settling for the first setting."
+      "body": "The whole clip sounds calm next to its worst seconds, so judge the cut where the gusts peak. The before-and-after listen is loudness-matched — both versions play at the same level, so the cleaned clip is not simply louder and fooling your ear; what you hear disappearing is genuinely the noise. Start with the bundled 14-second sample clip if you want to rehearse with no stakes, then load your own footage and listen through the turns. If the rumble drops out under the wash and the speech survives the gust peaks, the setting is right; if speech still sounds buried, raise the strength and listen again rather than settling for the first setting."
     },
     {
       "id": "sync-check",
@@ -75,7 +75,7 @@
       "items": [
         {
           "title": "Plan the turns",
-          "body": "Gusts arrive when the aircraft yaws or climbs into the air. Fewer, slower turns mean fewer gust spikes to fight in the edit."
+          "body": "Fewer, slower turns mean fewer gust spikes to fight in the edit."
         },
         {
           "title": "Pick the calm hours",
