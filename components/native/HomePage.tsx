@@ -139,7 +139,7 @@ export function HomePage() {
           const layout = section.layout;
           const diagram = section.diagram === "wind-band" ? <WindBandDiagram /> : section.diagram === "export-flow" ? <ExportFlowDiagram /> : section.diagram === "cleanup-flow" ? <CleanupFlowDiagram /> : section.diagram === "ai-label-flow" ? <AiLabelFlowDiagram /> : null;
           return (
-          <section key={section.id} id={section.id} className="page-section">
+          <section key={section.id} id={section.id} className={"page-section" + ((layout === "split" && diagram) || section.id === "reduce-direct-answer" ? "" : " prose-center")}>
             {layout === "split" && diagram ? (
               <div className="split-feature">
                 <div className="section-head">
@@ -280,7 +280,7 @@ export function HomePage() {
           );
         })}
         {faq.length ? (
-          <section className="page-section faq" id="faq">
+          <section className="page-section faq prose-center" id="faq">
             <div className="section-head">
               <h2>{u.faqTitle}</h2>
               <p className="small">Last updated: <time dateTime={UPDATED_ISO}>{UPDATED}</time></p>

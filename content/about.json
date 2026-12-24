@@ -24,19 +24,19 @@
       "steps": [
         {
           "title": "Pick a video from your own device",
-          "body": "The audio track is analysed and cleaned by local processing in your browser: the file is never uploaded to a server, and the work runs on your machine."
+          "body": "Local processing in your browser analyses and cleans the audio track.\nThe file is never uploaded to a server — the work runs on your machine."
         },
         {
           "title": "Compare the cleaned audio against the original",
-          "body": "What you get back is the cleaned audio, played at the same video position with audio sync preserved."
+          "body": "What you get back is the cleaned audio, played at the same video position.\nAudio sync is preserved."
         },
         {
           "title": "Export the synced video",
-          "body": "You export an MP4 of the full video with the cleaned audio in place."
+          "body": "You export an MP4 of the full video.\nThe cleaned audio is in place, in sync with the picture."
         },
         {
           "title": "Go deeper if you want",
-          "body": "A full walkthrough of the free tool is on the [home page](/), and what the paid plans add is on the [pricing page](/pricing/)."
+          "body": "A full walkthrough of the free tool is on the [home page](/).\nWhat the paid plans add is on the [pricing page](/pricing/)."
         }
       ],
       "note": "Because everything runs locally, an older phone or a browser without modern audio support may not manage long files; a current Chrome, Edge, Firefox or Safari on a desktop handles them best.",

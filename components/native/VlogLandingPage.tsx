@@ -1,6 +1,3 @@
-import { Fragment } from "react";
-import type { ReactNode } from "react";
-
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { renderRich } from "../../lib/rich-text";
 import { uiStringsFor } from "../../lib/ui-strings";
@@ -21,28 +18,6 @@ type LandingSection = {
   body: string;
   items?: { title: string; body: string }[];
 };
-
-/** The approved copy names the sibling guides without markup; these exact
- *  phrases are turned into links at render time — not a word of the copy
- *  changes. */
-const GUIDE_LINKS: Record<string, string> = {
-  "our iPhone guide": "/remove-wind-noise-from-video-iphone/",
-  "the GoPro page": "/remove-wind-noise-from-gopro-video/",
-  "the drone page": "/remove-wind-noise-from-drone-video/",
-};
-
-function withGuideLinks(body: string): ReactNode[] {
-  return body
-    .split(/(our iPhone guide|the GoPro page|the drone page)/)
-    .map((part, i) => {
-      const href = GUIDE_LINKS[part];
-      return href ? (
-        <a key={i} href={href}>{part}</a>
-      ) : (
-        <Fragment key={i}>{renderRich(part)}</Fragment>
-      );
-    });
-}
 
 /** The travel-vlog landing variant: the same tool loop as the homepage, opened
  *  with the travel strength preset already checked. */
@@ -77,7 +52,7 @@ export function VlogLandingPage() {
             <section className="page-section" key={s.id} id={s.id} aria-labelledby={`${s.id}-title`}>
               <div className="wrap about-wrap">
                 <h2 id={`${s.id}-title`}>{s.title}</h2>
-                <p>{s.id === "other-cameras" ? withGuideLinks(s.body) : renderRich(s.body)}</p>
+                <p>{renderRich(s.body)}</p>
                 {s.id === "tool" ? <WindTool u={u} initialStrength={4} /> : null}
                 {s.items ? (
                   <ul className="point-list">
