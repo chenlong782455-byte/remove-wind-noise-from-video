@@ -640,6 +640,18 @@ p, li {
     flex-basis: 100%;
   }
 }
+/* A text section whose prose has nothing to pair beside it keeps the reading
+   measure centred in the container (the layout kit's centred-measure option),
+   so the page never leaves an empty right half; list blocks that share the
+   same measure follow the head onto that line. */
+.prose-center .section-head,
+.prose-center .step-list,
+.prose-center .offset-list,
+.prose-center .spec-list,
+.prose-center .point-rows,
+.prose-center .faq-list {
+  margin-inline: auto;
+}
 .section-aside {
   display: flex;
   flex-direction: column;
@@ -965,24 +977,26 @@ p, li {
   border-top: 1px solid var(--surface-2);
 }
 /* Structured check items: the body split into short scannable lines. */
-.point-list .check-line {
+.check-line {
   margin: 10px 0 0;
   font-size: 0.95rem;
   padding-left: 1.1em;
   text-indent: -1.1em;
 }
-.point-list .check-line::before {
+.check-line::before {
   content: "–";
   color: var(--muted);
   margin-right: 0.45em;
 }
-.point-list li > h3 + .check-line {
+h3 + .check-line {
   margin-top: 10px;
 }
 
 .split-feature {
   display: grid;
-  grid-template-columns: minmax(0, 54ch) minmax(0, 1fr);
+  /* Column 2 sits on the same line as .section-split's aside (20rem + the
+     32px column gap), so the page's two-track sections share one column line. */
+  grid-template-columns: minmax(0, 1fr) 20rem;
   gap: 32px;
   align-items: center;
 }

@@ -31,7 +31,13 @@ export function AboutPage() {
                   {s.steps.map((step) => (
                     <li key={step.title}>
                       <h3>{step.title}</h3>
-                      <p>{renderRich(step.body)}</p>
+                      {step.body
+                        .split(/\n+/)
+                        .map((line) => line.trim())
+                        .filter(Boolean)
+                        .map((line, i) => (
+                          <p className="check-line" key={i}>{renderRich(line)}</p>
+                        ))}
                     </li>
                   ))}
                 </ol>

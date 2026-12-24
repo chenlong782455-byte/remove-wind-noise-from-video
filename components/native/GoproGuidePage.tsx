@@ -105,13 +105,7 @@ export function GoproGuidePage() {
                 <strong>How local video cleanup works (and where your files go)</strong> — the zero-upload guarantee behind every step here: <a href="/how-local-video-cleanup-works/">the mechanism, stage by stage</a>.
               </li>
               <li>
-                <strong>Clip from a phone instead of the camera?</strong> The <a href="/remove-wind-noise-from-video-iphone/">iPhone wind-noise guide</a> covers that recording path.
-              </li>
-              <li>
                 <strong>Constant propeller rumble under the wind?</strong> That is its own job — the <a href="/remove-wind-noise-from-drone-video/">drone wind-noise guide</a>.
-              </li>
-              <li>
-                <strong>Wind over road narration?</strong> The <a href="/remove-wind-noise-from-vlog-video/">travel vlog page</a> opens the cleaner with the travel strength preset already checked.
               </li>
             </ul>
           </div>
