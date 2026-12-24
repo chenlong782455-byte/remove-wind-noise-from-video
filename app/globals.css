@@ -684,13 +684,15 @@ p, li {
   display: grid;
   gap: 20px;
   counter-reset: step;
-  max-width: 62ch;
+  max-width: 46rem;
 }
 .step-list li {
   counter-increment: step;
   display: grid;
-  grid-template-columns: 2.4rem minmax(0, 1fr);
-  gap: 4px 14px;
+  /* Label row: number + bold step title hold the left column, so each of the
+     long steps scans as one row instead of a wall of bold-then-prose. */
+  grid-template-columns: 2.4rem 11rem minmax(0, 1fr);
+  gap: 2px 16px;
   align-items: baseline;
 }
 .step-list li::before {
@@ -701,13 +703,29 @@ p, li {
   font-size: 1.15rem;
 }
 .step-list h3 {
-  margin: 0;
-  font-size: 1.1rem;
-}
-.step-list p {
   grid-column: 2;
   margin: 0;
+  font-size: 1.05rem;
+}
+.step-list p {
+  grid-column: 3;
+  grid-row: 1;
+  margin: 0;
   color: var(--muted);
+}
+@media (max-width: 719px) {
+  .step-list li {
+    grid-template-columns: 2.4rem minmax(0, 1fr);
+    gap: 4px 14px;
+  }
+  .step-list h3 {
+    grid-column: 2;
+  }
+  .step-list p {
+    grid-column: 2;
+    grid-row: auto;
+    margin-top: 6px;
+  }
 }
 .point-grid {
   margin-top: 28px;

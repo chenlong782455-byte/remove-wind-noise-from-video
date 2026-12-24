@@ -136,7 +136,7 @@ export function WindTool({ u, plan = 'free', initialStrength = 3 }: { u: UiStrin
     setStrengthError(false);
     try {
       const facts = await inspectClip(next, plan);
-      if (c.signal.aborted) return;
+      if (c.signal.aborted) return null;
       setInfo(facts);
       setSrc(URL.createObjectURL(next));
       setClipped(facts.clipped);
@@ -148,8 +148,10 @@ export function WindTool({ u, plan = 'free', initialStrength = 3 }: { u: UiStrin
         usedFor.current = next;
         navigator.sendBeacon('/api/_site/events', new Blob([JSON.stringify({ name: 'used_tool', path: '/', props: { path: '/' } })], {type:'application/json'}));
       }
+      return facts;
     } catch (e) {
       if (!c.signal.aborted) setError(codeOf(e));
+      return null;
     } finally {
       if (!c.signal.aborted) setStage('idle');
     }
@@ -167,16 +169,22 @@ export function WindTool({ u, plan = 'free', initialStrength = 3 }: { u: UiStrin
       setError(error ?? 'no-audio');
       return;
     }
-    const c = newJob();
     reportNext('retry');
+    await startWith(file, info);
+  }
+
+  async function startWith(fileArg: File, infoArg: ClipInfo) {
+    const c = newJob();
+    const previewArg = infoArg.duration > FREE_SECONDS && plan === 'free';
+    const durationArg = previewArg ? FREE_SECONDS : infoArg.duration;
     const started = performance.now();
     const finishReport = (outcome: string, reason?: string) => {
-      const extension = file.name.split('.').pop()?.toLowerCase();
-      pendingReport.current = {outcome, ...(reason ? {reason} : {}), lane:'device', ms:Math.round(performance.now()-started), dur_s:Math.round(duration), fmt:['mp4','mov','webm','m4v'].includes(extension || '') ? extension! : 'other'};
+      const extension = fileArg.name.split('.').pop()?.toLowerCase();
+      pendingReport.current = {outcome, ...(reason ? {reason} : {}), lane:'device', ms:Math.round(performance.now()-started), dur_s:Math.round(durationArg), fmt:['mp4','mov','webm','m4v'].includes(extension || '') ? extension! : 'other'};
     };
     const stopped = () => finishReport('stopped');
     c.signal.addEventListener('abort', stopped, {once:true});
-    resume.current = { time: Math.min(position, duration), play: false };
+    resume.current = { time: Math.min(position, durationArg), play: false };
     setOut('');
     setError(null);
     setPlayError(false);
@@ -185,14 +193,14 @@ export function WindTool({ u, plan = 'free', initialStrength = 3 }: { u: UiStrin
     setProgress(0);
     setEta(0);
     try {
-      const result = await processClip(file, strength, plan, (done, total, next) => {
+      const result = await processClip(fileArg, strength, plan, (done, total, next) => {
         if (c.signal.aborted) return;
         const ratio = total > 0 ? done / total : 0;
         setProgress(ratio);
         setStage(next);
         const elapsed = (performance.now() - started) / 1000;
         setEta(elapsed >= 2 && ratio > 0.04 && ratio < 1 ? Math.ceil((elapsed * (1 - ratio)) / ratio) : 0);
-      }, c.signal, preview ? FREE_SECONDS : undefined);
+      }, c.signal, previewArg ? FREE_SECONDS : undefined);
       if (c.signal.aborted) return;
       setMode('cleaned');
       setClipped(result.clipped);
@@ -258,7 +266,9 @@ export function WindTool({ u, plan = 'free', initialStrength = 3 }: { u: UiStrin
       const res = await fetch("/samples/trees-in-the-wind.webm");
       if (!res.ok) throw new Error("sample fetch failed");
       const blob = await res.blob();
-      await take(new File([blob], "trees-in-the-wind.webm", { type: "video/webm" }));
+      const sample = new File([blob], "trees-in-the-wind.webm", { type: "video/webm" });
+      const facts = await take(sample);
+      if (facts) await startWith(sample, facts);
     } catch {
       /* the drop zone stays as it was; the visitor picks their own file */
     } finally {
@@ -295,14 +305,6 @@ export function WindTool({ u, plan = 'free', initialStrength = 3 }: { u: UiStrin
             : <p className="formats">{u.formats}</p>}
         </div>
         {error ? <p className="error" role="alert" data-error-kind={error} data-tool-output>{note}</p> : null}
-        <div className="sample-row">
-          <button type="button" className="text-btn" data-shipsite-example onClick={() => void loadExample()} aria-busy={exampleBusy}>{exampleBusy ? u.exampleLoading : u.exampleCta}</button>
-          <p className="sample-credit" data-shipsite-example-credit>
-            Sample clip: “Trees in the wind” by דוד שי,{' '}
-            <a href="https://commons.wikimedia.org/wiki/File:Trees_in_the_wind.webm" target="_blank" rel="noopener">Wikimedia Commons</a>
-            , CC BY-SA 4.0.
-          </p>
-        </div>
         {strengthError ? <p className="error" role="alert" data-tool-output>{u.strengthInvalid}</p> : null}
         <label className="strength">
           <span className="strength-name">{u.strength}</span>
@@ -459,6 +461,14 @@ export function WindTool({ u, plan = 'free', initialStrength = 3 }: { u: UiStrin
         {clipped && !busy ? <p className="warn">{u.clippingWarn}</p> : null}
         {playError ? <p className="error" role="alert">{u.retryFailed}</p> : null}
       </div>
+    </div>
+    <div className="sample-row">
+      <button type="button" className="text-btn" data-shipsite-example onClick={() => void loadExample()} aria-busy={exampleBusy}>{exampleBusy ? u.exampleLoading : u.exampleCta}</button>
+      <p className="sample-credit" data-shipsite-example-credit>
+        Sample clip: “Trees in the wind” by דוד שי,{' '}
+        <a href="https://commons.wikimedia.org/wiki/File:Trees_in_the_wind.webm" target="_blank" rel="noopener">Wikimedia Commons</a>
+        , CC BY-SA 4.0.
+      </p>
     </div>
     <div className="tool-notes">
       {preview ? (
