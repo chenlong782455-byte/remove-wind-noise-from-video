@@ -11,6 +11,20 @@ const UPDATED = UPDATED_ISO
   ? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" }).format(new Date(`${UPDATED_ISO}T00:00:00Z`))
   : "";
 
+/** A body written as **Label:** text runs becomes label/text rows, so each
+ *  label is a scan anchor instead of a 50-word prose wall. Bodies without at
+ *  least two such labels keep the plain line-per-sentence rendering. */
+function labelledSteps(body: string): { label: string; text: string }[] | null {
+  const matches = [...body.matchAll(/\*\*([^*]+):\*\*/g)];
+  if (matches.length < 2) return null;
+  return matches.map((m, i) => ({
+    label: m[1],
+    text: body
+      .slice(m.index! + m[0].length, i + 1 < matches.length ? matches[i + 1].index! : undefined)
+      .trim(),
+  }));
+}
+
 type GuideSection = {
   id: string;
   title: string;
@@ -76,13 +90,28 @@ export function IphoneGuidePage() {
                   {s.items.map((item) => (
                     <li key={item.title}>
                       <h3>{item.title}</h3>
-                      {(item.body ?? "")
-                        .split(/(?<=[.!?])\s+/)
-                        .map((line) => line.trim())
-                        .filter(Boolean)
-                        .map((line, i) => (
-                          <p className="check-line" key={i}>{renderRich(line)}</p>
-                        ))}
+                      {(() => {
+                        const steps = labelledSteps(item.body ?? "");
+                        if (!steps) {
+                          return (item.body ?? "")
+                            .split(/(?<=[.!?])\s+/)
+                            .map((line) => line.trim())
+                            .filter(Boolean)
+                            .map((line, i) => (
+                              <p className="check-line" key={i}>{renderRich(line)}</p>
+                            ));
+                        }
+                        return (
+                          <dl className="step-defs">
+                            {steps.map((step) => (
+                              <div className="step-def" key={step.label}>
+                                <dt>{step.label}</dt>
+                                <dd>{renderRich(step.text)}</dd>
+                              </div>
+                            ))}
+                          </dl>
+                        );
+                      })()}
                     </li>
                   ))}
                 </ul>
