@@ -3,6 +3,7 @@ import { Fragment } from "react";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { siteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
+import { HeroTool } from "../Layout";
 import { WindTool } from "./WindTool";
 import home from "../../content/home.json";
 
@@ -128,13 +129,9 @@ export function HomePage() {
     <>
       <SiteHeader config={config} currentPath="/" />
       <main id="main-content">
-        <section className="hero">
-          <div className="hero-copy">
-            <h1>{home.h1}</h1>
-            {home.heroHint ? <p className="ss-hint">{home.heroHint}</p> : null}
-          </div>
+        <HeroTool title={home.h1} intro={home.heroHint}>
           <WindTool u={u} />
-        </section>
+        </HeroTool>
         {sections.map((section) => {
           const layout = section.layout;
           const diagram = section.diagram === "wind-band" ? <WindBandDiagram /> : section.diagram === "export-flow" ? <ExportFlowDiagram /> : section.diagram === "cleanup-flow" ? <CleanupFlowDiagram /> : section.diagram === "ai-label-flow" ? <AiLabelFlowDiagram /> : null;
