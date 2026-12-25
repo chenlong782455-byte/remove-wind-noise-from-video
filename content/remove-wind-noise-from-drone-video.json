@@ -27,7 +27,21 @@
     {
       "id": "straight-from-card",
       "title": "Read the footage straight from the card, not through a cloud drive",
-      "body": "Pull the card, copy the clip onto your own disk, and drop it into the tool on the homepage — that is the whole delivery step, and the whole pass takes about as long as the clip itself. Drone files are large, so the direct route matters twice: there is no upload wait sized to a multi-gigabyte clip, and no copy of client material resting on someone else's server. Everything on this page runs locally in your browser — the cleanup, the comparison listening and the export — so the footage never leaves your machine. If you want proof rather than the word, the [how local video cleanup works](/how-local-video-cleanup-works/) page lists three checks you can run yourself, including watching the network panel show no media upload while the tool processes and exports."
+      "body": "Pull the card, copy the clip onto your own disk, and drop it into the tool on the homepage — that is the whole delivery step. Why the direct route matters:",
+      "items": [
+        {
+          "title": "No upload wait on a multi-gigabyte clip",
+          "body": "Drone files are large; the direct route means the whole pass takes about as long as the clip itself, with no upload wait sized to a multi-gigabyte file."
+        },
+        {
+          "title": "No copy on someone else's server",
+          "body": "Client material is never copied onto someone else's server. Everything on this page runs locally in your browser — the cleanup, the comparison listening and the export — so the footage never leaves your machine."
+        },
+        {
+          "title": "Want proof rather than the word?",
+          "body": "The [how local video cleanup works](/how-local-video-cleanup-works/) page lists three checks you can run yourself, including watching the network panel show no media upload while the tool processes and exports."
+        }
+      ]
     },
     {
       "id": "strength-two-passes",
