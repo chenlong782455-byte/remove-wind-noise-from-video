@@ -26,7 +26,7 @@
     {
       "id": "where-files-go",
       "title": "Where your files go: the complete on-device path",
-      "body": "So, does video cleanup upload files? No. Here is the entire journey of an outdoor interview clip, end to end. You select the file, and the browser reads it from your disk into memory. When you export, the finished MP4 is written back to your disk like any other download. At no point does the file, or any part of it, leave your device — there is no upload step in the flow, no queue your footage waits in on someone else's machine, and no copy left behind afterward. If a story about client footage leaking from a cloud service has made you hesitant to upload an interview, that risk simply does not exist here, because there is nothing to leak from anywhere but your own computer."
+      "body": "So, does video cleanup upload files? No. Here is the entire journey of an outdoor interview clip, end to end. You select the file, and the browser reads it from your disk into memory. When you export, the finished MP4 is written back to your disk like any other download. At no point does the file, or any part of it, leave your device — there is no upload step in the flow, no queue your footage waits in on someone else's machine, and no copy left behind afterward. If a story about client footage leaking from a cloud service has made you hesitant to upload an interview, that risk simply does not exist here, because there is nothing to leak from anywhere but your own computer. And when the windy footage is a travel vlog clip rather than an interview, the same filter applied on-device is covered in our guide to [remove wind noise from vlog video](/remove-wind-noise-from-vlog-video/)."
     },
     {
       "id": "verify-it-yourself",
