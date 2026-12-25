@@ -27,7 +27,7 @@ export function AboutPage() {
               <h2 id={`${s.id}-title`}>{s.title}</h2>
               <p>{renderRich(s.body)}</p>
               {"steps" in s && s.steps ? (
-                <ol className="step-list">
+                <ol className="step-list as-strip">
                   {s.steps.map((step) => (
                     <li key={step.title}>
                       <h3>{step.title}</h3>

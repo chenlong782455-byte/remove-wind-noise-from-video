@@ -730,6 +730,33 @@ p, li {
     margin-top: 6px;
   }
 }
+/* Scannable strip variant: steps sit side by side as compact tiles (number +
+   bold title anchor, body under) instead of one stacked wall of prose. */
+.step-list.as-strip {
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: 14px 20px;
+  max-width: none;
+}
+.step-list.as-strip li {
+  grid-template-columns: 2.4rem minmax(0, 1fr);
+  gap: 2px 12px;
+}
+.step-list.as-strip h3 {
+  grid-column: 2;
+}
+.step-list.as-strip p {
+  grid-column: 2;
+  grid-row: auto;
+  font-size: 0.92rem;
+}
+.step-list.as-strip p + p {
+  margin-top: 4px;
+}
+@media (max-width: 719px) {
+  .step-list.as-strip {
+    grid-template-columns: 1fr;
+  }
+}
 .point-grid {
   margin-top: 28px;
   display: grid;
