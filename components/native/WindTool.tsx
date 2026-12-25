@@ -260,6 +260,19 @@ export function WindTool({ u, plan = 'free', initialStrength = 3 }: { u: UiStrin
   const strengthWord = u.strengthValues.split("|")[Math.min(Math.max(Math.round(strength) - 1, 0), 4)] ?? "";
 
   const [exampleBusy, setExampleBusy] = useState(false);
+  const benchRef = useRef<HTMLDivElement | null>(null);
+  const resultRef = useRef<HTMLDivElement | null>(null);
+
+  /* Bring the working tool or its finished result where the visitor is looking —
+     only when it is off-screen, so the visitor's own run is never moved. */
+  function bringIntoView(node: HTMLElement | null) {
+    if (!node) return;
+    const box = node.getBoundingClientRect();
+    const viewport = window.innerHeight || 0;
+    if (box.top >= 0 && box.bottom <= viewport) return;
+    node.scrollIntoView({ behavior: 'smooth', block: box.height > viewport ? 'start' : 'center' });
+  }
+
   const loadExample = async () => {
     setExampleBusy(true);
     try {
@@ -268,7 +281,14 @@ export function WindTool({ u, plan = 'free', initialStrength = 3 }: { u: UiStrin
       const blob = await res.blob();
       const sample = new File([blob], "trees-in-the-wind.webm", { type: "video/webm" });
       const facts = await take(sample);
-      if (facts) await startWith(sample, facts);
+      if (facts) {
+        bringIntoView(benchRef.current);
+        await startWith(sample, facts);
+        /* wait one frame past the commit so the finished result exists, then bring it into view */
+        window.setTimeout(() => bringIntoView(resultRef.current), 150);
+      } else {
+        window.setTimeout(() => bringIntoView(benchRef.current), 150);
+      }
     } catch {
       /* the drop zone stays as it was; the visitor picks their own file */
     } finally {
@@ -278,7 +298,7 @@ export function WindTool({ u, plan = 'free', initialStrength = 3 }: { u: UiStrin
 
   return (
     <>
-    <div className="bench capability-actions" id="wind-tool" data-tool="wind-clip-cleaner" data-capability="wind-clip-cleaner" data-operation="clean" data-state={state}>
+    <div ref={benchRef} className="bench capability-actions" id="wind-tool" data-tool="wind-clip-cleaner" data-capability="wind-clip-cleaner" data-operation="clean" data-state={state}>
       <div className="benchcol">
         <div
           className={'drop' + (file ? ' filled' : '') + (over ? ' over' : '')}
@@ -397,7 +417,7 @@ export function WindTool({ u, plan = 'free', initialStrength = 3 }: { u: UiStrin
         </div>
         {busy ? <p className="monitor-hint" role="status">{u.working}</p> : null}
         {out ? (
-          <div className="result" data-tool-output data-state="success">
+          <div ref={resultRef} className="result" data-tool-output data-state="success">
             <video
               key={mode}
               preload="auto"
@@ -462,8 +482,8 @@ export function WindTool({ u, plan = 'free', initialStrength = 3 }: { u: UiStrin
         {playError ? <p className="error" role="alert">{u.retryFailed}</p> : null}
       </div>
     </div>
-    <div className="sample-row">
-      <button type="button" className="text-btn" data-shipsite-example onClick={() => void loadExample()} aria-busy={exampleBusy}>{exampleBusy ? u.exampleLoading : u.exampleCta}</button>
+    <div className="sample-row" data-product-demo="public-sample">
+      <button type="button" className="text-btn" data-shipsite-example data-demo-sample onClick={() => void loadExample()} aria-busy={exampleBusy}>{exampleBusy ? u.exampleLoading : u.exampleCta}</button>
       <p className="sample-credit" data-shipsite-example-credit>
         Sample clip: “Trees in the wind” by דוד שי,{' '}
         <a href="https://commons.wikimedia.org/wiki/File:Trees_in_the_wind.webm" target="_blank" rel="noopener">Wikimedia Commons</a>

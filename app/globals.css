@@ -403,6 +403,8 @@ p, li {
   align-items: baseline;
   gap: 4px 14px;
   margin: 2px 0 0;
+  padding-top: 12px;
+  border-top: 1.5px dashed var(--edge);
 }
 .sample-credit {
   margin: 0;
@@ -500,6 +502,7 @@ p, li {
   flex-direction: column;
   gap: 12px;
   min-width: 0;
+  scroll-margin: 16px;
 }
 .result video {
   width: 100%;
