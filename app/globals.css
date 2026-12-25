@@ -245,6 +245,16 @@ p, li {
     padding: 16px;
   }
 }
+/* HeroTool desktop: the tool holds the first screen directly under the
+   one-line headline (the lead, sample and notes sit below it). The kit sizes
+   its own hero drop zones clamp(14rem, 40svh, 26rem); this site's drop zone
+   matches it, and grows with the bench when the result column is taller. */
+@media (min-width: 900px) {
+  .ss-hero-tool .drop {
+    min-block-size: clamp(14rem, 40svh, 26rem);
+    flex-grow: 1;
+  }
+}
 .benchcol {
   display: flex;
   flex-direction: column;
@@ -944,6 +954,10 @@ p, li {
 .plan-card h3 { margin: 0 0 8px; font-size: 1.2rem; }
 .cmp-figure { margin: 20px 0 0; }
 .cmp-scroll { overflow-x: auto; }
+/* A scroll box never pushes the page wider: contain: inline-size makes its own
+   min-content width zero, so a wide comparison table scrolls inside the box
+   instead of stretching the page-section grid track past the viewport. */
+.ss-scroll { contain: inline-size; }
 .cmp-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
 .cmp-table caption { text-align: left; font-weight: 600; padding-bottom: 8px; }
 .cmp-table th, .cmp-table td { border: 1px solid var(--edge); padding: 10px 12px; text-align: left; vertical-align: top; }
