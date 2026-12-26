@@ -115,6 +115,12 @@ export type AccountAreaLabels = {
   signOut: string;
   manage: string;
   upgrade: string;
+  /** The restore action for a guest buyer who has now signed in: the button, its busy, done and not-found lines. */
+  restore: string;
+  restoring: string;
+  restored: string;
+  restoreNone: string;
+  restoreFailed: string;
   /** The menu button's accessible name, e.g. "Account". */
   account: string;
   /** The plan line, e.g. (plan) => `Plan: ${plan}`; the plan id is mapped to its name by planName. */
@@ -123,6 +129,7 @@ export type AccountAreaLabels = {
 
 const ENGLISH: AccountAreaLabels = {
   signIn: "Sign in", comingSoon: "Sign-in coming soon", signOut: "Sign out", manage: "Manage subscription", upgrade: "Upgrade",
+  restore: "Restore purchase", restoring: "Restoring…", restored: "Purchase restored.", restoreNone: "No paid purchase found for this email.", restoreFailed: "Could not restore your purchase. Try again.",
   account: "Account", plan: (name) => `Plan: ${name}`,
 };
 
@@ -188,6 +195,24 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
     return () => { document.removeEventListener("mousedown", away); document.removeEventListener("keydown", escape); };
   }, [open]);
   const leave = useCallback(() => { setOpen(false); void signOut(); }, []);
+  // Restore purchase: a guest buyer who has now signed in asks the server to
+  // match their verified Google email to a settled paid order. The server
+  // does the matching; the button only posts and reports.
+  const [restore, setRestore] = useState<"idle" | "busy" | "done" | "none" | "failed">("idle");
+  const doRestore = useCallback(() => {
+    setRestore((was) => {
+      if (was === "busy") return was;
+      void (async () => {
+        try {
+          const response = await fetch("/api/pay/restore", { method: "POST", credentials: "same-origin", headers: { "x-requested-with": "fetch" } });
+          const body = (await response.json().catch(() => null)) as { restored?: boolean } | null;
+          if (response.ok && body?.restored) { setRestore("done"); void refreshAccount(); }
+          else setRestore("none");
+        } catch { setRestore("failed"); }
+      })();
+      return "busy";
+    });
+  }, []);
 
   if (account.status !== "signed-in") {
     const ready = account.status === "signed-out" && account.signInReady;
@@ -207,7 +232,17 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
       <p style={look.meta}>{user.email}<br />{words.plan(shownPlan)}</p>
       {subscription
         ? <a href={portalHref} data-shipsite-billing-portal="true" style={look.item}>{words.manage}</a>
-        : plan === "free" ? <a href={pricingHref} style={look.item}>{words.upgrade}</a> : null}
+        : plan === "free" ? (
+          <>
+            <a href={pricingHref} style={look.item}>{words.upgrade}</a>
+            <button type="button" data-shipsite-restore-purchase="true" onClick={doRestore} disabled={restore === "busy"} style={{ ...look.item, ...(restore === "busy" ? look.disabled : null) }}>
+              {restore === "busy" ? words.restoring : words.restore}
+            </button>
+            {restore === "done" ? <p style={look.meta}>{words.restored}</p> : null}
+            {restore === "none" ? <p style={look.meta}>{words.restoreNone}</p> : null}
+            {restore === "failed" ? <p style={look.meta}>{words.restoreFailed}</p> : null}
+          </>
+        ) : null}
       <button type="button" data-shipsite-sign-out="true" onClick={leave} style={look.item}>{words.signOut}</button>
     </>
   );

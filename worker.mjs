@@ -406,6 +406,9 @@ async function handleApi(request, url, env) {
   if (request.method === "GET" && path === "/api/pay/checkout") return startCheckout(url, env, globalThis.fetch, await readSession(request, env));
   if (request.method === "POST" && path === "/api/pay/webhook") return handleWebhook(request, env);
   if (request.method === "GET" && path === "/api/pay/return") return handlePayReturn(url, env);
+  // Restore a guest purchase: a verified Google session (never a return
+  // URL) is matched server-side to the paid order's buyer email.
+  if (request.method === "POST" && path === "/api/pay/restore") return payRestore(request, env);
   // The buyer's manage/cancel path: a real billing-portal session for the
   // customer their order is bound to (site-outcome:checkout-manage-missing).
   if (request.method === "GET" && path === "/api/pay/portal") return payPortal(request, url, env);
@@ -659,6 +662,37 @@ async function handlePayReturn(url, env) {
   }
   const back = new URL(verified ? "/pricing/?checkout=complete" : "/pricing/?checkout=unverified", url.origin);
   return Response.redirect(back.toString(), 302);
+}
+
+// Restore a guest purchase: the visitor signs in with Google, and THIS
+// route (never a return URL) matches the session's verified email to the
+// settled paid order's buyer email server-side, then restores the
+// entitlement on the account row keyed by google_sub — so the same plan
+// answers on any device that signs in with the same Google account.
+// Refunded and pending orders never grant; an account that already holds
+// a plan is reported as-is and left untouched.
+async function payRestore(request, env) {
+  if (!env.DB) return json({ restored: false, error: "unavailable" }, 503);
+  const session = await readSession(request, env);
+  if (!session?.user_email || !session.user_sub) return json({ restored: false, error: "signed_out" }, 401);
+  if ((session.plan || "free") !== "free") return json({ restored: true, plan: session.plan, already: true });
+  let order = null;
+  try {
+    order = await env.DB.prepare(
+      "SELECT tier FROM shipsite_pay_orders WHERE project = ? AND status = 'paid' AND lower(buyer) = lower(?) ORDER BY updated_at DESC LIMIT 1"
+    ).bind(env.SHIPSITE_PROJECT_ID || "", session.user_email).first();
+  } catch {
+    return json({ restored: false, error: "unavailable" }, 503);
+  }
+  if (!order?.tier || !APPROVED_PLANS[order.tier]) return json({ restored: false, error: "no_paid_order" }, 404);
+  try {
+    await env.DB.prepare(
+      "UPDATE shipsite_users SET plan = ? WHERE google_sub = ? AND (plan IS NULL OR plan = 'free')"
+    ).bind(order.tier, session.user_sub).run();
+  } catch {
+    return json({ restored: false, error: "unavailable" }, 503);
+  }
+  return json({ restored: true, plan: order.tier });
 }
 
 // Shared Stripe fulfillment, called ONLY with an already verified event:
