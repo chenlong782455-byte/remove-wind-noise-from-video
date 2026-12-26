@@ -114,7 +114,7 @@ export function HowLocalVideoCleanupWorksPage() {
             <div className="section-head">
               <h2 id="related-guides-title">Related guides</h2>
             </div>
-            <p>For a device-specific walkthrough of the same filter, read <a href="/remove-wind-noise-from-video-iphone/">Remove Wind Noise From iPhone Video</a>.</p>
+            <p>For a device-specific walkthrough of the same filter, read <a href="/remove-wind-noise-from-video-iphone/">Remove Wind Noise From iPhone Video</a>. For footage you have already shot, follow the step-by-step guide to <a href="/how-to-remove-wind-noise-from-video/">removing wind noise from a video you've already shot</a>.</p>
           </div>
         </section>
         <section className="closing">
