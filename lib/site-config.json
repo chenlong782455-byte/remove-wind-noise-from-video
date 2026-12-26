@@ -295,6 +295,17 @@
       "navLabel": "Travel Vlog",
       "lastModified": "2026-12-23",
       "canonical": "/remove-wind-noise-from-vlog-video/"
+    },
+    {
+      "path": "/how-to-remove-wind-noise-from-video/",
+      "contentKey": "how-to-remove-wind-noise-from-video",
+      "role": "guide",
+      "title": "How to Remove Wind Noise From Video — Free, No Upload",
+      "description": "A step-by-step guide to removing wind noise from an already-recorded video in your browser: free, no upload, loudness-matched before/after, MP4 export.",
+      "index": true,
+      "navLabel": "How-To Guide",
+      "lastModified": "2026-12-26",
+      "canonical": "/how-to-remove-wind-noise-from-video/"
     }
   ],
   "nav": [
@@ -321,6 +332,10 @@
     {
       "label": "How It Works",
       "href": "/how-local-video-cleanup-works/"
+    },
+    {
+      "label": "How-To Guide",
+      "href": "/how-to-remove-wind-noise-from-video/"
     }
   ],
   "navGroups": [],
@@ -1097,6 +1112,10 @@
         {
           "label": "How It Works",
           "href": "/how-local-video-cleanup-works/"
+        },
+        {
+          "label": "How-To Guide",
+          "href": "/how-to-remove-wind-noise-from-video/"
         },
         {
           "label": "About",

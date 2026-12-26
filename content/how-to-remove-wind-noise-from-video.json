@@ -1,0 +1,150 @@
+{
+  "title": "How to Remove Wind Noise From Video — Free, No Upload",
+  "description": "A step-by-step guide to removing wind noise from an already-recorded video in your browser: free, no upload, loudness-matched before/after, MP4 export.",
+  "h1": "How to Remove Wind Noise From a Video You've Already Shot",
+  "heroText": "You played back the outdoor interview, the picture is fine, and a low rushing wash sits on top of every word. The fix takes three steps: load the clip into the tool on our homepage, turn the strength knob until the speech is clear at matched loudness, and export a watermark-free MP4. The whole job runs in your browser — it is free, it needs no account, and nothing uploads. This page walks you through each step, explains why the filter works where generic denoisers smear the voice, and shows you how to check the result before you hand the file to a client.",
+  "ctas": [
+    {
+      "label": "Open the tool and clean your video",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "three-steps",
+      "title": "The short answer",
+      "body": "If you want to skip the explanation, here is the whole job. Each step is expanded in the walkthrough below.",
+      "items": [
+        {
+          "title": "1. Load the clip",
+          "body": "Open the tool on our homepage and drop your video file in. The file opens where it sits on your disk — no upload, no sign-up, no waiting in a queue."
+        },
+        {
+          "title": "2. Turn the strength knob",
+          "body": "Raise the strength until the speech is clear, judging with the before/after toggle at the same video position and at the same loudness. The default strength of 3 is the right starting point for most interview footage."
+        },
+        {
+          "title": "3. Export",
+          "body": "Export the cleaned video as a watermark-free MP4. The audio track stays locked to the picture, so lip sync carries through untouched."
+        }
+      ]
+    },
+    {
+      "id": "why-it-works",
+      "title": "Why a filter beats a denoiser on wind",
+      "body": "Wind noise and speech barely overlap in pitch, and that is the whole reason this works. A gust is moving air slamming the microphone capsule, and its energy lands almost entirely below roughly 200 Hz. The sounds that make an interview intelligible — vowels, and above all the crisp consonants t, k and s — sit above that line. Rumble and speech happen at the same moment, but in different frequency bands, so a filter can remove one without touching the other. A volume fader cannot do this, because it treats every frequency the same.",
+      "items": [
+        {
+          "title": "What the tool actually does",
+          "body": "This is a low-band high-pass cut, not whole-track denoising: a second-order Butterworth high-pass filter that removes everything below a cutoff and passes everything above it unchanged. A Butterworth slope is the standard choice here because it rolls off smoothly instead of ringing at the edge of the cut."
+        },
+        {
+          "title": "What the strength knob controls",
+          "body": "Strength sets how high the cutoff sits: each step raises the cutoff by 60 Hz. Low strength carves out only the deepest rumble and keeps the voice's warmth; high strength trades some body in the voice for a cleaner band. The default of 3 places the cut just below where speech lives, which is why it works for most outdoor interviews straight away."
+        },
+        {
+          "title": "Why not a general denoiser",
+          "body": "Generic noise reduction tries to guess which parts of the recording are noise, and under a real gust it guesses wrong — it smears the consonants that carry intelligibility along with the rumble. A fixed high-pass cut needs no guesswork: the band it removes is the band wind lives in, everywhere in the file, every time."
+        }
+      ]
+    },
+    {
+      "id": "step-by-step",
+      "title": "The free method, step by step in the browser",
+      "body": "Open the tool on our homepage and follow this. The whole thing runs locally: your file never leaves the machine, and you can verify that yourself, which matters when the footage belongs to a client.",
+      "items": [
+        {
+          "title": "Load the file",
+          "body": "Drop your video onto the page or pick it from disk. Common interview formats open directly, and the video appears with its original audio ready to play."
+        },
+        {
+          "title": "Set the strength",
+          "body": "Start at the default of 3. Play a section where the wind is worst and a section where the speaker talks normally. If rumble still washes under the words, step up; if the voice starts to sound thin, step down. Each step moves the cutoff by 60 Hz, so the changes are deliberate, not abrupt."
+        },
+        {
+          "title": "Judge with the before/after toggle at the same position",
+          "body": "Toggle Original ↔ Cleaned without moving the playhead. This is the honest way to judge, because your ear adapts to noise within seconds: hearing the same second of video with and without the cut tells you whether speech clarity actually improved. The comparison plays at matched loudness, so you are judging clarity, not volume."
+        },
+        {
+          "title": "Run the local-processing check yourself",
+          "body": "If you want proof nothing uploads, open your browser's developer tools, go to the Network tab, and process a clip. You will see zero requests containing media — the audio is filtered in your browser's own engine, and nothing leaves the device. The same verification is described on [our page on how local video cleanup works](/how-local-video-cleanup-works/)."
+        },
+        {
+          "title": "Export",
+          "body": "Export the cleaned video. The input stays usable the whole time the tool works — you can keep scrubbing and re-listening while the export runs. The result is a watermark-free MP4 with the cleaned audio in sync with the picture."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example: hearing exactly what the cut removes",
+      "body": "The site ships a licensed sample so you can hear the filter work before you touch your own footage: 14 seconds of wind with no speech in it. That choice is deliberate, and it shapes what the example can honestly show. With nothing spoken in the file, the sample demonstrates exactly one thing — what the high-pass cut does to the wind band — and it does that cleanly. We do not quote improvement figures from it, because a file with no speech cannot measure how speech survives, and invented numbers prove nothing.",
+      "items": [
+        {
+          "title": "Play the sample at strength 0",
+          "body": "Load the sample into the tool and leave the strength at 0. You hear the raw recording: a low thumping wash that rises and falls as gusts hit the capsule. This is the sound sitting under your interview's dialogue."
+        },
+        {
+          "title": "Toggle to the cleaned pass",
+          "body": "Move the strength to 3 and toggle Original ↔ Cleaned at the same position. The wash drops away and the track goes quiet between gusts. What you are hearing is the band below the cutoff being removed while everything above it passes through untouched."
+        },
+        {
+          "title": "Then judge speech on your own clip",
+          "body": "The sample cannot tell you whether your speaker's voice survives the cut — only your footage can. Load your own video, set strength 3, and use the matched-loudness toggle on the worst gust in the interview. If the words are clearer and no consonant has gone missing, the setting is right. If the voice sounds thin, step down once and compare again."
+        }
+      ]
+    },
+    {
+      "id": "prevent-it-next-time",
+      "title": "For the next shoot: stop wind before it reaches the mic",
+      "body": "Everything above rescues footage that already exists. This section is about footage you have not recorded yet — a few habits that remove most wind problems at the source, so cleanup becomes a safety net instead of the plan. No gear shopping here, just placement and covering.",
+      "items": [
+        {
+          "title": "Put a physical barrier over the microphone",
+          "body": "A foam cover or a furry windshield over the mic breaks the airflow before it strikes the capsule. Foam handles a light breeze; a furry cover is what you want for open, gusty locations. Either is cheaper than a reshoot."
+        },
+        {
+          "title": "Keep the mic out of the airflow's path",
+          "body": "Angle the microphone so its opening faces away from the wind rather than into it, and use anything solid — your body, a wall, a vehicle — as a shield between the mic and the breeze. Even a quarter turn away from the airflow noticeably reduces the rumble."
+        },
+        {
+          "title": "Get the microphone close to the speaker",
+          "body": "The closer the mic sits to the mouth, the louder the voice is relative to everything else, wind included. A lavalier clipped under a jacket sits out of the moving air entirely, which is why it is the default choice for outdoor interviews."
+        }
+      ]
+    },
+    {
+      "id": "when-clipping-cannot-be-saved",
+      "title": "When the recording cannot be saved",
+      "body": "One kind of damage no filter can undo: clipping. If a gust was loud enough to overload the microphone at the moment of capture, the peaks of the waveform were flattened off as they were recorded — the loudest part of the sound literally does not exist in the file. A filter removes the wind band, but it cannot reconstruct a waveform that was never written. You will recognise clipped footage by a harsh, distorted crunch sitting under the speech that persists no matter how the audio is processed. The tool tells you honestly when a recording is clipped rather than implying a repair it cannot make; in that case the only real fix is a reshoot or a re-recorded voice track."
+    },
+    {
+      "id": "try-it-now",
+      "title": "Take it to the tool",
+      "body": "The fastest way to settle whether your clip can be saved is to try it: open the homepage tool, and the same 14-second wind sample from the worked example above is there as an editable example, so you can hear the cut before loading your own file. If a question comes up while you work — about export limits, formats or sync — the answers sit below the tool on the homepage, where you can read them without leaving your clip."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is free, and what do I pay for?",
+      "answer": "Local cleanup, the before/after comparison and watermark-free export of short clips are free, with no account. Signing in unlocks export of longer footage and batch handling; the exact limits and tiers are on the pricing page."
+    },
+    {
+      "question": "What format does the export come in?",
+      "answer": "MP4 is the standard export — the format every editor and delivery workflow accepts — with WebM available as an alternative. The export is watermark-free on both."
+    },
+    {
+      "question": "Will the audio stay in sync after export?",
+      "answer": "Yes. The tool replaces the audio track against the same video timestamps, so lip sync carries through the export unchanged. It is still worth checking one or two lines of dialogue against the lips before you deliver."
+    },
+    {
+      "question": "Why does the no-upload part matter?",
+      "answer": "Because the footage usually belongs to a client, and uploading it to a third-party server puts it outside your control. Here the file is filtered by your own browser, and you can verify it in a minute: open the Network tab in developer tools while processing and confirm zero requests containing media."
+    },
+    {
+      "question": "When should I use a lighter cut instead of a hard one?",
+      "answer": "Step the strength down when the voice starts to lose its body or warmth — that is the cutoff eating into the lower part of the speech, which can matter if the speaker's voice is naturally deep or if the track carries music you want to keep. A lighter cut leaves more rumble behind but preserves that warmth; judge it with the Original ↔ Cleaned toggle rather than by number."
+    }
+  ]
+}

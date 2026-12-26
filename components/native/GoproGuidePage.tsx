@@ -107,6 +107,9 @@ export function GoproGuidePage() {
               <li>
                 <strong>Constant propeller rumble under the wind?</strong> That is its own job — the <a href="/remove-wind-noise-from-drone-video/">drone wind-noise guide</a>.
               </li>
+              <li>
+                <strong>Shooting already done?</strong> The <a href="/how-to-remove-wind-noise-from-video/">how-to guide for wind noise in footage you have already shot</a> walks the same steps from the file on your disk.
+              </li>
             </ul>
           </div>
         </section>
