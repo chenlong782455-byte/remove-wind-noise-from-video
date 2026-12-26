@@ -4,6 +4,7 @@
 // hands its verified events to fulfillStripeEvent below.
 import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
 import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import { settleTrialTask, allowanceHit } from "./backend/trial-task.mjs";
 
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
@@ -280,6 +281,45 @@ function monthStartIso(now = new Date()) {
   return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1)).toISOString();
 }
 
+// --- Server-only trial_task settlement (backend/trial-task.mjs) ---
+// One shipsite_events row per logical export job, keyed by the evs_ digest of
+// ["trial_task", projectId, exportId]; INSERT OR IGNORE dedupes replays and
+// provider-style retries to the first settled verdict. access is the
+// entitlement the ledger reservation actually drew on (free tier; no packs
+// exist server-side, so paid is only exercised in mocks), outcome is ok only
+// for an accepted (usable) export, cost_micros stays null because processing
+// is on-device with no measured USD cost, hit marks the one settlement that
+// crosses the free allowance, and covered_from stays null: measurement under
+// this policy starts with this code, so there is no earlier continuous
+// complete window. Never called from a browser context and never changes the
+// quota answer.
+async function settleQuotaTask(env, exportId, exportedSeconds, accepted, usedBeforeSeconds = null) {
+  try {
+    let usedBefore = usedBeforeSeconds;
+    if (!Number.isFinite(usedBefore)) {
+      const row = await env.DB.prepare(
+        "SELECT COALESCE(SUM(exported_seconds), 0) AS used FROM quota_exports WHERE created_at >= ?"
+      )
+        .bind(monthStartIso())
+        .first();
+      usedBefore = Math.max(0, (row?.used ?? 0) - exportedSeconds);
+    }
+    const allowanceSeconds = FREE_MONTHLY_MINUTES * 60;
+    await settleTrialTask(env, {
+      projectId: env.SHIPSITE_PROJECT_ID,
+      stableJobId: exportId,
+      access: "free",
+      outcome: accepted ? "ok" : "error",
+      costMicros: null,
+      allowanceSeconds,
+      hit: allowanceHit(Math.max(0, usedBefore), Math.max(0, usedBefore) + exportedSeconds, allowanceSeconds),
+      coveredFrom: null,
+    });
+  } catch {
+    // Settlement must never break the quota answer.
+  }
+}
+
 async function quotaStatus(env) {
   let exportMinutesRemaining = FREE_MONTHLY_MINUTES;
   if (env.DB) {
@@ -332,9 +372,13 @@ async function quotaExport(request, env) {
     if (existing) {
       const accepted = existing.accepted === 1;
       if (!accepted && (existing.file_seconds > FREE_MAX_FILE_SECONDS || existing.file_mb > FREE_MAX_FILE_MB)) {
+        await settleQuotaTask(env, exportId, existing.exported_seconds, false);
         return json({ error: "file_over_limit" }, 409);
       }
-      if (!accepted) return json({ error: "quota_exhausted" }, 429);
+      if (!accepted) {
+        await settleQuotaTask(env, exportId, existing.exported_seconds, false);
+        return json({ error: "quota_exhausted" }, 429);
+      }
       const row = await env.DB.prepare(
         "SELECT COALESCE(SUM(exported_seconds), 0) AS used FROM quota_exports WHERE created_at >= ?"
       )
@@ -343,6 +387,7 @@ async function quotaExport(request, env) {
       // Replay returns what the first call returned: the stored export itself
       // counts toward the sum, so this reproduces its remaining minutes.
       const remaining = Math.max(0, Math.round((FREE_MONTHLY_MINUTES - (row?.used ?? 0) / 60) * 100) / 100);
+      await settleQuotaTask(env, exportId, existing.exported_seconds, true);
       return json({ accepted: true, exportMinutesRemaining: remaining });
     }
     if (fileSeconds > FREE_MAX_FILE_SECONDS || fileMb > FREE_MAX_FILE_MB) {
@@ -351,6 +396,7 @@ async function quotaExport(request, env) {
       )
         .bind(exportId, exportedSeconds, fileSeconds, fileMb, new Date().toISOString())
         .run();
+      await settleQuotaTask(env, exportId, exportedSeconds, false);
       return json({ error: "file_over_limit" }, 409);
     }
     const used = await env.DB.prepare("SELECT COALESCE(SUM(exported_seconds), 0) AS used FROM quota_exports WHERE created_at >= ?")
@@ -362,6 +408,7 @@ async function quotaExport(request, env) {
       )
         .bind(exportId, exportedSeconds, fileSeconds, fileMb, new Date().toISOString())
         .run();
+      await settleQuotaTask(env, exportId, exportedSeconds, false);
       return json({ error: "quota_exhausted" }, 429);
     }
     await env.DB.prepare(
@@ -373,6 +420,7 @@ async function quotaExport(request, env) {
       0,
       Math.round((FREE_MONTHLY_MINUTES - ((used?.used ?? 0) + exportedSeconds) / 60) * 100) / 100
     );
+    await settleQuotaTask(env, exportId, exportedSeconds, true, used?.used ?? 0);
     return json({ accepted: true, exportMinutesRemaining: remaining });
   } catch {
     return json({ error: "quota_unavailable" }, 500);
