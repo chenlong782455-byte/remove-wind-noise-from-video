@@ -2,6 +2,7 @@ import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { renderRich } from "../../lib/rich-text";
 import { siteConfig } from "../../lib/site-config";
 import content from "../../content/pricing.json";
+import { SalesReadyGate } from "../SalesReadyGate";
 
 /** The page's own last-updated date: the route's recorded lastModified, so the
  *  visible marker and the JSON-LD dateModified stay one date across builds. */
@@ -46,6 +47,7 @@ export function PricingPage() {
   return (
     <>
       <SiteHeader config={siteConfig} />
+      <SalesReadyGate />
       <main id="main-content">
         <section className="page-hero">
           <div className="wrap">
@@ -67,14 +69,19 @@ export function PricingPage() {
                   <p>{s.body}</p>
                 </div>
                 <div className="plan-grid">
-                  {s.items!.map((item) => (
-                    <article className="plan-card" key={item.title}>
-                      <h3>{item.title}</h3>
-                      <p>{renderRich(item.body)}</p>
-                    </article>
-                  ))}
+                  {s.items!.map((item) => {
+                    const it = item as { title: string; body: string; plan?: string; cta?: string };
+                    return (
+                      <article className="plan-card" key={it.title}>
+                        <h3>{it.title}</h3>
+                        <p>{renderRich(it.body)}</p>
+                        {it.plan && it.cta ? (
+                          <a className="btn-primary plan-cta" href={`/api/pay/checkout?plan=${it.plan}`} data-shipsite-checkout data-product={it.plan}>{it.cta}</a>
+                        ) : null}
+                      </article>
+                    );
+                  })}
                 </div>
-                <p className="small">{renderRich("Plans are not open for purchase right now. The free tool needs no account and does the whole job; see the [home page](/).")}</p>
               </section>
             );
           }

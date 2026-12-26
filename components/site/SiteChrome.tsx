@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import type { SiteConfig, Route } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { SiteEvents } from "./SiteEvents";
+import { AccountArea } from "../AccountArea";
 
 /** The site's chrome: one dark bar with the brand mark, its nav links grouped
  * close together and the main action at the far right; one menu drawer on a
@@ -50,6 +51,7 @@ export function SiteHeader({ config, route, currentPath }: { config: SiteConfig;
           ))}
         </nav>
         {here !== "/" ? <a className="header-action" href="/#wind-tool">{u.chooseVideo}</a> : null}
+        <AccountArea />
       </div>
     </header>
   );
