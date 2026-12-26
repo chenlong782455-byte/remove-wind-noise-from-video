@@ -623,7 +623,7 @@ export async function startCheckout(url, env, fetchImpl = globalThis.fetch, buye
 // payment status and the settled amount against the approved price
 // (settled + discount == approved, so the first-time coupon shows but no
 // price is manipulated). Unverifiable or mismatched orders stay ungranted.
-async function handlePayReturn(url, env) {
+export async function handlePayReturn(url, env) {
   const sessionId = (url.searchParams.get("session_id") || "").trim();
   const key = payKey(env);
   let verified = false;
@@ -671,7 +671,7 @@ async function handlePayReturn(url, env) {
 // answers on any device that signs in with the same Google account.
 // Refunded and pending orders never grant; an account that already holds
 // a plan is reported as-is and left untouched.
-async function payRestore(request, env) {
+export async function payRestore(request, env) {
   if (!env.DB) return json({ restored: false, error: "unavailable" }, 503);
   const session = await readSession(request, env);
   if (!session?.user_email || !session.user_sub) return json({ restored: false, error: "signed_out" }, 401);
@@ -891,7 +891,7 @@ function sessionTokenFrom(request) {
   return null;
 }
 
-async function sessionTokenHash(token) {
+export async function sessionTokenHash(token) {
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token));
   return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
 }
@@ -907,7 +907,7 @@ function redirectWithCookies(location, cookies, status = 303) {
   return new Response(null, { status, headers });
 }
 
-async function readSession(request, env) {
+export async function readSession(request, env) {
   const token = sessionTokenFrom(request);
   if (!token || !env.DB) return null;
   try {
@@ -927,7 +927,7 @@ async function readSession(request, env) {
   }
 }
 
-async function authMe(request, env) {
+export async function authMe(request, env) {
   const session = await readSession(request, env);
   if (!session) return json({ signedIn: false }, 401);
   return json({
@@ -942,7 +942,7 @@ async function authMe(request, env) {
   });
 }
 
-async function authLogout(request, url, env) {
+export async function authLogout(request, url, env) {
   const token = sessionTokenFrom(request);
   if (token && env.DB) {
     try {
@@ -1014,12 +1014,12 @@ function googleBase64UrlDecode(segment) {
   return JSON.parse(atob(base64));
 }
 
-async function authConfig(request, env) {
+export async function authConfig(request, env) {
   void request;
   return json({ sign_in_ready: googleClientConfigured(env) });
 }
 
-async function authGoogleStart(request, url, env) {
+export async function authGoogleStart(request, url, env) {
   const origin = url.origin;
   if (!googleClientConfigured(env)) {
     if (googleWantsJson(request)) return json({ error: "google_auth_not_configured" }, 409);
@@ -1050,7 +1050,7 @@ async function authGoogleStart(request, url, env) {
   return googleRedirect(authorize, []);
 }
 
-async function authGoogleCallback(request, url, env) {
+export async function authGoogleCallback(request, url, env) {
   void request;
   const origin = url.origin;
   if (!googleClientConfigured(env)) return googleFail(url, origin, "google_auth_not_configured");

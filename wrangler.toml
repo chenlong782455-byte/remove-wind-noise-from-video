@@ -77,6 +77,13 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://windnoiseclip.com"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_6573cf10-3b9"
+# Stripe live-mode price ids for the approved tiers, read from the owner's
+# live Stripe account (check_site_setup): checkout charges with the live
+# PAYMENT_SECRET_KEY and these ids; the test ids stay preview-only.
+STRIPE_PRICE_PRO = "price_1UpoT0FFhX6zCE3H6uvKsrDr"
+STRIPE_PRICE_PRO_ANNUAL = "price_1UpoT1FFhX6zCE3HOxwrgG9g"
+STRIPE_PRICE_STUDIO = "price_1UpoT1FFhX6zCE3HRTDbNrdF"
+STRIPE_PRICE_STUDIO_ANNUAL = "price_1UpoT1FFhX6zCE3H3UNiu1SQ"
 
 [[env.production.d1_databases]]
 binding = "DB"
