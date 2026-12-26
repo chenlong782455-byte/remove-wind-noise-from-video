@@ -12,6 +12,7 @@
   --text: #edf2ea;
   --muted: #a7b3a6;
   --accent: #e9b44c;
+  --on-accent: #221a06;
   --accent-ink: color-mix(in srgb, #221a06 94%, var(--accent));
   --wind: #8a948b;
   --edge: #6d7f72;
@@ -61,7 +62,8 @@ p, li {
 .header-bar {
   display: flex;
   align-items: center;
-  gap: 28px;
+  flex-wrap: wrap;
+  gap: 12px 28px;
   min-height: 64px;
 }
 .brand {
@@ -82,7 +84,10 @@ p, li {
 .nav-group {
   display: flex;
   align-items: center;
-  gap: 20px;
+  flex-wrap: wrap;
+  row-gap: 0;
+  column-gap: 20px;
+  min-width: 0;
   margin-left: 12px;
 }
 .nav-group a {
@@ -629,6 +634,15 @@ p, li {
 .section-head p + p {
   margin-top: 10px;
 }
+.manage-line {
+  max-width: 62ch;
+  margin: 20px auto 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.manage-line .manage-link {
+  font-weight: 600;
+}
 /* A prose section whose aside (key numbers, a figure) shares its row, so the
    page never leaves the right half empty; geometry mirrors the layout kit's
    .ss-body[data-aside] (prose keeps its 62ch measure, aside 20rem). */
@@ -903,12 +917,17 @@ p, li {
   margin: 0 auto;
   padding: clamp(32px, 6vw, 64px) 24px var(--space-section);
 }
-.prose-page h1 {
+.prose-page h1,
+.prose-head h1 {
   margin: 0 0 12px;
   font-size: clamp(1.7rem, 3.4vw, 2.3rem);
 }
 .prose-head {
   max-width: 62ch;
+}
+.contact-page {
+  /* Same head clearance as .prose-page: the sticky header must not sit on the h1 */
+  padding: clamp(32px, 6vw, 64px) 0 var(--space-section);
 }
 .prose-lede {
   margin-top: 8px;
@@ -954,6 +973,10 @@ p, li {
 .plan-card h3 { margin: 0 0 8px; font-size: 1.2rem; }
 .cmp-figure { margin: 20px 0 0; }
 .cmp-scroll { overflow-x: auto; }
+main :is(p, li, figcaption, td, dd) a:not([class]) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 /* A scroll box never pushes the page wider: contain: inline-size makes its own
    min-content width zero, so a wide comparison table scrolls inside the box
    instead of stretching the page-section grid track past the viewport. */

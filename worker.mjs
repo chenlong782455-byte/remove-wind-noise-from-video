@@ -385,11 +385,16 @@ async function handleApi(request, url, env) {
   // it answers 200 with the free-tier limits even when D1 is unreachable.
   if (request.method === "GET" && path === "/api/quota") return quotaStatus(env);
   if (request.method === "POST" && path === "/api/quota/export") return quotaExport(request, env);
-  // Google sign-in's config, start and callback routes are owned by the
-  // mounted platform auth module (lib/shipsite-auth.mjs), which answered
-  // them above this dispatch. /api/auth/me and /api/auth/logout stay the
-  // site's own: they read and revoke the shipsite_sessions rows that
-  // module writes (token_hash = SHA-256 hex of the shipsite_session token).
+  // /api/auth/me and /api/auth/logout stay the site's own: they read and
+  // revoke the shipsite_sessions rows (token_hash = SHA-256 hex of the
+  // shipsite_session token). The config/start/callback routes are also the
+  // site's own when the mounted module declines them: lib/shipsite-auth.mjs
+  // serves Google sign-in only on the platform's unified broker secrets,
+  // and this site signs in with its own GOOGLE_CLIENT_ID / GOOGLE_CLIENT_
+  // SECRET client (owner-accounts.md), writing the same standard rows.
+  if (request.method === "GET" && path === "/api/auth/config") return authConfig(request, env);
+  if (request.method === "GET" && path === "/api/auth/google/start") return authGoogleStart(request, url, env);
+  if (request.method === "GET" && path === "/api/auth/google/callback") return authGoogleCallback(request, url, env);
   if (request.method === "GET" && path === "/api/auth/me") return authMe(request, env);
   if (request.method === "POST" && path === "/api/auth/logout") return authLogout(request, url, env);
   if (request.method === "GET" && path === "/api/pay/status") {
@@ -398,12 +403,12 @@ async function handleApi(request, url, env) {
     return status;
   }
   if (request.method === "GET" && path === "/api/pay/plan") return json(plans(env));
-  if (request.method === "GET" && path === "/api/pay/checkout") return startCheckout(url, env);
+  if (request.method === "GET" && path === "/api/pay/checkout") return startCheckout(url, env, globalThis.fetch, await readSession(request, env));
   if (request.method === "POST" && path === "/api/pay/webhook") return handleWebhook(request, env);
   if (request.method === "GET" && path === "/api/pay/return") return handlePayReturn(url, env);
-  if (request.method === "GET" && path === "/api/pay/portal") {
-    return Response.redirect(new URL("/pricing/", url.origin).toString(), 302);
-  }
+  // The buyer's manage/cancel path: a real billing-portal session for the
+  // customer their order is bound to (site-outcome:checkout-manage-missing).
+  if (request.method === "GET" && path === "/api/pay/portal") return payPortal(request, url, env);
   if (path.startsWith("/api/pay/")) return json({ error: "billing_not_connected" }, 503);
   if (path.startsWith("/api/export/")) return json({ error: "billing_not_connected", allowed: false }, 503);
   if (request.method === "POST" && path === "/api/_site/contact") return storeContact(request, url, env);
@@ -469,6 +474,18 @@ export function payStatus(env) {
   };
 }
 
+// The pricing contract's entry offer: Pro's first month at $1 (regular
+// $7) until this instant, first-time customers only — Stripe enforces the
+// same end on the WINDPRO1 promotion code checkout applies via
+// allow_promotion_codes, so /api/pay/plan and checkout never disagree.
+const ENTRY_OFFER = {
+  plan: "pro",
+  price_usd: 1,
+  regular_price_usd: 7,
+  interval: "month",
+  ends_at: "2026-12-31T23:59:59.000Z",
+};
+
 function plans(env) {
   const free = { max_clip_seconds: 60, minutes_per_month: 0 };
   const tiers = { free: { id: "free", name: "Free", price_usd: 0, interval: "none", limits: free } };
@@ -482,6 +499,7 @@ function plans(env) {
     limits: free,
     used: { minutes: 0 },
     plans: tiers,
+    offers: [{ ...ENTRY_OFFER, active: Date.now() < Date.parse(ENTRY_OFFER.ends_at) }],
   };
 }
 
@@ -498,30 +516,37 @@ function newOrderId() {
 // mode, keyed by the provider session id (idempotent on duplicate
 // callbacks). No sign-in requirement is enforced yet, so the buyer column
 // stays unset until a buyer session exists.
-async function recordOrder(env, session, plan, mode, orderId = newOrderId()) {
+async function recordOrder(env, session, plan, mode, orderId = newOrderId(), buyer = null, customer = null) {
   if (!env.DB || !session?.id) return;
   const now = new Date().toISOString();
   await env.DB.prepare(
-    "INSERT OR IGNORE INTO shipsite_pay_orders (id, session_id, project, tier, amount_usd, currency, interval, mode, buyer, status, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)"
-  ).bind(orderId, session.id, env.SHIPSITE_PROJECT_ID || "", plan.id, plan.amountUsd, "usd", plan.interval, mode, null, "pending", now, now).run();
+    "INSERT OR IGNORE INTO shipsite_pay_orders (id, session_id, project, tier, amount_usd, currency, interval, mode, buyer, customer, status, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)"
+  ).bind(orderId, session.id, env.SHIPSITE_PROJECT_ID || "", plan.id, plan.amountUsd, "usd", plan.interval, mode, buyer, customer, "pending", now, now).run();
 }
 
 // Idempotent per order: the status guard means a retried or duplicated
 // event on either fulfillment route re-applies nothing once the order has
 // left "pending" (dedupe by order/business effect).
-function settleStatement(env, sessionId, status, paymentIntent, now) {
-  if (paymentIntent) {
-    return env.DB.prepare("UPDATE shipsite_pay_orders SET status = ?, payment_intent = ?, updated_at = ? WHERE session_id = ? AND status = 'pending'").bind(status, paymentIntent, now, sessionId);
-  }
-  return env.DB.prepare("UPDATE shipsite_pay_orders SET status = ?, updated_at = ? WHERE session_id = ? AND status = 'pending'").bind(status, now, sessionId);
+function settleStatement(env, sessionId, status, paymentIntent, now, customer = null, buyer = null) {
+  // COALESCE keeps the first bound value: the pre-redirect order row (with
+  // the buyer session and, once known, the Stripe customer) is never
+  // overwritten by a later event that carries less.
+  return env.DB.prepare(
+    "UPDATE shipsite_pay_orders SET status = ?, payment_intent = COALESCE(payment_intent, ?), customer = COALESCE(customer, ?), buyer = COALESCE(buyer, ?), updated_at = ? WHERE session_id = ? AND status = 'pending'"
+  ).bind(status, paymentIntent ?? null, customer, buyer, now, sessionId);
 }
 
-async function settleOrder(env, sessionId, status, paymentIntent) {
+async function settleOrder(env, sessionId, status, paymentIntent, customer = null, buyer = null) {
   if (!env.DB || !sessionId) return;
-  await settleStatement(env, sessionId, status, paymentIntent, new Date().toISOString()).run();
+  await settleStatement(env, sessionId, status, paymentIntent, new Date().toISOString(), customer, buyer).run();
 }
 
-export async function startCheckout(url, env, fetchImpl = globalThis.fetch) {
+function stripeCustomerId(value) {
+  if (typeof value === "string" && value) return value;
+  return typeof value?.id === "string" ? value.id : null;
+}
+
+export async function startCheckout(url, env, fetchImpl = globalThis.fetch, buyerSession = null) {
   const plan = APPROVED_PLANS[(url.searchParams.get("plan") || "").trim()];
   if (!plan) return json({ error: "unknown_plan", plans: Object.keys(APPROVED_PLANS) }, 400);
   const intervalParam = url.searchParams.get("interval");
@@ -573,7 +598,18 @@ export async function startCheckout(url, env, fetchImpl = globalThis.fetch) {
   } catch {
     return json({ error: "checkout_failed", reason: "provider_unreachable" }, 503);
   }
-  await recordOrder(env, session, plan, payMode(key), orderId);
+  // The order is bound to the buyer session (pre-redirect persistence) and
+  // to the Stripe customer once the provider names one, so /api/pay/portal
+  // can later open this buyer's billing portal without guessing.
+  await recordOrder(
+    env,
+    session,
+    plan,
+    payMode(key),
+    orderId,
+    session.customer_details?.email || session.customer_email || buyerSession?.user_email || null,
+    stripeCustomerId(session.customer)
+  );
   // A browser follows this to the provider's hosted page; the inline
   // checkout wrapper turns it into { redirect } for scripts.
   return new Response(null, { status: 302, headers: { Location: session.url, "Cache-Control": "private, no-store" } });
@@ -607,7 +643,16 @@ async function handlePayReturn(url, env) {
         Number.isInteger(discount) && discount >= 0 && discount < full &&
         session.amount_total === full - discount
       );
-      if (verified) await settleOrder(env, sessionId, "paid", session.payment_intent);
+      if (verified) {
+        await settleOrder(
+          env,
+          sessionId,
+          "paid",
+          session.payment_intent,
+          stripeCustomerId(session.customer),
+          session.customer_details?.email || null
+        );
+      }
     } catch {
       verified = false;
     }
@@ -625,7 +670,56 @@ async function handlePayReturn(url, env) {
 // routes. {received:true} is returned only after those writes commit; a
 // failed write returns false and the caller answers 5xx so the provider
 // retries.
-export async function fulfillStripeEvent(event, env) {
+export // The buyer's manage/cancel path (site-outcome:checkout-manage-missing):
+// a signed-in buyer gets Stripe's billing portal for the customer their
+// paid order is bound to; a visitor without a session signs in first; a
+// buyer with no known customer falls back to the pricing page, told why.
+async function payPortal(request, url, env) {
+  const origin = env.NEXT_PUBLIC_SITE_URL || url.origin;
+  const session = await readSession(request, env);
+  if (!session) {
+    const back = new URL("/api/auth/google/start", url.origin);
+    back.searchParams.set("returnTo", "/api/pay/portal");
+    return Response.redirect(back.toString(), 303);
+  }
+  const key = payKey(env);
+  if (!key) return Response.redirect(new URL("/pricing/?portal=unavailable", url.origin).toString(), 302);
+  try {
+    let customer = null;
+    if (env.DB) {
+      const row = await env.DB.prepare(
+        "SELECT customer FROM shipsite_pay_orders WHERE buyer = ? AND customer IS NOT NULL ORDER BY updated_at DESC LIMIT 1"
+      ).bind(session.user_email || "").first();
+      customer = row?.customer || null;
+    }
+    if (!customer && session.user_email) {
+      const list = await globalThis.fetch(
+        `https://api.stripe.com/v1/customers?email=${encodeURIComponent(session.user_email)}&limit=1`,
+        { headers: { Authorization: `Bearer ${key}` } }
+      );
+      const data = await list.json();
+      customer = data?.data?.[0]?.id || null;
+    }
+    if (!customer) return Response.redirect(new URL("/pricing/?portal=none", url.origin).toString(), 302);
+    const form = new URLSearchParams();
+    form.set("customer", customer);
+    form.set("return_url", `${origin}/pricing/?portal=returned`);
+    const response = await globalThis.fetch("https://api.stripe.com/v1/billing_portal/sessions", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/x-www-form-urlencoded" },
+      body: form.toString(),
+    });
+    const portal = await response.json();
+    if (response.ok && typeof portal?.url === "string" && portal.url.startsWith("https://")) {
+      return Response.redirect(portal.url, 302);
+    }
+  } catch {
+    // fall through to the pricing page rather than leaving the buyer stuck
+  }
+  return Response.redirect(new URL("/pricing/?portal=unavailable", url.origin).toString(), 302);
+}
+
+async function fulfillStripeEvent(event, env) {
   const object = event?.data?.object || {};
   const eventId = typeof event?.id === "string" && event.id ? event.id : null;
   const tier = object.metadata?.shipsite_tier_id || "";
@@ -637,7 +731,15 @@ export async function fulfillStripeEvent(event, env) {
   // orders stay ungranted; unrelated notifications take no side effect.
   if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {
     if (!env.DB) return false;
-    statements.push(settleStatement(env, object.id, object.payment_status === "paid" ? "paid" : "pending", object.payment_intent || null, now));
+    statements.push(settleStatement(
+      env,
+      object.id,
+      object.payment_status === "paid" ? "paid" : "pending",
+      object.payment_intent || null,
+      now,
+      stripeCustomerId(object.customer),
+      object.customer_details?.email || object.customer_email || null
+    ));
   } else if (event.type === "charge.refunded" && object.payment_intent) {
     if (!env.DB) return false;
     statements.push(env.DB.prepare("UPDATE shipsite_pay_orders SET status = 'refunded', updated_at = ? WHERE payment_intent = ? AND status = 'paid'").bind(now, object.payment_intent));
@@ -823,4 +925,175 @@ async function authLogout(request, url, env) {
   const headers = new Headers({ "content-type": "application/json; charset=utf-8", "cache-control": "no-store" });
   for (const cookie of CLEAR_COOKIES) headers.append("Set-Cookie", cookie);
   return new Response(JSON.stringify({ ok: true }), { status: 200, headers });
+}
+
+// ---------------------------------------------------------------------------
+// Google sign-in with the site's own OAuth client (direct OAuth).
+//
+// The mounted lib/shipsite-auth.mjs serves /api/auth/google/* only when the
+// platform's unified broker secrets are bound; without them it returns null
+// and the site's own handlers serve the request (owner-accounts.md). These
+// use the site's own GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET and write the
+// same standard rows the kit writes: shipsite_oauth_states (0006) for the
+// single-use state, shipsite_users (0006) and shipsite_sessions with
+// token_hash = SHA-256 hex of the shipsite_session token (0008) for the
+// account and session that /api/auth/me above reads.
+// ---------------------------------------------------------------------------
+
+const GOOGLE_SESSION_TTL_SEC = 30 * 24 * 3600;
+const GOOGLE_STATE_TTL_MS = 15 * 60 * 1000;
+
+function googleClientConfigured(env) {
+  return Boolean(env.DB && env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
+}
+
+function googleWantsJson(request) {
+  const mode = (request.headers.get("sec-fetch-mode") || "").toLowerCase();
+  if (mode === "navigate" || mode === "nested-navigate") return false;
+  const accept = request.headers.get("accept") || "";
+  return accept.includes("application/json") && !accept.includes("text/html");
+}
+
+function googleSafeReturnTo(value) {
+  if (typeof value === "string" && value.startsWith("/") && !value.startsWith("//")) return value;
+  return "/";
+}
+
+function googleRedirect(url, cookies) {
+  return redirectWithCookies(url, cookies, 303);
+}
+
+function googleFail(url, origin, code, cookies = []) {
+  const target = new URL(googleSafeReturnTo(url.searchParams.get("returnTo")), origin);
+  target.searchParams.set("sign_in", code);
+  return googleRedirect(target, cookies);
+}
+
+function googleHex(bytes) {
+  const values = new Uint8Array(bytes);
+  crypto.getRandomValues(values);
+  return Array.from(values, (v) => v.toString(16).padStart(2, "0")).join("");
+}
+
+function googleBase64UrlDecode(segment) {
+  const base64 = segment.replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(segment.length / 4) * 4, "=");
+  return JSON.parse(atob(base64));
+}
+
+async function authConfig(request, env) {
+  void request;
+  return json({ sign_in_ready: googleClientConfigured(env) });
+}
+
+async function authGoogleStart(request, url, env) {
+  const origin = url.origin;
+  if (!googleClientConfigured(env)) {
+    if (googleWantsJson(request)) return json({ error: "google_auth_not_configured" }, 409);
+    const target = new URL("/", origin);
+    target.searchParams.set("sign_in", "google_auth_not_configured");
+    return googleRedirect(target, []);
+  }
+  const state = googleHex(16);
+  const nonce = googleHex(16);
+  const returnTo = googleSafeReturnTo(url.searchParams.get("returnTo"));
+  try {
+    await env.DB.batch([
+      env.DB.prepare("DELETE FROM shipsite_oauth_states WHERE created_at < ?").bind(new Date(Date.now() - GOOGLE_STATE_TTL_MS).toISOString()),
+      env.DB.prepare("INSERT INTO shipsite_oauth_states (state, nonce, return_to, created_at) VALUES (?, ?, ?, ?)")
+        .bind(state, nonce, returnTo, new Date().toISOString()),
+    ]);
+  } catch {
+    return googleFail(url, origin, "google_sign_in_failed");
+  }
+  const authorize = new URL("https://accounts.google.com/o/oauth2/v2/auth");
+  authorize.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
+  authorize.searchParams.set("redirect_uri", `${origin}/api/auth/google/callback`);
+  authorize.searchParams.set("response_type", "code");
+  authorize.searchParams.set("scope", "openid email profile");
+  authorize.searchParams.set("state", state);
+  authorize.searchParams.set("nonce", nonce);
+  if (googleWantsJson(request)) return json({ url: authorize.toString() });
+  return googleRedirect(authorize, []);
+}
+
+async function authGoogleCallback(request, url, env) {
+  void request;
+  const origin = url.origin;
+  if (!googleClientConfigured(env)) return googleFail(url, origin, "google_auth_not_configured");
+  const state = url.searchParams.get("state") || "";
+  const code = url.searchParams.get("code") || "";
+  if (!state || !code) return googleFail(url, origin, "google_sign_in_failed");
+
+  // Single-use state: read the pending row, then consume it. A replay or an
+  // expired attempt finds nothing and fails.
+  let pending;
+  try {
+    pending = await env.DB.prepare("SELECT nonce, return_to FROM shipsite_oauth_states WHERE state = ? AND created_at >= ?")
+      .bind(state, new Date(Date.now() - GOOGLE_STATE_TTL_MS).toISOString())
+      .first();
+    if (pending) await env.DB.prepare("DELETE FROM shipsite_oauth_states WHERE state = ?").bind(state).run();
+  } catch {
+    return googleFail(url, origin, "google_sign_in_failed");
+  }
+  if (!pending) return googleFail(url, origin, "google_state_expired");
+
+  let tokens;
+  try {
+    const tokenResponse = await fetch("https://oauth2.googleapis.com/token", {
+      method: "POST",
+      headers: { "content-type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        code,
+        client_id: env.GOOGLE_CLIENT_ID,
+        client_secret: env.GOOGLE_CLIENT_SECRET,
+        redirect_uri: `${origin}/api/auth/google/callback`,
+        grant_type: "authorization_code",
+      }),
+    });
+    if (!tokenResponse.ok) return googleFail(url, origin, "google_token_exchange_failed");
+    tokens = await tokenResponse.json();
+  } catch {
+    return googleFail(url, origin, "google_token_exchange_failed");
+  }
+  const idToken = typeof tokens?.id_token === "string" ? tokens.id_token : "";
+  const segments = idToken.split(".");
+  if (segments.length !== 3) return googleFail(url, origin, "google_sign_in_failed");
+  let claims;
+  try {
+    claims = googleBase64UrlDecode(segments[1]);
+  } catch {
+    return googleFail(url, origin, "google_sign_in_failed");
+  }
+  if (claims.aud !== env.GOOGLE_CLIENT_ID || claims.email_verified !== true || !claims.sub || !claims.email) {
+    return googleFail(url, origin, "google_sign_in_failed");
+  }
+  if (pending.nonce && claims.nonce && claims.nonce !== pending.nonce) {
+    return googleFail(url, origin, "google_sign_in_failed");
+  }
+
+  const googleSub = String(claims.sub);
+  const email = String(claims.email);
+  const name = typeof claims.name === "string" && claims.name.trim() ? claims.name.trim() : null;
+  const picture = typeof claims.picture === "string" && /^https:\/\//.test(claims.picture) ? claims.picture : null;
+  const now = new Date().toISOString();
+  try {
+    await env.DB.prepare(
+      "INSERT INTO shipsite_users (id, google_sub, email, name, picture, plan, created_at, last_seen_at) " +
+      "VALUES (?, ?, ?, ?, ?, 'free', ?, ?) " +
+      "ON CONFLICT(google_sub) DO UPDATE SET email = excluded.email, name = excluded.name, picture = excluded.picture, last_seen_at = excluded.last_seen_at",
+    ).bind(crypto.randomUUID(), googleSub, email, name, picture, now, now).run();
+    const token = googleHex(32);
+    const expiresAt = new Date(Date.now() + GOOGLE_SESSION_TTL_SEC * 1000).toISOString();
+    await env.DB.prepare("INSERT INTO shipsite_sessions (id, token_hash, user_sub, user_email, expires_at) VALUES (?, ?, ?, ?, ?)")
+      .bind(crypto.randomUUID(), await sessionTokenHash(token), googleSub, email, expiresAt).run();
+    const secure = url.protocol === "https:";
+    const base = secure ? "Path=/; Secure; SameSite=Lax" : "Path=/; SameSite=Lax";
+    const cookies = [
+      `shipsite_session=${token}; ${base}; HttpOnly; Max-Age=${GOOGLE_SESSION_TTL_SEC}`,
+      `shipsite_session_hint=1; ${base}; Max-Age=${GOOGLE_SESSION_TTL_SEC}`,
+    ];
+    return googleRedirect(new URL(pending.return_to || "/", origin), cookies);
+  } catch {
+    return googleFail(url, origin, "google_sign_in_failed");
+  }
 }

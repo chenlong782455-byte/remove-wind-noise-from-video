@@ -67,7 +67,7 @@ export function DroneGuidePage() {
               <p>{renderRich(s.body)}</p>
               {s.table ? (
                 <figure className="cmp-figure">
-                  <div className="cmp-scroll ss-scroll">
+                  <div className="cmp-scroll ss-scroll" role="region" aria-label={s.table.caption || "Data table"} tabIndex={0}>
                     <table className="cmp-table">
                       {s.table.caption ? <caption>{s.table.caption}</caption> : null}
                       <thead>

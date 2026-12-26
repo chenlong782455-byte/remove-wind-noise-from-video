@@ -245,7 +245,7 @@ export function HomePage() {
             ) : null}
             {section.table ? (
               <figure className="cmp-figure">
-                <div className="cmp-scroll ss-scroll">
+                <div className="cmp-scroll ss-scroll" role="region" aria-label={section.table.caption || "Data table"} tabIndex={0}>
                   <table className="cmp-table">
                     {section.table.caption ? <caption>{section.table.caption}</caption> : null}
                     <thead>

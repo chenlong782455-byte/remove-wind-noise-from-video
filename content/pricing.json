@@ -2,7 +2,7 @@
   "title": "Wind Noise Remover Pricing — Free to Start, No Upload",
   "description": "What wind noise removal costs: free in your browser, no upload, no watermark; paid adds longer files and batch cleaning.",
   "h1": "Pricing: free cleanup, paid headroom",
-  "heroText": "These plans are for editors and small teams who rescue outdoor interview footage. The free tier does the whole job in your browser with no account; the paid plans — marked Coming soon below — add longer files, more monthly export minutes and a batch queue. Every export is watermark-free MP4 on every plan.",
+  "heroText": "These plans are for editors and small teams who rescue outdoor interview footage. The free tier does the whole job in your browser with no account; the paid plans below add longer files, more monthly export minutes and a batch queue. Every export is watermark-free MP4 on every plan.",
   "ctas": [
     {
       "label": "Start free",
@@ -14,7 +14,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Pick the plan that matches the length of your source files and how many minutes you hand back each month. The paid plans open for purchase soon; today the free tier already does the whole job.",
+      "body": "Pick the plan that matches the length of your source files and how many minutes you hand back each month. The paid plans are open for purchase below; today the free tier already does the whole job.",
       "items": [
         {
           "title": "Free",
@@ -22,19 +22,27 @@
         },
         {
           "title": "Pro",
-          "body": "Coming soon. Planned: $1 for your first month — new customers only — then $7/mo. For freelancers with regular field shoots."
+          "body": "$1 for your first month — new customers only, promo code WINDPRO1 at checkout — then $7/mo. For freelancers with regular field shoots.",
+          "plan": "pro",
+          "cta": "Get Pro — $1 for your first month"
         },
         {
           "title": "Pro (yearly)",
-          "body": "Coming soon. Planned: $5.83/mo equivalent — save 17% against monthly, billed $70 yearly. The same limits as monthly Pro, one payment a year. For freelancers who know they will use it all year."
+          "body": "$5.83/mo equivalent — save 17% against monthly, billed $70 yearly. The same limits as monthly Pro, one payment a year. For freelancers who know they will use it all year.",
+          "plan": "pro-annual",
+          "cta": "Get Pro yearly — $70/year"
         },
         {
           "title": "Studio",
-          "body": "Coming soon. Planned: $19/mo. For teams handing back long interview days."
+          "body": "$19/mo. For teams handing back long interview days.",
+          "plan": "studio",
+          "cta": "Get Studio — $19/month"
         },
         {
           "title": "Studio (yearly)",
-          "body": "Coming soon. Planned: $190 billed once a year — one renewal to approve instead of twelve invoices to reconcile. Cancelling before renewal stops only the next charge, not the months you have already paid for."
+          "body": "$190 billed once a year — one renewal to approve instead of twelve invoices to reconcile. Cancelling before renewal stops only the next charge, not the months you have already paid for.",
+          "plan": "studio-annual",
+          "cta": "Get Studio yearly — $190/year"
         }
       ]
     },
@@ -102,23 +110,23 @@
   "faq": [
     {
       "question": "How does the first-month intro offer work?",
-      "answer": "Exactly as the Pro plan shows above — when billing opens. The intro price will cover a new subscription's first month, and the regular monthly rate will start from the second. The offer runs until December 31, 2026, applies only to the first month of a new subscription, and cancelling before it costs nothing more."
+      "answer": "Exactly as the Pro plan shows above. New customers pay $1 for their first month of Pro — enter the promo code WINDPRO1 at checkout — and the regular $7 monthly rate starts from the second month. The offer runs until December 31, 2026, applies only to the first month of a new subscription, and cancelling before it costs nothing more."
     },
     {
       "question": "Can I cancel a paid plan?",
-      "answer": "Paid plans are not open for purchase yet, so there is nothing to cancel today. When billing opens, you will cancel any time through your account: the plan keeps working until the end of the period you have paid for, and you are not charged again after that."
+      "answer": "You cancel any time through your account: the plan keeps working until the end of the period you have paid for, and you are not charged again after that. The quickest way is the billing portal — the “Manage your subscription or cancel it” link under the plans above signs you in and opens it."
     },
     {
       "question": "How do refunds work?",
-      "answer": "No one has been charged yet, so there is nothing to refund today. When billing opens, refunds follow the refund and cancellation policy, which states who is eligible, how to ask and how long it takes. If you believe a charge was wrong, message us through the form on the contact page with the email on the account and the date of the charge."
+      "answer": "Refunds follow the refund and cancellation policy, which states who is eligible, how to ask and how long it takes. If you believe a charge was wrong, message us through the form on the contact page with the email on the account and the date of the charge."
     },
     {
       "question": "How do I pay, and is checkout secure?",
-      "answer": "There is no checkout today — the paid plans are marked Coming soon, and the free tier needs no payment. When billing opens, checkout will be hosted by Stripe, and card details will go to Stripe, never to this site; the hosted checkout will show any tax that applies before you confirm. Yearly plans will be one charge per year; monthly plans will charge every month until you cancel."
+      "answer": "Checkout is hosted by Stripe, and card details go to Stripe, never to this site; the hosted checkout shows any tax that applies before you confirm. Yearly plans are one charge per year; monthly plans charge every month until you cancel."
     },
     {
       "question": "What happens when I hit a limit mid-project?",
-      "answer": "A file longer than your plan allows, or export minutes running out, stops the export rather than producing a partial result. Your free monthly export allowance resets each month; when the paid plans open, upgrading will raise the limit immediately."
+      "answer": "A file longer than your plan allows, or export minutes running out, stops the export rather than producing a partial result. Your free monthly export allowance resets each month; upgrading raises the limit immediately."
     }
   ],
   "schema": {
@@ -145,34 +153,34 @@
           {
             "@type": "Offer",
             "name": "Pro (monthly)",
-  "price": "7.00",
-  "priceCurrency": "USD",
-  "availability": "https://schema.org/PreOrder",
-  "description": "Coming soon. Files up to 10 minutes and 500 MB, 300 export minutes per month, batch of 5 files. $1 first month for new customers until 2026-12-31."
+            "price": "7.00",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "description": "Files up to 10 minutes and 500 MB, 300 export minutes per month, batch of 5 files. $1 first month for new customers until 2026-12-31."
           },
           {
             "@type": "Offer",
             "name": "Pro (yearly)",
-  "price": "70.00",
-  "priceCurrency": "USD",
-  "availability": "https://schema.org/PreOrder",
-  "description": "Coming soon. Same limits as monthly Pro, billed $70 a year."
+            "price": "70.00",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "description": "Same limits as monthly Pro, billed $70 a year."
           },
           {
             "@type": "Offer",
             "name": "Studio (monthly)",
-  "price": "19.00",
-  "priceCurrency": "USD",
-  "availability": "https://schema.org/PreOrder",
-  "description": "Coming soon. Files up to 60 minutes and 2 GB, 1,200 export minutes per month, batch of 30 files."
+            "price": "19.00",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "description": "Files up to 60 minutes and 2 GB, 1,200 export minutes per month, batch of 30 files."
           },
           {
             "@type": "Offer",
             "name": "Studio (yearly)",
-  "price": "190.00",
-  "priceCurrency": "USD",
-  "availability": "https://schema.org/PreOrder",
-  "description": "Coming soon. Same limits as monthly Studio, billed $190 a year."
+            "price": "190.00",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "description": "Same limits as monthly Studio, billed $190 a year."
           }
         ]
       },
@@ -185,7 +193,7 @@
             "name": "How does the $1 first month work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Paid plans are coming soon. When billing opens, new customers will pay $1 for their first month of Pro, then $7 per month from the second month. The offer runs until December 31, 2026, and it applies only to the first month of a new subscription. Cancelling before the second month costs nothing more."
+              "text": "New customers pay $1 for their first month of Pro — enter the promo code WINDPRO1 at checkout — then $7 per month from the second month. The offer runs until December 31, 2026, and it applies only to the first month of a new subscription. Cancelling before the second month costs nothing more."
             }
           },
           {
@@ -193,7 +201,7 @@
             "name": "Can I cancel a paid plan?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Nothing to cancel yet — the paid plans are coming soon and are not open for purchase. When billing opens, you can cancel any time through your account: the plan keeps working until the end of the period you have paid for, and you are not charged again after that."
+              "text": "You can cancel any time through your account: use the billing-portal link under the plans on the pricing page (manage or cancel your subscription). The plan keeps working until the end of the period you have paid for, and you are not charged again after that."
             }
           },
           {
@@ -201,7 +209,7 @@
             "name": "How do refunds work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No one has been charged yet. When billing opens, refunds follow the refund and cancellation policy, which states who is eligible, how to ask and how long it takes."
+              "text": "Refunds follow the refund and cancellation policy, which states who is eligible, how to ask and how long it takes."
             }
           },
           {
@@ -209,7 +217,7 @@
             "name": "How do I pay, and is checkout secure?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "There is no checkout today — the paid plans are coming soon. When billing opens, checkout will be hosted by Stripe, and card details will go to Stripe, never to this site; the hosted checkout will show any tax that applies before you confirm."
+              "text": "Checkout is hosted by Stripe, and card details go to Stripe, never to this site; the hosted checkout shows any tax that applies before you confirm."
             }
           }
         ]
