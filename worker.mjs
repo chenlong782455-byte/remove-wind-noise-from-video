@@ -385,11 +385,16 @@ async function handleApi(request, url, env) {
   // it answers 200 with the free-tier limits even when D1 is unreachable.
   if (request.method === "GET" && path === "/api/quota") return quotaStatus(env);
   if (request.method === "POST" && path === "/api/quota/export") return quotaExport(request, env);
-  // Google sign-in's config, start and callback routes are owned by the
-  // mounted platform auth module (lib/shipsite-auth.mjs), which answered
-  // them above this dispatch. /api/auth/me and /api/auth/logout stay the
-  // site's own: they read and revoke the shipsite_sessions rows that
-  // module writes (token_hash = SHA-256 hex of the shipsite_session token).
+  // /api/auth/me and /api/auth/logout stay the site's own: they read and
+  // revoke the shipsite_sessions rows (token_hash = SHA-256 hex of the
+  // shipsite_session token). The config/start/callback routes are also the
+  // site's own when the mounted module declines them: lib/shipsite-auth.mjs
+  // serves Google sign-in only on the platform's unified broker secrets,
+  // and this site signs in with its own GOOGLE_CLIENT_ID / GOOGLE_CLIENT_
+  // SECRET client (owner-accounts.md), writing the same standard rows.
+  if (request.method === "GET" && path === "/api/auth/config") return authConfig(request, env);
+  if (request.method === "GET" && path === "/api/auth/google/start") return authGoogleStart(request, url, env);
+  if (request.method === "GET" && path === "/api/auth/google/callback") return authGoogleCallback(request, url, env);
   if (request.method === "GET" && path === "/api/auth/me") return authMe(request, env);
   if (request.method === "POST" && path === "/api/auth/logout") return authLogout(request, url, env);
   if (request.method === "GET" && path === "/api/pay/status") {
@@ -823,4 +828,175 @@ async function authLogout(request, url, env) {
   const headers = new Headers({ "content-type": "application/json; charset=utf-8", "cache-control": "no-store" });
   for (const cookie of CLEAR_COOKIES) headers.append("Set-Cookie", cookie);
   return new Response(JSON.stringify({ ok: true }), { status: 200, headers });
+}
+
+// ---------------------------------------------------------------------------
+// Google sign-in with the site's own OAuth client (direct OAuth).
+//
+// The mounted lib/shipsite-auth.mjs serves /api/auth/google/* only when the
+// platform's unified broker secrets are bound; without them it returns null
+// and the site's own handlers serve the request (owner-accounts.md). These
+// use the site's own GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET and write the
+// same standard rows the kit writes: shipsite_oauth_states (0006) for the
+// single-use state, shipsite_users (0006) and shipsite_sessions with
+// token_hash = SHA-256 hex of the shipsite_session token (0008) for the
+// account and session that /api/auth/me above reads.
+// ---------------------------------------------------------------------------
+
+const GOOGLE_SESSION_TTL_SEC = 30 * 24 * 3600;
+const GOOGLE_STATE_TTL_MS = 15 * 60 * 1000;
+
+function googleClientConfigured(env) {
+  return Boolean(env.DB && env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
+}
+
+function googleWantsJson(request) {
+  const mode = (request.headers.get("sec-fetch-mode") || "").toLowerCase();
+  if (mode === "navigate" || mode === "nested-navigate") return false;
+  const accept = request.headers.get("accept") || "";
+  return accept.includes("application/json") && !accept.includes("text/html");
+}
+
+function googleSafeReturnTo(value) {
+  if (typeof value === "string" && value.startsWith("/") && !value.startsWith("//")) return value;
+  return "/";
+}
+
+function googleRedirect(url, cookies) {
+  return redirectWithCookies(url, cookies, 303);
+}
+
+function googleFail(url, origin, code, cookies = []) {
+  const target = new URL(googleSafeReturnTo(url.searchParams.get("returnTo")), origin);
+  target.searchParams.set("sign_in", code);
+  return googleRedirect(target, cookies);
+}
+
+function googleHex(bytes) {
+  const values = new Uint8Array(bytes);
+  crypto.getRandomValues(values);
+  return Array.from(values, (v) => v.toString(16).padStart(2, "0")).join("");
+}
+
+function googleBase64UrlDecode(segment) {
+  const base64 = segment.replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(segment.length / 4) * 4, "=");
+  return JSON.parse(atob(base64));
+}
+
+async function authConfig(request, env) {
+  void request;
+  return json({ sign_in_ready: googleClientConfigured(env) });
+}
+
+async function authGoogleStart(request, url, env) {
+  const origin = url.origin;
+  if (!googleClientConfigured(env)) {
+    if (googleWantsJson(request)) return json({ error: "google_auth_not_configured" }, 409);
+    const target = new URL("/", origin);
+    target.searchParams.set("sign_in", "google_auth_not_configured");
+    return googleRedirect(target, []);
+  }
+  const state = googleHex(16);
+  const nonce = googleHex(16);
+  const returnTo = googleSafeReturnTo(url.searchParams.get("returnTo"));
+  try {
+    await env.DB.batch([
+      env.DB.prepare("DELETE FROM shipsite_oauth_states WHERE created_at < ?").bind(new Date(Date.now() - GOOGLE_STATE_TTL_MS).toISOString()),
+      env.DB.prepare("INSERT INTO shipsite_oauth_states (state, nonce, return_to, created_at) VALUES (?, ?, ?, ?)")
+        .bind(state, nonce, returnTo, new Date().toISOString()),
+    ]);
+  } catch {
+    return googleFail(url, origin, "google_sign_in_failed");
+  }
+  const authorize = new URL("https://accounts.google.com/o/oauth2/v2/auth");
+  authorize.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
+  authorize.searchParams.set("redirect_uri", `${origin}/api/auth/google/callback`);
+  authorize.searchParams.set("response_type", "code");
+  authorize.searchParams.set("scope", "openid email profile");
+  authorize.searchParams.set("state", state);
+  authorize.searchParams.set("nonce", nonce);
+  if (googleWantsJson(request)) return json({ url: authorize.toString() });
+  return googleRedirect(authorize, []);
+}
+
+async function authGoogleCallback(request, url, env) {
+  void request;
+  const origin = url.origin;
+  if (!googleClientConfigured(env)) return googleFail(url, origin, "google_auth_not_configured");
+  const state = url.searchParams.get("state") || "";
+  const code = url.searchParams.get("code") || "";
+  if (!state || !code) return googleFail(url, origin, "google_sign_in_failed");
+
+  // Single-use state: read the pending row, then consume it. A replay or an
+  // expired attempt finds nothing and fails.
+  let pending;
+  try {
+    pending = await env.DB.prepare("SELECT nonce, return_to FROM shipsite_oauth_states WHERE state = ? AND created_at >= ?")
+      .bind(state, new Date(Date.now() - GOOGLE_STATE_TTL_MS).toISOString())
+      .first();
+    if (pending) await env.DB.prepare("DELETE FROM shipsite_oauth_states WHERE state = ?").bind(state).run();
+  } catch {
+    return googleFail(url, origin, "google_sign_in_failed");
+  }
+  if (!pending) return googleFail(url, origin, "google_state_expired");
+
+  let tokens;
+  try {
+    const tokenResponse = await fetch("https://oauth2.googleapis.com/token", {
+      method: "POST",
+      headers: { "content-type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        code,
+        client_id: env.GOOGLE_CLIENT_ID,
+        client_secret: env.GOOGLE_CLIENT_SECRET,
+        redirect_uri: `${origin}/api/auth/google/callback`,
+        grant_type: "authorization_code",
+      }),
+    });
+    if (!tokenResponse.ok) return googleFail(url, origin, "google_token_exchange_failed");
+    tokens = await tokenResponse.json();
+  } catch {
+    return googleFail(url, origin, "google_token_exchange_failed");
+  }
+  const idToken = typeof tokens?.id_token === "string" ? tokens.id_token : "";
+  const segments = idToken.split(".");
+  if (segments.length !== 3) return googleFail(url, origin, "google_sign_in_failed");
+  let claims;
+  try {
+    claims = googleBase64UrlDecode(segments[1]);
+  } catch {
+    return googleFail(url, origin, "google_sign_in_failed");
+  }
+  if (claims.aud !== env.GOOGLE_CLIENT_ID || claims.email_verified !== true || !claims.sub || !claims.email) {
+    return googleFail(url, origin, "google_sign_in_failed");
+  }
+  if (pending.nonce && claims.nonce && claims.nonce !== pending.nonce) {
+    return googleFail(url, origin, "google_sign_in_failed");
+  }
+
+  const googleSub = String(claims.sub);
+  const email = String(claims.email);
+  const name = typeof claims.name === "string" && claims.name.trim() ? claims.name.trim() : null;
+  const picture = typeof claims.picture === "string" && /^https:\/\//.test(claims.picture) ? claims.picture : null;
+  const now = new Date().toISOString();
+  try {
+    await env.DB.prepare(
+      "INSERT INTO shipsite_users (id, google_sub, email, name, picture, plan, created_at, last_seen_at) " +
+      "VALUES (?, ?, ?, ?, ?, 'free', ?, ?) " +
+      "ON CONFLICT(google_sub) DO UPDATE SET email = excluded.email, name = excluded.name, picture = excluded.picture, last_seen_at = excluded.last_seen_at",
+    ).bind(crypto.randomUUID(), googleSub, email, name, picture, now, now).run();
+    const token = googleHex(32);
+    const expiresAt = new Date(Date.now() + GOOGLE_SESSION_TTL_SEC * 1000).toISOString();
+    await env.DB.prepare("INSERT INTO shipsite_sessions (id, token_hash, user_sub, user_email, expires_at) VALUES (?, ?, ?, ?, ?)")
+      .bind(crypto.randomUUID(), await sessionTokenHash(token), googleSub, email, expiresAt).run();
+    const secure = url.protocol === "https:";
+    const base = secure ? "Path=/; Secure; SameSite=Lax" : "Path=/; SameSite=Lax";
+    const cookies = [
+      `shipsite_session=${token}; ${base}; HttpOnly; Max-Age=${GOOGLE_SESSION_TTL_SEC}`,
+      `shipsite_session_hint=1; ${base}; Max-Age=${GOOGLE_SESSION_TTL_SEC}`,
+    ];
+    return googleRedirect(new URL(pending.return_to || "/", origin), cookies);
+  } catch {
+    return googleFail(url, origin, "google_sign_in_failed");
+  }
 }
