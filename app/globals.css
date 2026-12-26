@@ -629,6 +629,15 @@ p, li {
 .section-head p + p {
   margin-top: 10px;
 }
+.manage-line {
+  max-width: 62ch;
+  margin: 20px auto 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.manage-line .manage-link {
+  font-weight: 600;
+}
 /* A prose section whose aside (key numbers, a figure) shares its row, so the
    page never leaves the right half empty; geometry mirrors the layout kit's
    .ss-body[data-aside] (prose keeps its 62ch measure, aside 20rem). */

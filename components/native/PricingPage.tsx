@@ -82,6 +82,10 @@ export function PricingPage() {
                     );
                   })}
                 </div>
+                <p className="manage-line">
+                  Already subscribed?{" "}
+                  <a className="manage-link" href="/api/pay/portal" data-shipsite-billing-portal>Manage your subscription or cancel it</a> — the billing portal signs you in and handles both.
+                </p>
               </section>
             );
           }
