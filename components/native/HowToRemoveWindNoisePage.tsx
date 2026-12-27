@@ -66,7 +66,7 @@ export function HowToRemoveWindNoisePage() {
                 <strong>Where your files go while you work</strong> — the zero-upload guarantee behind every step above: <a href="/how-local-video-cleanup-works/">how local video cleanup works</a>.
               </li>
               <li>
-                <strong>Shooting with a GoPro?</strong> Wind behaves differently on an action camera — the <a href="/remove-wind-noise-from-gopro-video/">GoPro wind-noise guide</a>.
+                <strong>Shooting with a GoPro?</strong> Wind behaves differently on an action camera — <a href="/remove-wind-noise-from-gopro-video/">remove wind noise from gopro video</a> covers it.
               </li>
             </ul>
           </div>
