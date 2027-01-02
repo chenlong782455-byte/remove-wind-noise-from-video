@@ -79,6 +79,10 @@ export function WindTool({ u, plan = 'free', initialStrength = 3 }: { u: UiStrin
   const duration = info ? (preview ? FREE_SECONDS : info.duration) : 0;
   const busy = stage !== 'idle';
   const canStart = !busy && error !== 'too-long';
+  // A file the pipeline cannot read or decode ('corrupt', 'unsupported')
+  // never gets better by running the same bytes again: the way out is a
+  // different file or a re-export, so the primary button re-opens the picker.
+  const unreadable = error === 'corrupt' || error === 'unsupported';
   const ready = canStart && !!file && !!info;
   const note = error === 'no-file' ? u.chooseFirst
     : error === 'unsupported' ? u.unsupported
@@ -98,6 +102,11 @@ export function WindTool({ u, plan = 'free', initialStrength = 3 }: { u: UiStrin
     job.current?.abort();
     setStage('idle');
     setProgress(0);
+  }
+
+  /* Same entry as the drop zone's chooser, reused by the unreadable-file recovery. */
+  function openPicker() {
+    if (picker.current) { picker.current.value = ''; picker.current.click(); }
   }
 
   const pendingReport = useRef<Record<string, string | number> | null>(null);
@@ -256,6 +265,7 @@ export function WindTool({ u, plan = 'free', initialStrength = 3 }: { u: UiStrin
   const state = busy ? 'working' : error || strengthError ? 'error' : out ? 'success' : 'idle';
   const label = busy
     ? (stage === 'read' ? u.reading : stage === 'mux' ? u.packing : u.working)
+    : unreadable ? u.pickAnother
     : canStart ? (error ? u.retry : u.removeWind) : u.chooseFirst;
   const strengthWord = u.strengthValues.split("|")[Math.min(Math.max(Math.round(strength) - 1, 0), 4)] ?? "";
 
@@ -325,6 +335,7 @@ export function WindTool({ u, plan = 'free', initialStrength = 3 }: { u: UiStrin
             : <p className="formats">{u.formats}</p>}
         </div>
         {error ? <p className="error" role="alert" data-error-kind={error} data-tool-output>{note}</p> : null}
+        {unreadable ? <p className="small" data-tool-output>{u.corruptNext}</p> : null}
         {strengthError ? <p className="error" role="alert" data-tool-output>{u.strengthInvalid}</p> : null}
         <label className="strength">
           <span className="strength-name">{u.strength}</span>
@@ -346,11 +357,11 @@ export function WindTool({ u, plan = 'free', initialStrength = 3 }: { u: UiStrin
         <div className="action-row">
           <button
             type="button"
-            className={ready ? 'btn-primary' : 'btn-primary notready'}
+            className={ready || unreadable ? 'btn-primary' : 'btn-primary notready'}
             data-tool-primary
             data-jtbd-action="clean"
             aria-disabled={!canStart}
-            onClick={() => void start()}
+            onClick={() => { if (unreadable) { openPicker(); return; } void start(); }}
           >{label}</button>
           {busy ? <button type="button" className="text-btn" onClick={cancel}>{u.cancel}</button> : null}
         </div>

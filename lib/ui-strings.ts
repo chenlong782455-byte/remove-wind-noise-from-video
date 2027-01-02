@@ -83,9 +83,11 @@ const primary = {
   listenAgain: "Listen to this spot again",
   playbackUnsupported: "This browser could not play the result here. The export still contains the full cleaned video.",
   // tool: errors
-  unsupported: "That format is not supported. Export an MP4, MOV or WebM from your editor and try again.",
+  unsupported: "That format is not supported. Export an MP4, MOV or WebM from your editor — an MP4 with H.264 video and AAC audio is the most reliable — then choose the file again.",
   noAudio: "This file has no audio track to clean. Pick a video with sound.",
-  corrupt: "This file could not be read. It may be damaged or use an unsupported codec — try re-exporting it.",
+  corrupt: "This file could not be read. It may be damaged or use a codec this tool can't decode. The tool reads MP4, MOV or WebM — an MP4 with H.264 video and AAC audio is the most reliable.",
+  pickAnother: "Choose a different file",
+  corruptNext: "Trying this same file again will fail the same way. Pick a different file above, or convert this clip to MP4 (H.264 video, AAC audio) with your camera app or editor and choose the new copy here. “Try a sample clip” below shows the tool working meanwhile.",
   tooLongFree: "This file is longer than the free plan's 3-minute limit. Trim it, or export the first 3 minutes by cleaning the preview.",
   tooLongPaid: "This file is longer than your plan allows. Trim it, or get Pro — $1 for your first month, then $7/month — to clean longer files.",
   tooLarge: "This file is over {size}. Trim it or pick a smaller file.",
